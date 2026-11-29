@@ -121,7 +121,10 @@ let mutationScheduled = false;
 function handleMutations(): void {
   mutationScheduled = false;
   if (!active || !dictionary) return;
-  const roots = mutationRoots;
+  // Copy the queue before clearing it — `roots` and `mutationRoots` would
+  // otherwise reference the same array, so clearing it would leave `roots`
+  // empty and the loop would translate nothing.
+  const roots = mutationRoots.slice();
   mutationRoots.length = 0;
   for (const root of roots) {
     if (root && root.nodeType === 1) {
@@ -132,6 +135,21 @@ function handleMutations(): void {
 
 let mutationObserver: MutationObserver | null = null;
 
+/**
+ * Translate content that is already in the DOM when the module activates —
+ * e.g. a compendium window that was opened before the setting was enabled.
+ * The observer only sees mutations that happen after it starts, so without
+ * this sweep already-rendered windows stay in English.
+ */
+function sweepExistingContent(): void {
+  if (!active || !dictionary) return;
+  try {
+    dictionary.translateElement(document.body);
+  } catch {
+    // body may be unavailable in rare early-init edge cases
+  }
+}
+
 function startObserver(): void {
   if (mutationObserver) return;
   mutationObserver = new MutationObserver((mutations: MutationRecord[]) => {
@@ -141,6 +159,10 @@ function startObserver(): void {
       for (const node of m.addedNodes) {
         if (node.nodeType === 1) {
           mutationRoots.push(node as Element);
+        } else if (node.nodeType === 3 && m.target?.parentElement?.nodeType === 1) {
+          // A newly inserted text node (e.g. set via textContent/innerHTML)
+          // is not an element — translate its parent instead.
+          mutationRoots.push(m.target.parentElement);
         }
       }
       // Text content changes inside existing elements: translate the parent.
@@ -192,6 +214,7 @@ async function apply(): Promise<void> {
   registerHooks();
   startObserver();
   active = true;
+  sweepExistingContent();
 }
 
 function deactivate(): void {
@@ -223,4 +246,4 @@ Hooks.on("settingsChanged", (settings: Record<string, unknown>) => {
   }
 });
 
-export {};
+export { apply, deactivate };
