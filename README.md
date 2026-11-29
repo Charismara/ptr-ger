@@ -18,12 +18,16 @@ Das Modul setzt auf zwei Ebenen an:
 
 ## Installation
 
-1. In Foundry VTT: **Add-on installieren** → Wähle den Release-Download:
-   `https://github.com/Charismara/ptr-ger/releases/latest/download/ptr2e-german.zip`
-   (Alternativ die manuelle Installation über das Modul-Verzeichnis.)
-2. Das Modul aktivieren.
-3. Öffne die **Modul-Einstellungen** („PTR 2e Deutsch") und aktiviere den Schalter **„Deutsch als Spielsprache erzwingen"**.
-4. Die Umstellung gilt für **alle Clients der Welt** und ist **nur für den GM** sichtbar.
+Foundry VTT installiert Add-ons über das **Manifest** (`module.json`). Das Modul-Release liefert sowohl das Manifest als auch das ZIP-Archiv als Release-Assets — Foundry lädt das Manifest, liest daraus die `download`-URL und zieht das Archiv.
+
+1. In Foundry VTT: **Add-on installieren** → **„Add-on via URL installieren"**
+2. Die Manifest-URL eingeben:
+   `https://github.com/Charismara/ptr-ger/releases/latest/download/module.json`
+3. Das Modul aktivieren.
+4. Öffne die **Modul-Einstellungen** („PTR 2e Deutsch") und aktiviere den Schalter **„Deutsch als Spielsprache erzwingen"**.
+5. Die Umstellung gilt für **alle Clients der Welt** und ist **nur für den GM** sichtbar.
+
+> **Hinweis:** Für Pre-Releases (z. B. PR-Builds) die URL des jeweiligen Pre-Release-Releases verwenden, da `latest` nur den letzten stabilen Release zeigt.
 
 ## Nutzung
 

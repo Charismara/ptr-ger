@@ -71,11 +71,18 @@ jobs:
             lang \
             data
 
-      - name: Archiv als Workflow-Artifact bereitstellen
+      - name: Modul-Manifest + Archiv für Release bereitstellen
+        # Foundry installiert Add-ons nur über eine module.json-Manifest-URL.
+        # Das Manifest muss daher als eigenes Release-Asset zugänglich sein
+        # (GitHub served it unter .../releases/latest/download/module.json).
+        # Die module.json enthält die `download`-URL zur ZIP — Foundry lädt
+        # das Manifest, liest die `download`-URL und lädt dann das ZIP.
         uses: actions/upload-artifact@v4
         with:
           name: ptr2e-german
-          path: dist/ptr2e-german.zip
+          path: |
+            module.json
+            dist/ptr2e-german.zip
 
   # Normaler Release: Merge in main oder v*-Tag. Nur Maintainer.
   release:
@@ -98,7 +105,7 @@ jobs:
             echo "::warning::Nur Maintainer dürfen Releases erstellen. Job wird übersprungen."
           fi
 
-      - name: Modul-Archiv herunterladen
+      - name: Modul-Manifest und Archiv herunterladen
         if: steps.check.outputs.allowed == 'true'
         uses: actions/download-artifact@v4
         with:
@@ -112,14 +119,16 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
 
-      - name: Release erstellen und Archiv hochladen
+      - name: Release erstellen und Manifest + Archiv hochladen
         if: steps.check.outputs.allowed == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
           generate_release_notes: true
-          files: ptr2e-german.zip
+          files: |
+            module.json
+            ptr2e-german.zip
           allow_updates: true
 
   # Pre-Release: jede PR-Build-Aktivität, damit der PR-Code getestet werden kann.
@@ -144,7 +153,7 @@ jobs:
             echo "::warning::Nur Maintainer dürfen Pre-Releases erstellen. Job wird übersprungen."
           fi
 
-      - name: Modul-Archiv herunterladen
+      - name: Modul-Manifest und Archiv herunterladen
         if: steps.check.outputs.allowed == 'true'
         uses: actions/download-artifact@v4
         with:
@@ -164,7 +173,7 @@ jobs:
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
 
-      - name: Pre-Release erstellen und Archiv hochladen
+      - name: Pre-Release erstellen und Manifest + Archiv hochladen
         if: steps.check.outputs.allowed == 'true'
         uses: softprops/action-gh-release@v2
         with:
@@ -173,5 +182,7 @@ jobs:
           draft: false
           prerelease: true
           generate_release_notes: true
-          files: ptr2e-german.zip
+          files: |
+            module.json
+            ptr2e-german.zip
           allow_updates: true
