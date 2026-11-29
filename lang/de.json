@@ -113,8 +113,8 @@
           "hint": "Die Natur muss eine gültige Natur, eine Würfeltabellen-UUID oder leer (zufällig) sein."
         },
         "shiny": {
-          "label": "Glücklich",
-          "hint": "Die %-Wahrscheinlichkeit, dass das Pokémon glücklich ist."
+          "label": "Shiny",
+          "hint": "Die %-Wahrscheinlichkeit, dass das Pokémon Shiny ist."
         },
         "gender": {
           "label": "Geschlecht",
@@ -1175,7 +1175,7 @@
           "genderless": "Geschlechtslos"
         },
         "shiny": {
-          "label": "Glücklich"
+          "label": "Shiny"
         }
       }
     },
@@ -1510,8 +1510,8 @@
           "Hint": "Die Stufe muss eine positive ganze Zahl, ein Bereich im Format `a-b`, eine Würfeltabellen-UUID oder leer (zufällig) sein."
         },
         "Shiny": {
-          "Name": "Standard-Blaupausen-Glücklich",
-          "Hint": "Die %-Wahrscheinlichkeit, dass das Pokémon glücklich ist."
+          "Name": "Standard-Blaupausen-Shiny",
+          "Hint": "Die %-Wahrscheinlichkeit, dass das Pokémon Shiny ist."
         },
         "Nature": {
           "Name": "Standard-Blaupausen-Natur",
