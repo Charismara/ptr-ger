@@ -1,20 +1,29 @@
 name: Release
 
-# Erstellt ein GitHub Release, sobald eine PR in den Haupt-Branch
-# (main = Master) merged wird. Das Release enthält das fertige
-# Foundry-Modul als zip-Archiv, das in Foundry installiert werden kann.
+# Erstellt GitHub Releases für das Foundry-Modul:
+#   - Ein normaler Release, sobald eine PR in den Haupt-Branch (main = Master)
+#     merged wird (oder ein v*-Tag pushet).
+#   - Ein Pre-Release für jede PR-Build-Aktivität, sodass der PR-Code
+#     vor dem Merge getestet/downloadbar sein kann.
+#
+# Das Release-Asset ptr2e-german.zip entspricht der Download-URL, die in
+# module.json deklariert ist.
 on:
   push:
     branches:
       - main
     tags:
       - "v*"
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-and-release:
+  build:
+    # Baut das Modul einmal für alle Auslöser und liefert das zip-Archiv.
     runs-on: ubuntu-latest
     steps:
       - name: Repository checkout
@@ -29,10 +38,10 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
 
-      - name: Daten-Namenkatalog generieren
+      - name: Daten-Namenkatalog prüfen
         # data/names.de.json ist bereits im Repo enthalten; neu generieren
-        # ist nur nötig, wenn die Quelldaten geändert wurden. Aus Sicherheits
-        # Gründen nicht ausgeführt, um kein Netzwerk/Git im CI zu benötigen.
+        # ist nur nötig, wenn die Quelldaten geändert wurden. Aus Sicherheits-
+        # und Netzwerkgründen im CI nicht ausgeführt — wird aus dem Repo verwendet.
         run: |
           if [ -f data/names.de.json ]; then
             echo "data/names.de.json ist bereits vorhanden — wird verwendet."
@@ -47,17 +56,6 @@ jobs:
       - name: Modul bundlen
         run: npm run build
 
-      - name: Release-Version ermitteln
-        id: version
-        run: |
-          VERSION="$(node -p "require('./module.json').version")"
-          PRERELEASE=""
-          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
-            PRERELEASE=""
-          fi
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
-
       - name: Modul-Archiv erstellen
         run: |
           mkdir -p dist
@@ -67,11 +65,70 @@ jobs:
             lang \
             data
 
+      - name: Archiv als Workflow-Artifact bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptr2e-german
+          path: dist/ptr2e-german.zip
+
+  # Normaler Release: Merge in main oder v*-Tag.
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Modul-Archiv herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          name: ptr2e-german
+
+      - name: Release-Version ermitteln
+        id: version
+        run: |
+          VERSION="$(node -p "require('./module.json').version")"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Release erstellen und Archiv hochladen
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
           generate_release_notes: true
-          files: dist/ptr2e-german.zip
+          files: ptr2e-german.zip
+          allow_updates: true
+
+  # Pre-Release: jede PR-Build-Aktivität, damit der PR-Code getestet werden kann.
+  prerelease:
+    needs: build
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Modul-Archiv herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          name: ptr2e-german
+
+      - name: Pre-Release-Tag ermitteln
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            TAG="pr-${{ github.event.pull_request.number }}"
+            NAME="PR #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.head.ref }}"
+          else
+            TAG="pre-${{ github.ref_name }}-$(date +%Y%m%d%H%M%S)"
+            NAME="Pre-Release ${TAG}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Pre-Release erstellen und Archiv hochladen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: ${{ steps.tag.outputs.name }}
+          draft: false
+          prerelease: true
+          generate_release_notes: true
+          files: ptr2e-german.zip
           allow_updates: true
