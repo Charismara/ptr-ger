@@ -188,9 +188,13 @@ jobs:
         if: steps.check.outputs.allowed == 'true'
         id: tag
         run: |
+          # Jeder PR-Build bekommt ein eigenes, eindeutiges Release: der Tag
+          # enthält das PR-Nummer sowie einen Zeitstempel, damit bei jedem
+          # neuen Build eine **neue** Release entsteht (keine Aktualisierung
+          # desselben Releases).
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            TAG="pr-${{ github.event.pull_request.number }}"
-            NAME="PR #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.head.ref }}"
+            TAG="pr-${{ github.event.pull_request.number }}-$(date +%Y%m%d%H%M%S)"
+            NAME="PR #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.head.ref }} ($TAG)"
           else
             TAG="pre-${{ github.ref_name }}-$(date +%Y%m%d%H%M%S)"
             NAME="Pre-Release ${TAG}"
@@ -199,8 +203,8 @@ jobs:
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
 
       - name: module.json mit tag-spezifischen URLs schreiben
-        # Für Pre-Releases auf den konkreten Tag (pr-N / pre-...) verweisen,
-        # niemals auf releases/latest — sonst 404, da noch kein stable existiert.
+        # Für Pre-Releases auf den konkreten Tag verweisen, niemals auf
+        # releases/latest — sonst 404, da noch kein stable existiert.
         if: steps.check.outputs.allowed == 'true'
         env:
           TAG: ${{ steps.tag.outputs.tag }}
@@ -231,4 +235,6 @@ jobs:
           files: |
             module.json
             ptr2e-german.zip
-          allow_updates: true
+          # Jeder Build wird zu einem neuen, eigenen Release — es wird nicht
+          # auf ein bestehendes Pre-Release mit demselben Tag aktualisiert.
+          allow_updates: false
