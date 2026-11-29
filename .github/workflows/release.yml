@@ -11,8 +11,12 @@ name: Release
 # alle, aber die Schritte, die ein Release/Pre-Release anlegen, werden nur
 # ausgeführt, wenn die Rolle des Actors admin oder maintain ist.
 #
-# Das Release-Asset ptr2e-german.zip entspricht der Download-URL, die in
-# module.json deklariert ist.
+# Das hochgeladene module.json bekommt **tag-spezifische** manifest/download
+# URLs (.../releases/download/{tag}/...). Das ist entscheidend: Foundry
+# lädt beim Installieren das Manifest, liest die `download`-URL und lädt
+# dann das ZIP. Hardcodierte `releases/latest`-URLs funktionieren nur, wenn
+# bereits ein stable Release existiert — für Pre-Releases (z. B. pr-1)
+# würde `releases/latest` 404, weil es keinen stable „latest" gibt.
 on:
   push:
     branches:
@@ -73,10 +77,9 @@ jobs:
 
       - name: Modul-Manifest + Archiv für Release bereitstellen
         # Foundry installiert Add-ons nur über eine module.json-Manifest-URL.
-        # Das Manifest muss daher als eigenes Release-Asset zugänglich sein
-        # (GitHub served it unter .../releases/latest/download/module.json).
-        # Die module.json enthält die `download`-URL zur ZIP — Foundry lädt
-        # das Manifest, liest die `download`-URL und lädt dann das ZIP.
+        # Das Manifest muss daher als eigenes Release-Asset zugänglich sein.
+        # Die tag-spezifischen URLs werden in den Release-Jobs gesetzt —
+        # das Manifest hier wird als Basis-Datei bereitgestellt.
         uses: actions/upload-artifact@v4
         with:
           name: ptr2e-german
@@ -118,6 +121,28 @@ jobs:
           VERSION="$(node -p "require('./module.json').version")"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: module.json mit tag-spezifischen URLs schreiben
+        # Foundry folgt der `download`-URL im Manifest. Damit die URL auf
+        # dieses konkrete Release (nicht auf releases/latest) zeigt, werden
+        # manifest + download auf .../releases/download/{tag}/... gesetzt.
+        if: steps.check.outputs.allowed == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const tag = process.env.TAG;
+            const repo = process.env.REPO;
+            const base = `https://github.com/${repo}/releases/download/${tag}`;
+            const m = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            m.manifest = `${base}/module.json`;
+            m.download = `${base}/ptr2e-german.zip`;
+            fs.writeFileSync("module.json", JSON.stringify(m, null, 2) + "\n");
+            console.log("manifest:", m.manifest);
+            console.log("download:", m.download);
+          '
 
       - name: Release erstellen und Manifest + Archiv hochladen
         if: steps.check.outputs.allowed == 'true'
@@ -172,6 +197,27 @@ jobs:
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: module.json mit tag-spezifischen URLs schreiben
+        # Für Pre-Releases auf den konkreten Tag (pr-N / pre-...) verweisen,
+        # niemals auf releases/latest — sonst 404, da noch kein stable existiert.
+        if: steps.check.outputs.allowed == 'true'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const tag = process.env.TAG;
+            const repo = process.env.REPO;
+            const base = `https://github.com/${repo}/releases/download/${tag}`;
+            const m = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            m.manifest = `${base}/module.json`;
+            m.download = `${base}/ptr2e-german.zip`;
+            fs.writeFileSync("module.json", JSON.stringify(m, null, 2) + "\n");
+            console.log("manifest:", m.manifest);
+            console.log("download:", m.download);
+          '
 
       - name: Pre-Release erstellen und Manifest + Archiv hochladen
         if: steps.check.outputs.allowed == 'true'
