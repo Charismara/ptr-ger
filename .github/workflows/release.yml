@@ -1,0 +1,77 @@
+name: Release
+
+# Erstellt ein GitHub Release, sobald eine PR in den Haupt-Branch
+# (main = Master) merged wird. Das Release enthält das fertige
+# Foundry-Modul als zip-Archiv, das in Foundry installiert werden kann.
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Daten-Namenkatalog generieren
+        # data/names.de.json ist bereits im Repo enthalten; neu generieren
+        # ist nur nötig, wenn die Quelldaten geändert wurden. Aus Sicherheits
+        # Gründen nicht ausgeführt, um kein Netzwerk/Git im CI zu benötigen.
+        run: |
+          if [ -f data/names.de.json ]; then
+            echo "data/names.de.json ist bereits vorhanden — wird verwendet."
+          else
+            echo "Fehlende Datendatei — erzeuge sie aus der PokéRogue-Lokalisierung"
+            python3 scripts/build-data.py
+          fi
+
+      - name: UI-Katalog generieren
+        run: python3 tools/build-de-json.py
+
+      - name: Modul bundlen
+        run: npm run build
+
+      - name: Release-Version ermitteln
+        id: version
+        run: |
+          VERSION="$(node -p "require('./module.json').version")"
+          PRERELEASE=""
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            PRERELEASE=""
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Modul-Archiv erstellen
+        run: |
+          mkdir -p dist
+          zip -r dist/ptr2e-german.zip \
+            module.json \
+            module.mjs \
+            lang \
+            data
+
+      - name: Release erstellen und Archiv hochladen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          files: dist/ptr2e-german.zip
+          allow_updates: true
