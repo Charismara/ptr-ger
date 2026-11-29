@@ -6,6 +6,11 @@ name: Release
 #   - Ein Pre-Release für jede PR-Build-Aktivität, sodass der PR-Code
 #     vor dem Merge getestet/downloadbar sein kann.
 #
+# Die Release-Erstellung (release + prerelease Job) ist **ausschließlich
+# für Maintainer** freigegeben. Ein Build-Job läuft unabhängig davon für
+# alle, aber die Schritte, die ein Release/Pre-Release anlegen, werden nur
+# ausgeführt, wenn die Rolle des Actors admin oder maintain ist.
+#
 # Das Release-Asset ptr2e-german.zip entspricht der Download-URL, die in
 # module.json deklariert ist.
 on:
@@ -24,6 +29,7 @@ permissions:
 jobs:
   build:
     # Baut das Modul einmal für alle Auslöser und liefert das zip-Archiv.
+    # Dieser Job ist für alle offen — er erzeugt kein Release.
     runs-on: ubuntu-latest
     steps:
       - name: Repository checkout
@@ -71,18 +77,35 @@ jobs:
           name: ptr2e-german
           path: dist/ptr2e-german.zip
 
-  # Normaler Release: Merge in main oder v*-Tag.
+  # Normaler Release: Merge in main oder v*-Tag. Nur Maintainer.
   release:
     needs: build
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
+      - name: Maintainer-Berechtigung prüfen
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ROLE="$(gh api "repos/${{ github.repository }}/collaborators/${{ github.actor }}/permission" \
+                  --jq '.permission // "none"' 2>/dev/null || echo none)"
+          echo "Actor: ${{ github.actor }}, Rolle: ${ROLE}"
+          if [ "$ROLE" = "admin" ] || [ "$ROLE" = "maintain" ]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Nur Maintainer dürfen Releases erstellen. Job wird übersprungen."
+          fi
+
       - name: Modul-Archiv herunterladen
+        if: steps.check.outputs.allowed == 'true'
         uses: actions/download-artifact@v4
         with:
           name: ptr2e-german
 
       - name: Release-Version ermitteln
+        if: steps.check.outputs.allowed == 'true'
         id: version
         run: |
           VERSION="$(node -p "require('./module.json').version")"
@@ -90,6 +113,7 @@ jobs:
           echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Release erstellen und Archiv hochladen
+        if: steps.check.outputs.allowed == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
@@ -99,17 +123,35 @@ jobs:
           allow_updates: true
 
   # Pre-Release: jede PR-Build-Aktivität, damit der PR-Code getestet werden kann.
+  # Nur Maintainer — PRs von externen Contributors erzeugen keinen Pre-Release.
   prerelease:
     needs: build
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
+      - name: Maintainer-Berechtigung prüfen
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ROLE="$(gh api "repos/${{ github.repository }}/collaborators/${{ github.actor }}/permission" \
+                  --jq '.permission // "none"' 2>/dev/null || echo none)"
+          echo "Actor: ${{ github.actor }}, Rolle: ${ROLE}"
+          if [ "$ROLE" = "admin" ] || [ "$ROLE" = "maintain" ]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Nur Maintainer dürfen Pre-Releases erstellen. Job wird übersprungen."
+          fi
+
       - name: Modul-Archiv herunterladen
+        if: steps.check.outputs.allowed == 'true'
         uses: actions/download-artifact@v4
         with:
           name: ptr2e-german
 
       - name: Pre-Release-Tag ermitteln
+        if: steps.check.outputs.allowed == 'true'
         id: tag
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
@@ -123,6 +165,7 @@ jobs:
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Pre-Release erstellen und Archiv hochladen
+        if: steps.check.outputs.allowed == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
