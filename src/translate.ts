@@ -71,7 +71,15 @@ export class NameDictionary {
     let cache = spaceVariant ? this.spaceRegexCache : this.regexCache;
     let re = cache.get(key);
     if (!re) {
-      const pattern = this.escapeRegex(spaceVariant ? key.replace(/-/g, " ") : key);
+      const base = spaceVariant ? key.replace(/-/g, " ") : key;
+      // Join the key's words with flexible whitespace (\s+) so that variants
+      // produced by Foundry's rendering (double spaces, tabs, non-breaking
+      // spaces \u00a0) still match the canonical key.
+      const pattern = base
+        .split(/[\s\-]+/)
+        .filter(Boolean)
+        .map((w) => this.escapeRegex(w))
+        .join("\\s+");
       re = new RegExp(`\\b${pattern}\\b`, "gi");
       cache.set(key, re);
     }
@@ -85,8 +93,10 @@ export class NameDictionary {
   translate(text: string): string {
     if (!text || text.trim() === "") return text;
 
-    // 1) exact whole-text match
-    const exact = this.map.get(text.trim().toLowerCase());
+    // 1) exact whole-text match (normalize internal whitespace so that
+    //    variants like "Quick  Attack" or "Quick\u00a0Attack" still resolve)
+    const normalized = text.trim().toLowerCase().replace(/\s+/g, " ");
+    const exact = this.map.get(normalized);
     if (exact !== undefined) return exact;
 
     // 2) substring replacement for embedded names
