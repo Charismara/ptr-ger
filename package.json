@@ -1,0 +1,23 @@
+{
+  "name": "ptr2e-german",
+  "version": "0.1.0",
+  "description": "Foundry VTT module for Pokemon Tabletop Reunited: Evolved (2e) that lets the Gamemaster switch the game language to German.",
+  "type": "module",
+  "main": "module.mjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "data": "python3 scripts/build-data.py"
+  },
+  "keywords": [
+    "foundry-vtt",
+    "foundry-module",
+    "ptr2e",
+    "pokemon",
+    "german",
+    "localization"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

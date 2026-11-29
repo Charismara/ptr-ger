@@ -1,0 +1,2061 @@
+COMBAT.ResetEncounter	Reset Encounter
+TYPES.Actor.humanoid	Humanoid
+TYPES.Actor.pokemon	Pokémon
+TYPES.Item.ability	Ability
+TYPES.Item.consumable	Consumable
+TYPES.Item.container	Container
+TYPES.Item.effect	Effect
+TYPES.Item.equipment	Equipment
+TYPES.Item.gear	Gear
+TYPES.Item.move	Move
+TYPES.Item.perk	Perk
+TYPES.Item.species	Species
+TYPES.Item.weapon	Weapon
+TYPES.Item.blueprint	Blueprint
+TYPES.Item.summon	Summon
+TYPES.ActiveEffect.passive	Passive Effect
+TYPES.ActiveEffect.affliction	Affliction
+TYPES.ActiveEffect.advancement	Advance/Delay
+TYPES.ActiveEffect.summon	Summon Effect
+TYPES.ActiveEffect.form	Forme
+ITEM.AddButton	Add
+ITEM.DeleteButton	Delete
+SETTINGS.TutorList	Manage Tutor Lists
+SETTINGS.Github	Manage Github PR
+SETTINGS.GlobalPerkConfig	Perk Generator Configs
+DOCUMENT.ImportDataErrorType	The imported data is not of the correct type. Looking for {type}, but got {got}.
+DOCUMENT.ImportDataErrorParse	An error occurred while parsing the imported data. Please ensure it is valid JSON.
+PTR2E.BrowserSettingsSaved	Settings have been saved
+PTR2E.Keybindings.PerkEditModeDelete.Name	Perk Web (Edit Mode) Delete
+PTR2E.Keybindings.PerkEditModeDelete.Hint	Delete the selected Perk from the Perk Web
+PTR2E.Keybindings.PerkZoomIn.Name	Perk Zoom In
+PTR2E.Keybindings.PerkZoomIn.Hint	Zoom in the Perk Web
+PTR2E.Keybindings.PerkZoomOut.Name	Perk Zoom Out
+PTR2E.Keybindings.PerkZoomOut.Hint	Zoom out the Perk Web
+PTR2E.Keybindings.PanUp.Name	Move / Pan Up
+PTR2E.Keybindings.PanUp.Hint	Pan the Perk Web up
+PTR2E.Keybindings.PanDown.Name	Move / Pan Down
+PTR2E.Keybindings.PanDown.Hint	Pan the Perk Web down
+PTR2E.Keybindings.PanLeft.Name	Move / Pan Left
+PTR2E.Keybindings.PanLeft.Hint	Pan the Perk Web left
+PTR2E.Keybindings.PanRight.Name	Move / Pan Right
+PTR2E.Keybindings.PanRight.Hint	Pan the Perk Web right
+PTR2E.Keybindings.PanUpLeft.Name	Move / Pan Up-Left
+PTR2E.Keybindings.PanUpLeft.Hint	Pan the Perk Web up-left
+PTR2E.Keybindings.PanUpRight.Name	Move / Pan Up-Right
+PTR2E.Keybindings.PanUpRight.Hint	Pan the Perk Web up-right
+PTR2E.Keybindings.PanDownLeft.Name	Move / Pan Down-Left
+PTR2E.Keybindings.PanDownLeft.Hint	Pan the Perk Web down-left
+PTR2E.Keybindings.PanDownRight.Name	Move / Pan Down-Right
+PTR2E.Keybindings.PanDownRight.Hint	Pan the Perk Web down-right
+PTR2E.TokenMovement.SelectType	Select Movement Type
+PTR2E.TokenMovement.Actions.Overland	Overland
+PTR2E.TokenMovement.Actions.Burrow	Burrowing
+PTR2E.TokenMovement.Actions.Swim	Swim
+PTR2E.TokenMovement.Actions.Flight	Flying
+PTR2E.TokenMovement.Actions.Threaded	Threaded
+PTR2E.TokenMovement.Actions.Teleport	Teleport
+PTR2E.TokenMovement.Actions.Free	Forced Movement
+PTR2E.DynamicTableRefresh	Reset Dynamic Table Cache
+PTR2E.DynamicTableCopy	Copy Dynamic Table
+PTR2E.Rename	Rename
+PTR2E.Actor.Plural	Actors
+PTR2E.Item.Plural	Items
+PTR2E.ErrorMessage.SubV9Module	{module} still has data properties from Foundry V9 and may be unstable!
+PTR2E.Blueprint.FIELDS.species.label	Species
+PTR2E.Blueprint.FIELDS.species.hint	A Species, Actor or Rolltable (containing Species or Actors) UUID, or the slug of a Dynamic Habitat Table
+PTR2E.Blueprint.FIELDS.level.label	Level
+PTR2E.Blueprint.FIELDS.level.hint	The level must be a positive integer, a range in the format `a-b`, a Rolltable UUID or blank (random).
+PTR2E.Blueprint.FIELDS.nature.label	Nature
+PTR2E.Blueprint.FIELDS.nature.hint	The nature must be a valid nature, a UUID to a Rolltable or blank (random).
+PTR2E.Blueprint.FIELDS.shiny.label	Shiny
+PTR2E.Blueprint.FIELDS.shiny.hint	The % chance for the Pokémon to be shiny.
+PTR2E.Blueprint.FIELDS.gender.label	Gender
+PTR2E.Blueprint.FIELDS.gender.hint	The gender of the Pokémon, if 'Random' is selected, the species' gender ratio is used.
+PTR2E.GeneratorConfig.label	Perk Generator Config
+PTR2E.GeneratorConfig.hint	The config that defines how the auto-perk generation should pick up perks. You can drag any config from another blueprint here to copy it.
+PTR2E.GeneratorConfig.FIELDS.mode.label	Generation Mode
+PTR2E.GeneratorConfig.FIELDS.mode.hint	The overall generation mode; currently only 'Priority Order' mode is supported, but more will be added in the future.
+PTR2E.GeneratorConfig.FIELDS.mode.order	Priority Order
+PTR2E.GeneratorConfig.FIELDS.mode.species	Species Based
+PTR2E.GeneratorConfig.FIELDS.cost.priority.label	Cost Prioritization
+PTR2E.GeneratorConfig.FIELDS.cost.priority.hint	Should the generator prioritize picking up the cheapest perks towards its goal, or the shortest route regardless of price?
+PTR2E.GeneratorConfig.FIELDS.cost.priority.cheapest	Cheapest
+PTR2E.GeneratorConfig.FIELDS.cost.priority.shortest	Shortest
+PTR2E.GeneratorConfig.FIELDS.cost.priority.random	Random
+PTR2E.GeneratorConfig.FIELDS.cost.resolution.label	Tie-Resolution
+PTR2E.GeneratorConfig.FIELDS.cost.resolution.hint	If a tie occurs in prioritization, should the generator pick the cheapest or most expensive option?
+PTR2E.GeneratorConfig.FIELDS.cost.resolution.cheapest	Cheapest
+PTR2E.GeneratorConfig.FIELDS.cost.resolution.costliest	Costliest
+PTR2E.GeneratorConfig.FIELDS.cost.resolution.random	Random
+PTR2E.GeneratorConfig.FIELDS.entry.mode.label	Entry Root
+PTR2E.GeneratorConfig.FIELDS.entry.mode.hint	What entry root should be used for the generator?
+PTR2E.GeneratorConfig.FIELDS.entry.mode.best	Best Result
+PTR2E.GeneratorConfig.FIELDS.entry.mode.random	Random Root
+PTR2E.GeneratorConfig.FIELDS.entry.mode.choice	Specific Root
+PTR2E.GeneratorConfig.FIELDS.entry.choice.label	Specific Root
+PTR2E.GeneratorConfig.FIELDS.entry.choice.hint	The specific root perk to use as the root node for the generator.
+PTR2E.GeneratorConfig.FIELDS.randomness.label	Randomness
+PTR2E.GeneratorConfig.FIELDS.randomness.hint	% Chance whenever the Generator attempts to make the best choice; it will instead just take a random choice. High % of randomness has performance implications.
+PTR2E.GeneratorConfig.FIELDS.label.label	Config Label
+PTR2E.GeneratorConfig.FIELDS.label.hint	Label for this Configuration when shown in the Global Configs list.
+PTR2E.GeneratorConfig.FIELDS.link.label	Linked
+PTR2E.GeneratorConfig.FIELDS.link.hint	Should this configuration's settings be synchronized with its version in the Global Configuration?
+PTR2E.GeneratorConfig.FIELDS.priorities.slug.label	
+PTR2E.GeneratorConfig.FIELDS.priorities.slug.hint	
+PTR2E.GeneratorConfig.FIELDS.priorities.priority.label	
+PTR2E.GeneratorConfig.FIELDS.priorities.priority.hint	
+PTR2E.GeneratorConfig.FIELDS.priorities.type.label	
+PTR2E.GeneratorConfig.FIELDS.priorities.type.hint	
+PTR2E.GeneratorConfig.FIELDS.priorities.type.arena	Arena
+PTR2E.GeneratorConfig.FIELDS.priorities.type.approach	Approach
+PTR2E.GeneratorConfig.FIELDS.priorities.type.archetype	Archetype
+PTR2E.GeneratorConfig.FIELDS.priorities.type.trait	Trait
+PTR2E.GeneratorConfig.FIELDS.priorities.type.perk	Perk
+PTR2E.GeneratorConfig.Global.Delete.Title	Delete config: {name}
+PTR2E.GeneratorConfig.Global.Delete.Content	Are you sure you wish to delete config: {name}?
+PTR2E.CompendiumBrowser.Title	Compendium Browser
+PTR2E.CompendiumBrowser.SettingsTitle	Compendium Browser Settings
+PTR2E.CompendiumBrowser.SearchPlaceholder	Search for items...
+PTR2E.CompendiumBrowser.SortByLabel	Sort By
+PTR2E.CompendiumBrowser.ClearFilters	Clear Filters
+PTR2E.CompendiumBrowser.OpenSettings	Open Settings
+PTR2E.CompendiumBrowser.Purchase.NotControlledToken	Please make sure to select a token you control or make sure you have a Player Character set on your User.
+PTR2E.CompendiumBrowser.Purchase.ItemNotFound	Oops. We could not load the item to purchase.
+PTR2E.CompendiumBrowser.Purchase.NoCost	This item doesn't have an IP cost so cannot be purchased.
+PTR2E.CompendiumBrowser.Purchase.NotEnoughIP	You do not have enough IP to purchase this item. (Required: {required}, Current: {current})
+PTR2E.CompendiumBrowser.Purchase.Success	{actor} successfully purchased {item} for {cost} IP. (Remaining IP: {remaining})
+PTR2E.CompendiumBrowser.Purchase.RarityWarning	Items of higher rarity than 'Common' are normally not obtainable through IP!
+PTR2E.CompendiumBrowser.Purchase.NoGrade	This item doesn't have a grade so cannot be purchased.
+PTR2E.CompendiumBrowser.Purchase.GradeNotAllowed	Your Character's Grade ({char}) is too low to purchase an item of {grade} Grade with IP.
+PTR2E.CompendiumBrowser.FilterConjunction.AndLabel	And
+PTR2E.CompendiumBrowser.FilterConjunction.OrLabel	Or
+PTR2E.CompendiumBrowser.Tabs.Ability	Abilities
+PTR2E.CompendiumBrowser.Tabs.Gear	Gear
+PTR2E.CompendiumBrowser.Tabs.Move	Moves
+PTR2E.CompendiumBrowser.Tabs.Perk	Perks
+PTR2E.CompendiumBrowser.Tabs.Species	Species
+PTR2E.CompendiumBrowser.Tabs.Traits	Traits
+PTR2E.CompendiumBrowser.Tabs.Sources	Sources
+PTR2E.CompendiumBrowser.Tabs.Packs	Packs
+PTR2E.CompendiumBrowser.Filters.Type	Item Subtype
+PTR2E.CompendiumBrowser.Filters.FlingType	Fling Typing
+PTR2E.CompendiumBrowser.Filters.Traits	Traits
+PTR2E.CompendiumBrowser.Filters.Rarity	Rarity
+PTR2E.CompendiumBrowser.Filters.Grade	Grade
+PTR2E.CompendiumBrowser.Filters.Cost	IP Cost
+PTR2E.CompendiumBrowser.Filters.ApCost	AP Cost
+PTR2E.CompendiumBrowser.Filters.EggGroups	Egg Groups
+PTR2E.CompendiumBrowser.Filters.Category	Category
+PTR2E.CompendiumBrowser.Filters.Power	Power
+PTR2E.CompendiumBrowser.Filters.FlingPower	Fling Power
+PTR2E.CompendiumBrowser.Filters.Accuracy	Accuracy
+PTR2E.CompendiumBrowser.Filters.FlingAccuracy	Fling Accuracy
+PTR2E.CompendiumBrowser.Filters.CarrySlot	Carry Slot
+PTR2E.CompendiumBrowser.Filters.Skills	Skills
+PTR2E.CompendiumBrowser.Filters.Target	Target
+PTR2E.CompendiumBrowser.Filters.Range	Range
+PTR2E.CompendiumBrowser.Filters.Prerequisites	Prerequisites
+PTR2E.CompendiumBrowser.Filters.LevelUpMoves	Level Up Moves
+PTR2E.CompendiumBrowser.Filters.TutorMoves	Tutor Moves
+PTR2E.CompendiumBrowser.Filters.Abilities	Abilities
+PTR2E.CompendiumBrowser.Filters.Source	Source
+PTR2E.CompendiumBrowser.Filters.Archetypes	Archetypes
+PTR2E.CompendiumBrowser.Filters.Sort.Name	Name
+PTR2E.CompendiumBrowser.Filters.Sort.Number	Number
+PTR2E.CompendiumBrowser.Filters.Sort.Cost	Cost
+PTR2E.CompendiumBrowser.Filters.Sort.Rarity	Rarity
+PTR2E.CompendiumBrowser.Filters.Sort.Grade	Grade
+PTR2E.CompendiumBrowser.Filters.TraitType.Label	Trait Type
+PTR2E.CompendiumBrowser.Filters.TraitType.Untyped	Untyped
+PTR2E.CompendiumBrowser.Filters.TraitType.Automated	Automated
+PTR2E.CompendiumBrowser.Filters.TraitType.Narrative	Narrative
+PTR2E.CompendiumBrowser.Filters.LoadSpeciesImages.Label	Load Species Images
+PTR2E.CompendiumBrowser.Filters.LoadSpeciesImages.No	No
+PTR2E.CompendiumBrowser.Filters.LoadSpeciesImages.Yes	Yes (Will slow down loading)
+PTR2E.CompendiumBrowser.Filters.ShowOnlyOnWeb.Label	Hide Perks not on (Global) Web
+PTR2E.CompendiumBrowser.Filters.ShowOnlyOnWeb.Yes	Yes
+PTR2E.CompendiumBrowser.Filters.ActionCost.Label	Activation Cost
+PTR2E.CompendiumBrowser.Filters.ActionCost.Simple	Simple
+PTR2E.CompendiumBrowser.Filters.ActionCost.Complex	Complex
+PTR2E.CompendiumBrowser.Filters.ActionCost.Free	Free
+PTR2E.Inventory.weapon	Weapons
+PTR2E.Inventory.equipment	Equipment
+PTR2E.Inventory.consumable	Consumables
+PTR2E.Inventory.gear	Gear
+PTR2E.Inventory.container	Containers
+PTR2E.Inventory.ammo	Ammo
+PTR2E.Inventory.empty	No items yet...
+PTR2E.PerkWebApp.Title	Perk Web
+PTR2E.PerkWebApp.PurchaseTier	Purchase Tier
+PTR2E.PerkWebApp.PurchasePerk	Purchase Perk
+PTR2E.PerkWebApp.RefundTier	Refund Tier
+PTR2E.PerkWebApp.RefundPerk	Refund Perk
+PTR2E.PerkWebApp.Evolve	Evolve into {name}
+PTR2E.ExpTracker.Tabs.venture.label	Venture
+PTR2E.ExpTracker.Tabs.training.label	Training
+PTR2E.ExpTracker.title	EXP / Venture Tracker
+PTR2E.ExpTracker.hint	Open EXP / Venture Tracker
+PTR2E.ExpTracker.NoPermission	Currently only GMs can use this application.
+PTR2E.CircumstanceModifiers.CustomEntry.label	Label
+PTR2E.CircumstanceModifiers.CustomEntry.value	Value
+PTR2E.CircumstanceModifiers.Combat	Combat
+PTR2E.CircumstanceModifiers.Social	Social
+PTR2E.CircumstanceModifiers.Exploration	Exploration
+PTR2E.CircumstanceModifiers.Contests	Contests
+PTR2E.CircumstanceModifiers.Pokeathlons	Pokéathlons
+PTR2E.CircumstanceModifiers.Other	Other
+PTR2E.CircumstanceModifiers.Custom	Custom
+PTR2E.CircumstanceModifiers.Modifiers.BabySteps.label	Baby's First Steps
+PTR2E.CircumstanceModifiers.Modifiers.BabySteps.hint	If the Average Level that the Base EXP Reward was calculated from is less then 10, apply this bonus. It is here to help out while you're in those lone digits!
+PTR2E.CircumstanceModifiers.Modifiers.MajorNPCDefeated.label	Major NPC Defeated
+PTR2E.CircumstanceModifiers.Modifiers.MajorNPCDefeated.hint	Such as a Gym Leader, Team Rocket Lieutenant or Rival. Feel free to increase this reward for higher-stakes fights with bosses such as Legendaries, or Elite Four members, or even Giovanni himself!
+PTR2E.CircumstanceModifiers.Modifiers.WonEncounter.label	Won Encounter
+PTR2E.CircumstanceModifiers.Modifiers.ThwartedEvilPlans.label	Thwarted Evil Plans
+PTR2E.CircumstanceModifiers.Modifiers.ThwartedEvilPlans.hint	Think defeating a Pokémon that was terrorizing an area after Team Rocket pissed it off by attacking its young!<br>Or if you are the evil doers… thwarting the Forces of Good can be just as enticing…
+PTR2E.CircumstanceModifiers.Modifiers.ImpressiveStrategy.label	Impressive Usage of Strategy
+PTR2E.CircumstanceModifiers.Modifiers.ImpressiveStrategy.hint	<p>This can be anything like the Players using the terrain to their advantage; to impressive teamwork or even just quick thinking on the spot! Award your players for their ingenuity!</p><p>Some more examples:</p><ul><li>Defeating the Kangaskhan by having Scorbunny run around its legs with rope to take it down like an AT-AT</li><li>Destroy the nearby Water Tower to make everyone Wet and in for a Shocking Surprise.</li><li>The Stealth Rocks that Skarmory put up made it so that the Charizard couldn’t charge in against it and instead force it to come in close and fight the Seismitoad ready to fight in close-quarters with this Lizard!</li><li>You managed to allow the entire party to benefit from your Sandstorm strategy; yet they barely even have any Ground, Steel or Rock types!</li></ul>
+PTR2E.CircumstanceModifiers.Modifiers.ImpressedMajorNPC.label	Impressing (Major) NPCs
+PTR2E.CircumstanceModifiers.Modifiers.ImpressedMajorNPC.hint	You may not have beaten the Elite Four member with your 3 gym badges… But they’re impressed by how good you already are!<br>You can consider not giving the “Lost Encounter” penalty when awarding this bonus.
+PTR2E.CircumstanceModifiers.Modifiers.EntertainTheCrowd.label	Entertain the Crowd
+PTR2E.CircumstanceModifiers.Modifiers.EntertainTheCrowd.hint	You really know how to give a show! The NPCs watching your fight be it Humans or Pokémon really loved watching that, or are happy and thankful you resolved the situation before it could further get out of hand.
+PTR2E.CircumstanceModifiers.Modifiers.AllySaved.label	Ally Saved
+PTR2E.CircumstanceModifiers.Modifiers.AllySaved.hint	You managed to save a Player-controlled or NPC ally; be it by reducing the damage they would receive by lowering it; making an attack miss; taking the hit yourself, or plainly removing the source of damage! Teamwork is the dreamwork!
+PTR2E.CircumstanceModifiers.Modifiers.SucceedAgainstOdds.label	Succeed against all odds
+PTR2E.CircumstanceModifiers.Modifiers.SucceedAgainstOdds.hint	Succeed on a Skill Check in which you have less than 20 points invested!
+PTR2E.CircumstanceModifiers.Modifiers.CaptureNewSpecies.label	Capture a new Species
+PTR2E.CircumstanceModifiers.Modifiers.CaptureFainted.label	Capture a Fainted creature
+PTR2E.CircumstanceModifiers.Modifiers.CaptureFainted.hint	Capturing a completely helpless creature (whether or not you were the one that knocked it out or not) is a poor showcase of compassion and finesse, and is a great way to start a relationship off on the wrong foot!
+PTR2E.CircumstanceModifiers.Modifiers.DestroyedPublicInfrastructure.label	Destroyed Public Infrastructure
+PTR2E.CircumstanceModifiers.Modifiers.DestroyedPublicInfrastructure.hint	<p>You better have a good explanation for Officer Jenny…</p><p>Don’t award this penalty if players received permission.</p>
+PTR2E.CircumstanceModifiers.Modifiers.LostEncounter.label	Lost Encounter
+PTR2E.CircumstanceModifiers.Modifiers.HalfPartyFainted.label	Gruesome; half the party or more fainted!
+PTR2E.CircumstanceModifiers.Modifiers.PartyDefeated.label	Party Defeat
+PTR2E.CircumstanceModifiers.Modifiers.MajorInfluencer.label	Major Influencer
+PTR2E.CircumstanceModifiers.Modifiers.MajorInfluencer.hint	This social encounter involves someone or something key to the plot of this Journey, it’s impressive you managed to survive!
+PTR2E.CircumstanceModifiers.Modifiers.AvoidFight.label	Avoided a Fight
+PTR2E.CircumstanceModifiers.Modifiers.AvoidFight.hint	<p>Wow that was gonna be scary, glad you talked your way out of it!</p><p>Only award this if the Fight was going to be challenging; talking down an angry Caterpie with your Charizard ain’t gonna award you additional EXP.</p>
+PTR2E.CircumstanceModifiers.Modifiers.ConvincingStory.label	Convincing Story
+PTR2E.CircumstanceModifiers.Modifiers.ConvincingStory.hint	Who knows you could convince someone like that! You managed to convince someone of a fact that wasn’t… quite true, but surely it will help you achieve your goal!
+PTR2E.CircumstanceModifiers.Modifiers.VeryPersuasive.label	Very Persuasive
+PTR2E.CircumstanceModifiers.Modifiers.VeryPersuasive.hint	Sway someone to do something they didn’t originally plan to do; or didn’t agree with before, to now help you out / agree with!
+PTR2E.CircumstanceModifiers.Modifiers.WonArgument.label	What an Argument
+PTR2E.CircumstanceModifiers.Modifiers.WonArgument.hint	You just made the GM stutter with how ingenious your argument was, awesome work.
+PTR2E.CircumstanceModifiers.Modifiers.AwesomeRoleplay.label	Awesome Roleplay
+PTR2E.CircumstanceModifiers.Modifiers.AwesomeRoleplay.hint	That was super in-character, absolutely love it!
+PTR2E.CircumstanceModifiers.Modifiers.MadeTheTableLaugh.label	Made the Table Laugh
+PTR2E.CircumstanceModifiers.Modifiers.MadeTheTableLaugh.hint	We’re playing games for fun right? Sometimes a Dad joke is appropriate after all…
+PTR2E.CircumstanceModifiers.Modifiers.QuickWitted.label	Quick Witted
+PTR2E.CircumstanceModifiers.Modifiers.QuickWitted.hint	You handled that situation with ease despite being unprepared, or perhaps your information was incorrect? Either way, you did a great job!
+PTR2E.CircumstanceModifiers.Modifiers.OffendedNPC.label	Offended the NPC
+PTR2E.CircumstanceModifiers.Modifiers.OffendedNPC.hint	You were trying to befriend them… not offend them…
+PTR2E.CircumstanceModifiers.Modifiers.FoundGoal.label	Find what you’re looking for
+PTR2E.CircumstanceModifiers.Modifiers.SuccessfulCamp.label	Nice Meal, Cozy Fire, a successful Camp!
+PTR2E.CircumstanceModifiers.Modifiers.SuccessfulCamp.hint	Succeed at more than half of your Camping Checks (min 1).
+PTR2E.CircumstanceModifiers.Modifiers.ClearBlockedPath.label	Clear the blocked path
+PTR2E.CircumstanceModifiers.Modifiers.SolvePuzzle.label	Solve a Puzzle
+PTR2E.CircumstanceModifiers.Modifiers.DoSkillChallenge.label	Participate in a Skill Challenge
+PTR2E.CircumstanceModifiers.Modifiers.DoSkillChallenge.hint	Whether you succeed or lost; you helped move the plot forward! Succeed at a skill challenge set-up by the GM.
+PTR2E.CircumstanceModifiers.Modifiers.PlaceFirst.label	Place First Overall
+PTR2E.CircumstanceModifiers.Modifiers.PlaceSecond.label	Place Second Overall
+PTR2E.CircumstanceModifiers.Modifiers.PlaceThird.label	Place Third Overall
+PTR2E.CircumstanceModifiers.Modifiers.WinIntroduction.label	End first in the Introduction / Visual Phase
+PTR2E.CircumstanceModifiers.Modifiers.TrickOpponent.label	Trick Your Opponent
+PTR2E.CircumstanceModifiers.Modifiers.TrickOpponent.hint	Make your opponent Fumble through the usage of a cleverly timed move
+PTR2E.CircumstanceModifiers.Modifiers.TopPerformer.label	Top Performer
+PTR2E.CircumstanceModifiers.Modifiers.TopPerformer.hint	Score the highest amount of appeal in any round of the ‘Secondary Judging’ better known as the ‘Moves Evaluation’
+PTR2E.CircumstanceModifiers.Modifiers.LastPlace.label	Get Fourth Place or Worse Overall
+PTR2E.CircumstanceModifiers.Modifiers.WinAnySection.label	Place First in a section of a Triathlon
+PTR2E.TutorList	Tutor List
+PTR2E.OpenTutorList	Open Tutor List
+PTR2E.TutorListSchema.Slug.label	Name of list
+PTR2E.TutorListSchema.Slug.hint	For automation purposes, the name of the list should be lower-dash-case and match the slug of the appropriate Trait, Egg List or Ability.
+PTR2E.TutorListSchema.Type.label	Type of list
+PTR2E.ProgressBar.LoadingPack	Loading compendium: {pack}
+PTR2E.ProgressBar.LoadingComplete	Finished loading compendium data.
+PTR2E.BrowserWarnPackNotLoaded	The pack '{pack}' was unable to load.
+PTR2E.ChoiceSetPrompt.Decline	Decline
+PTR2E.ChoiceSetPrompt.DragHomebrewItem	Drag a homebrew item here if using one instead of the above options.
+PTR2E.ChoiceSetPrompt.HomebrewItem	Homebrew Item
+PTR2E.ChoiceSetPrompt.ViewItem.Tooltip	View Item
+PTR2E.ChoiceSetPrompt.ViewItem.Disabled	Selected choice has no item sheet
+PTR2E.ChoiceSetPrompt.NoLabel	No
+PTR2E.ChoiceSetPrompt.Prompt	Make a selection.
+PTR2E.ChoiceSetPrompt.SaveLabel	Save
+PTR2E.ChoiceSetPrompt.SkillLabel	Skill
+PTR2E.ChoiceSetPrompt.YesLabel	Yes
+PTR2E.ChoiceSetPrompt.NoSelectionMade	No selection was made, aborting.
+PTR2E.ChoiceSetPrompt.NoValidOptions	There are no valid options to choose from, aborting.
+PTR2E.ChoiceSetPrompt.DropItemError	You must drop an Item here.
+PTR2E.ChoiceSetPrompt.DropItemNotAllowed	{badType} cannot be dropped here (must be {goodType})
+PTR2E.ChoiceSetPrompt.MinorBuffPrompt	Select which<br>[Minor Buff] Perk<br>you wish to obtain
+PTR2E.ChoiceSetPrompt.MinorBuffDrop	Perk with [Minor Buff] Trait
+PTR2E.ChoiceSetPrompt.ImprovedMovementPrompt	Select which Movement<br>you wish to increase
+PTR2E.AttackWarning.FlingItemConsumed	Reduced the quantity of the flung {name} by 1 (new total: {quantity}).
+PTR2E.AttackWarning.FlingItemDestroyed	The flung {name} was the last in your inventory.
+PTR2E.AttackWarning.AfflictionDisabled	The action {name} is currently Disabled and cannot be used!
+PTR2E.AttackWarning.NotEnoughPP	Unable to spend {cost} power points. You only have {current}.
+PTR2E.AttackWarning.UnableToAct	{action} Failed! 
+PTR2E.AttackWarning.FlingTargetNotAllyOrGrappled	Fling 'Actor-Toss' can only target allies or grappled enemies.
+PTR2E.AttackWarning.CannotCaptureTarget	Oops! This target is not capturable!
+PTR2E.AttackWarning.NoValidTargets	Make sure you are targeting a token before using this action!
+PTR2E.TokenDeleteWarning	You cannot delete Tokens that are Stuck!
+PTR2E.DataInspector.DataButton	Data
+PTR2E.DataInspector.Instructions	<p>The Data Inspector for Documents will show you all the available fields based on the <em>Mode</em> you have selected, most modes show the data located in the `system` property.</p><p>Left click to expand an entry.</p><p>Right click a <em>key</em> to copy path to clipboard,</p><p>right click a <em>value</em> to copy that value to clipboard.</p><br><p>The Data Inspector for Chat Messages will show you info about the rolls in those messages</p><p>Right click a <em>domain</em> or <em>option</em> to copy that value to clipboard.</p>
+PTR2E.DataInspector.Search	Search
+PTR2E.DataInspector.SearchHint	Fuzzy Search for specific data/key paths.
+PTR2E.DataInspector.OptionSearch	Search Options
+PTR2E.DataInspector.OptionSearchHint	Search in options.
+PTR2E.DataInspector.TabsHeader	Rolls per Target
+PTR2E.DataInspector.Filter	Filter
+PTR2E.DataInspector.IDValue	ID: {id}
+Click to copy to clipboard
+PTR2E.DataInspector.Key	Key
+PTR2E.DataInspector.Value	Value
+PTR2E.DataInspector.NotAvailable	n/a
+PTR2E.DataInspector.Link	Link
+PTR2E.DataInspector.NoData	No data found.
+PTR2E.DataInspector.DataEntries	Data Entries
+PTR2E.DataInspector.MaxDepth	Maximum Depth
+PTR2E.DataInspector.Info.CopyValue	Value of "{path}" copied to clipboard
+PTR2E.DataInspector.Info.CopyPath	Path "{path}" copied to clipboard
+PTR2E.DataInspector.Info.CopyRollInfo	{type}: "{value}" copied to clipboard
+PTR2E.DataInspector.Depth.Plain	Plain Data
+PTR2E.DataInspector.Depth.Functional	Include Functions
+PTR2E.DataInspector.Context.OpenInspector	Open in Data Inspector
+PTR2E.DataInspector.Settings.AllowEditing	Allow editing
+PTR2E.DataInspector.Settings.AllowEditingHint	Allows simple editing by double clicking the values. This affects all users. Responsibility is on you if you break something with this.
+PTR2E.DataInspector.Settings.AllowEditingUnsupported	Allow editing unsupported
+PTR2E.DataInspector.Settings.AllowEditingUnsupportedHint	Allows editing certain additional data types (e.g. base objects and arrays). Only delete option is provided.
+PTR2E.DataInspector.Settings.AllowUsers	Allow users
+PTR2E.DataInspector.Settings.AllowUsersHint	If enabled, users have access to the module.
+PTR2E.DataInspector.Settings.Tooltip	Display entry tooltip
+PTR2E.DataInspector.Settings.TooltipHint	Display tooltips with more straightforward display of per line information, such as complete path.
+PTR2E.DataInspector.Settings.IncludeFunctions	Include functions
+PTR2E.DataInspector.Settings.IncludeFunctionsHint	Include functions in data tree by default.
+PTR2E.DataInspector.Settings.ResultQuality	Result quality
+PTR2E.DataInspector.Settings.ResultQualityHint	Default search result quality. Higher is stricter matching, lower is less so.
+PTR2E.DataInspector.Settings.DefaultMode	Default mode
+PTR2E.DataInspector.Settings.DefaultModeHint	Default data mode.
+PTR2E.DataInspector.Settings.Fuzziness	Fuzziness
+PTR2E.DataInspector.Settings.FuzzinessHint	Search fuzziness. Left is stricter, right is more fuzzy.
+PTR2E.DataInspector.Settings.Functions	Functions
+PTR2E.DataInspector.Settings.FunctionsHint	Include getters and functions.
+PTR2E.DataInspector.Settings.Tokens.AutoScale.Name	Autoscale Tokens
+PTR2E.DataInspector.Settings.Tokens.AutoScale.Hint	Automatically scale tokens according to their Actor's Size.
+PTR2E.DataInspector.Editor.Title	Editor
+PTR2E.DataInspector.Editor.TokenWarning	Altering override data may temporarily break the actor. Re-opening the sheet should be enough to fix it.
+PTR2E.DataInspector.Editor.TypeWarning	You're changing the datatype. Be careful!
+PTR2E.DataInspector.Editor.Dangerous	THIS IS POTENTIALLY VERY DANGEROUS.
+PTR2E.DataInspector.Data.Mixed	Mixed
+PTR2E.DataInspector.Data.RollData	Roll Data
+PTR2E.DataInspector.Data.Roll	Roll Inspector
+PTR2E.DataInspector.Data.Source	Source
+PTR2E.DataInspector.Data.Derived	Derived
+PTR2E.DataInspector.Data.Override	Override
+PTR2E.DataInspector.Data.Flags	Flags
+PTR2E.DataInspector.Data.Legend	Roll data – used for formulas.<br>Derived data – as seen by the system, macros, modules, etc.<br>Source data – permanently stored data.
+PTR2E.DataInspector.DataValue.Getter	getter
+PTR2E.DataInspector.DataValue.Function	function
+PTR2E.DataInspector.DataValue.Value	Value
+PTR2E.DataInspector.DataValue.Total	Total
+PTR2E.DataInspector.DataValue.Length	{length} characters
+PTR2E.DataInspector.DataValue.Null	Null
+PTR2E.DataInspector.DataValue.Undefined	Undefined
+PTR2E.DataInspector.DataValue.Error.Unidentified	ERROR: Unidentified type
+PTR2E.DataInspector.Error.NavigationFailure	Failed to navigate to the target datapath: {path}
+PTR2E.DataInspector.Error.NoGetterEdit	Can't edit values inside getters.
+PTR2E.DataInspector.Error.UnsupportedEditType	Unsupported type for editing: {type}
+PTR2E.DataInspector.Error.SameDocument	You are already viewing this document.
+PTR2E.DataInspector.Error.InvalidDocument	This document is not supported by the Data Inspector.
+PTR2E.DataInspector.Types.undefined	Undefined
+PTR2E.DataInspector.Types.null	Null
+PTR2E.DataInspector.Types.object	Object
+PTR2E.DataInspector.Types.number	Number
+PTR2E.DataInspector.Types.boolean	Boolean
+PTR2E.DataInspector.Types.string	String
+PTR2E.DataInspector.Types.array	Array
+PTR2E.DataInspector.Types.set	Set
+PTR2E.DataInspector.Types.map	Map
+PTR2E.DataInspector.Types.collection	Collection
+PTR2E.DataInspector.Types.function	Function
+PTR2E.DataInspector.Types.getter	Getter
+PTR2E.DataInspector.Types.model	Data Model
+PTR2E.DataInspector.Types.data	Document Data
+PTR2E.DataInspector.Types.document	Document
+PTR2E.DataInspector.Types.placeable	Placeable
+PTR2E.DataInspector.Types.app	Application
+PTR2E.DataInspector.Types.pixi	PIXI graphic
+PTR2E.DataInspector.Types.custom	Custom
+PTR2E.DataInspector.Path	Path
+PTR2E.DataInspector.PathHint	Zoom in on a specific data path. (e.g. 'traits')
+PTR2E.DataInspector.Mode	Mode
+PTR2E.DataInspector.Type	Type
+PTR2E.DataInspector.Document	Document
+PTR2E.DataInspector.DocumentID	Document ID
+PTR2E.DataInspector.DataModel	Data Model
+PTR2E.DataInspector.ChildCount	Children
+PTR2E.DataInspector.StringLength	Length
+PTR2E.DataInspector.Update	Update
+PTR2E.DataInspector.Delete	Delete
+PTR2E.OK	Ok
+PTR2E.ChatContext.RerollSkill.label	Push Your Luck! (Reroll)
+PTR2E.ChatContext.RerollSkill.title	Are you sure you're Pushing Your Luck?
+PTR2E.ChatContext.RerollSkill.content	You're about to reroll a skill check. Did you receive GM Permission?
+PTR2E.ChatContext.SpendLuckSkill.label	Spend Luck to Increase DoS
+PTR2E.ChatContext.SpendLuckSkill.title	Are you sure you're Spending Luck?
+PTR2E.ChatContext.SpendLuckSkill.requires	Requires {amount} points of luck spent!
+PTR2E.ChatContext.SpendLuckSkill.content	You're about to spend {amount} Luck to increase your Degree of Success.
+PTR2E.ChatContext.SpendLuckSkill.spent	Successfully applied Luck to this roll, spending {amount} Luck from {actor}. New total: {total}
+PTR2E.ChatContext.SpendLuckAttack.label	Spend Luck
+PTR2E.ChatContext.SpendLuckAttack.hint	Select the roll to spend Luck on.
+PTR2E.ChatContext.SpendLuckAttack.title	Are you sure you're Spending Luck?
+PTR2E.ChatContext.SpendLuckAttack.requires	(Requires {amount} points of Luck)
+PTR2E.ChatContext.SpendLuckAttack.content	You're about to spend {amount} Luck.
+PTR2E.ChatContext.SpendLuckAttack.spent	Successfully applied Luck to the {type} roll, spending {amount} Luck from {actor}. New total: {total}
+PTR2E.ChatContext.RollInspector.label	Open Roll Inspector
+PTR2E.Migrations.Finished	PTR2E System Migration to version {version} completed!
+PTR2E.Migrations.OnlyGMCanUse	Only a gamemaster can use this tool.
+PTR2E.Migrations.OutsideSchemaRange	The specified range is outside the system's schema version range (between {minimum} and {maximum}).
+PTR2E.Migrations.Running	Running system migration ...
+PTR2E.Migrations.Starting	Applying PTR2E System Migration to version {version}. Please be patient and do not close your game or shut down your server.
+PTR2E.Migrations.Summary.Documents	Documents
+PTR2E.Migrations.Summary.HelpResources	An unexpected error was encountered while migrating some actors or items. If you would like further assistance, feel free to report an issue at the <a href="https://github.com/pokemon-tabletop-reunited/ptr2e/issues">system repository</a> or visit us on <a href="https://discord.gg/ptrfvtt">Discord</a> for community support.
+PTR2E.Migrations.Summary.Migrated	Migrated
+PTR2E.Migrations.Summary.Remigrate	Remigrate
+PTR2E.Migrations.Summary.Title	Migration Summary
+PTR2E.Migrations.Summary.Total	Total
+PTR2E.Migrations.Summary.Troubleshoot.Hint	Here you can run a remigration, which will attempt to automatically fix issues with actors and items.
+PTR2E.Migrations.Summary.Troubleshoot.Title	System Troubleshooting
+PTR2E.Migrations.Troubleshooting	Troubleshooting
+PTR2E.Migrations.WorldNotReady	Game world not ready: try again in a few seconds.
+PTR2E.Modifiers.power	Attack Power
+PTR2E.Modifiers.accuracy	Accuracy Stages
+PTR2E.Modifiers.evasion	Evasion Stages
+PTR2E.Modifiers.critical	Critical Hit
+PTR2E.Modifiers.attack	Attack Stat
+PTR2E.Modifiers.defense	Defense Stat
+PTR2E.Modifiers.specialAttack	Special Attack Stat
+PTR2E.Modifiers.specialDefense	Special Defense Stat
+PTR2E.Modifiers.speed	Speed Stat
+PTR2E.Modifiers.rip	Range Increment Penalty
+PTR2E.Modifiers.crit	Crit Stages
+PTR2E.Modifiers.size	Size Accuracy Modifier
+PTR2E.Effect.IncrementClock	<p>{clock} has been incremented by {value} <span style='font-size: var(--font-size-12); white-space: nowrap;'>(total: {total})</span></p><blockquote><i>Effect: {effect} has been deleted due to not having any other Changes to resolve.</i></blockquote>
+PTR2E.Effect.Immune	{target} is Immune to {effect}. No effect was applied.
+PTR2E.Effect.FIELDS.ChangeType.label	Type
+PTR2E.Effect.FIELDS.ChangeType.hint	The type of change.
+PTR2E.Effect.FIELDS.ChangeType.basic	AE-Like
+PTR2E.Effect.FIELDS.ChangeType.choice-set	Choice Set
+PTR2E.Effect.FIELDS.ChangeType.flat-modifier	Flat Modifier
+PTR2E.Effect.FIELDS.ChangeType.stage-modifier	Stage Modifier
+PTR2E.Effect.FIELDS.ChangeType.percentile-modifier	Percentile Modifier
+PTR2E.Effect.FIELDS.ChangeType.roll-option	Roll Option
+PTR2E.Effect.FIELDS.ChangeType.grant-item	Grant Item
+PTR2E.Effect.FIELDS.ChangeType.grant-effect	Grant Effect
+PTR2E.Effect.FIELDS.ChangeType.ephemeral-effect	Ephemeral Effect
+PTR2E.Effect.FIELDS.ChangeType.ephemeral-modifier	Ephemeral Modifier
+PTR2E.Effect.FIELDS.ChangeType.roll-note	Roll Note
+PTR2E.Effect.FIELDS.ChangeType.roll-effect	Roll Effect
+PTR2E.Effect.FIELDS.ChangeType.add-trait	Add Trait
+PTR2E.Effect.FIELDS.ChangeType.remove-trait	Remove Trait
+PTR2E.Effect.FIELDS.ChangeType.alter-attack	Alter Attack
+PTR2E.Effect.FIELDS.ChangeType.suppress-ability	Suppress Ability
+PTR2E.Effect.FIELDS.ChangeType.token-alterations	Token Alteration
+PTR2E.Effect.FIELDS.ChangeType.stats-alteration	Stats Alteration
+PTR2E.Effect.FIELDS.ChangeType.aura	Aura
+PTR2E.Effect.FIELDS.ChangeType.token-tag	Token Tag
+PTR2E.Effect.FIELDS.ChangeType.create-clock	Create Clock
+PTR2E.Effect.FIELDS.ChangeType.increment-clock	Increment Clock
+PTR2E.Effect.FIELDS.ChangeType.apply-tick	Apply Tick
+PTR2E.Effect.FIELDS.ChangeType.effect-alteration	Effect Alteration
+PTR2E.Effect.FIELDS.ChangeType.move-variant	Move Variant
+PTR2E.Effect.FIELDS.ChangeType.remove-effect	Remove Effect
+PTR2E.Effect.FIELDS.ChangeLabel.label	Label
+PTR2E.Effect.FIELDS.ChangeLabel.hint	The label of the change.
+PTR2E.Effect.FIELDS.ChangeMode.label	Mode
+PTR2E.Effect.FIELDS.ChangeMode.hint	The mode of the change.
+PTR2E.Effect.FIELDS.ChangeKey.label	Path
+PTR2E.Effect.FIELDS.ChangeKey.hint	The system path of the change.
+PTR2E.Effect.FIELDS.ChangeValue.label	Value
+PTR2E.Effect.FIELDS.ChangeValue.hint	The value of the change.
+PTR2E.Effect.FIELDS.ChangeSelector.label	Selector
+PTR2E.Effect.FIELDS.ChangeSelector.hint	The selector of the change.
+PTR2E.Effect.FIELDS.ChangeSlug.label	Slug
+PTR2E.Effect.FIELDS.ChangeSlug.hint	The slug of the Ability to suppress.
+PTR2E.Effect.FIELDS.ChangeText.label	Text
+PTR2E.Effect.FIELDS.ChangeText.hint	The text of the change.
+PTR2E.Effect.FIELDS.ChangeDomain.label	Domain
+PTR2E.Effect.FIELDS.ChangeDomain.hint	The domain of the change.
+PTR2E.Effect.FIELDS.ChangeUuid.label	UUID
+PTR2E.Effect.FIELDS.ChangeUuid.hint	The UUID of the change.
+PTR2E.Effect.FIELDS.ChangeUuid.invalid.notAnItemUuid	UUID must be a valid Item UUID.
+PTR2E.Effect.FIELDS.ChangeUuid.invalid.itemNotFound	Failed to find an Item with UUID "{uuid}".
+PTR2E.Effect.FIELDS.ChangeId.invalid	The ID must be a valid alphanumeric string of exactly 16 characters.
+PTR2E.Effect.FIELDS.ChangeChance.label	Chance
+PTR2E.Effect.FIELDS.ChangeChance.hint	The %chance for this effect to occur.
+PTR2E.Effect.FIELDS.ChangeAffects.label	Affects
+PTR2E.Effect.FIELDS.ChangeAffects.hint	Whether this affects 'Self', 'Origin' or 'Target'
+PTR2E.Effect.FIELDS.ChangeAffects.target	Target
+PTR2E.Effect.FIELDS.ChangeAffects.self	Self
+PTR2E.Effect.FIELDS.ChangeAffects.origin	Origin
+PTR2E.Effect.FIELDS.ChangeAffects.defensive	Defensive
+PTR2E.Effect.FIELDS.ChangeIsFixedChance.label	Is Fixed Chance?
+PTR2E.Effect.FIELDS.ChangeIsFixedChance.hint	Fixed Chance rolls are not modified by the user's EHR or the target's RES.
+PTR2E.Effect.FIELDS.ChangeReevaluateOnUpdate.label	Reevaluate on Update
+PTR2E.Effect.FIELDS.ChangeReevaluateOnUpdate.hint	Whether to reevaluate this change on update.
+PTR2E.Effect.FIELDS.ChangeAllowDuplicate.label	Allow Duplicate
+PTR2E.Effect.FIELDS.ChangeAllowDuplicate.hint	Whether to allow duplicates of this item.
+PTR2E.Effect.FIELDS.ChangeAffliction.label	Affliction
+PTR2E.Effect.FIELDS.ChangeAffliction.hint	The Affliction to apply.
+PTR2E.Effect.FIELDS.ChangeReplaceSelf.label	Replace Self
+PTR2E.Effect.FIELDS.ChangeReplaceSelf.hint	Whether to replace this item/effect with the granted item/effect
+PTR2E.Effect.FIELDS.ChangePredicate.label	Predicate
+PTR2E.Effect.FIELDS.ChangePredicate.hint	The predicate of the change.
+PTR2E.Effect.FIELDS.ChangeDisabledIf.label	Disabled If Predicate
+PTR2E.Effect.FIELDS.ChangeDisabledIf.hint	Disables the toggle checkbox if the predicate is true.
+PTR2E.Effect.FIELDS.ChangeToggleable.label	Toggleable
+PTR2E.Effect.FIELDS.ChangeToggleable.hint	Whether this Roll Option is toggleable.
+PTR2E.Effect.FIELDS.ChangeAlwaysActive.label	Always Active
+PTR2E.Effect.FIELDS.ChangeAlwaysActive.hint	Whether this Roll Option toggle should always be checked. Useful for toggles with Sub Options.
+PTR2E.Effect.FIELDS.ChangeCount.label	Countable
+PTR2E.Effect.FIELDS.ChangeCount.hint	Whether this Roll Option is countable: it will have a numeric value counting how many effects added this option.
+PTR2E.Effect.FIELDS.ChangeOption.label	Option
+PTR2E.Effect.FIELDS.ChangeTrait.label	Trait
+PTR2E.Effect.FIELDS.ChangeIsFlat.label	Apply as Flat Damage?
+PTR2E.Effect.FIELDS.ChangeIsFlat.hint	Whether this should be applied as Flat Damage rather then as Tick Damage
+PTR2E.Effect.FIELDS.DontMerge.label	Don't merge chances
+PTR2E.Effect.FIELDS.property.label	Property
+PTR2E.Effect.FIELDS.property.hint	The property of the change.
+PTR2E.Effect.FIELDS.definition.label	Definition
+PTR2E.Effect.FIELDS.definition.hint	Definition is a second predicate which is checked after the selector.
+PTR2E.Effect.FIELDS.priority.label	Priority
+PTR2E.Effect.FIELDS.priority.hint	Affliction's are applied in batches based on their priority, from lowest to highest.
+The system keeps all healing Affliction at priority 0, and all damaging Afflictions at priority 30, and in-between those numbers special cases are handled.
+
+For homebrew content we recommend using these same numbers if your Affliction is meant to be applied in the same batch as the system Afflictions.
+PTR2E.Effect.FIELDS.predicate.label	Formula Predicate
+PTR2E.Effect.FIELDS.predicate.hint	The formula's damage/healing will only be applied if this Predicate passes.
+PTR2E.Effect.FIELDS.formula.label	Formula
+PTR2E.Effect.FIELDS.formula.hint	The result of this formula will be multiplied by the afflicted target's Max HP.
+Example Input: "1/16" (this is 1 tick)
+PTR2E.Effect.FIELDS.type.label	Type
+PTR2E.Effect.FIELDS.type.hint	Whether this Affliction's formula should be applied as damage or healing.
+PTR2E.Effect.FIELDS.removeAfterCombat.label	Remove After Combat
+PTR2E.Effect.FIELDS.removeAfterCombat.hint	Whether this effect should be removed after a combat encounter ends.
+PTR2E.Effect.FIELDS.removeOnRecall.label	Remove On Recall
+PTR2E.Effect.FIELDS.removeOnRecall.hint	Whether this effect should be removed when the actor is taken out of combat (without ending combat).
+PTR2E.Effect.FIELDS.removeAfterAttacking.label	Remove After Attacking
+PTR2E.Effect.FIELDS.removeAfterAttacking.hint	Whether this effect should be removed after the next attack is resolved by the user.
+PTR2E.Effect.FIELDS.removeAfterAttacked.label	Remove After Being Attacked
+PTR2E.Effect.FIELDS.removeAfterAttacked.hint	Whether this effect should be removed after the next attack is resolved against the user.
+PTR2E.Effect.FIELDS.stacks.label	Stacks
+PTR2E.Effect.FIELDS.stacks.hint	The number of stacks this Affliction currently has.
+PTR2E.Effect.FIELDS.amount.label	Advance/Delay Amount
+PTR2E.Effect.FIELDS.amount.hint	The % to Advance (positive) or Delay (negative) the target's turn by.
+PTR2E.Effect.FIELDS.duration.value.label	Affl. Duration (Activations)
+PTR2E.Effect.FIELDS.duration.value.hint	The number of activations this Affliction will last before it is automatically deleted.
+Leave blank for Afflictions that should persist indefinitely.
+PTR2E.Effect.FIELDS.duration.remaining.label	Remaining Activations
+PTR2E.Effect.FIELDS.duration.remaining.hint	The number of activations remaining before this Affliction expires and is removed.
+PTR2E.Effect.FIELDS.start.turn.label	Applied On Activation
+PTR2E.Effect.FIELDS.start.turn.hint	The Nth activation of the actor this Affliction applies to, when the Affliction was first applied.
+Note: Generally should not be edited.
+PTR2E.Effect.FIELDS.tint.label	Icon Tint Color
+PTR2E.Effect.FIELDS.tint.hint	The color tint to apply to the effect icon.
+PTR2E.Effect.FIELDS.description.label	Effect Description
+PTR2E.Effect.FIELDS.description.hint	Description of the effect.
+PTR2E.Effect.FIELDS.disabled.label	Effect Suspended?
+PTR2E.Effect.FIELDS.disabled.hint	Whether this effect is suspended and should not be applied.
+PTR2E.Effect.FIELDS.origin.label	Effect Origin
+PTR2E.Effect.FIELDS.origin.hint	The origin of the effect if any.
+PTR2E.Effect.FIELDS.transfer.label	Transfer Effect?
+PTR2E.Effect.FIELDS.transfer.hint	Whether this effect should apply to the actor holding this item (checked), or the item itself (unchecked).
+PTR2E.Effect.FIELDS.trigger.label	Trigger
+PTR2E.Effect.FIELDS.trigger.hint	Whether this Forme should automatically apply or be manually toggled.
+PTR2E.Effect.FIELDS.trigger.manual	Manual
+PTR2E.Effect.FIELDS.trigger.automatic	Automatic
+PTR2E.Effect.FIELDS.conditions.label	Conditions
+PTR2E.Effect.FIELDS.conditions.hint	The conditions under which this Forme can be activated.
+PTR2E.Effect.FIELDS.ApplyTickMode.label	Apply Tick Mode
+PTR2E.Effect.FIELDS.ApplyTickMode.hint	Which stat should be altered?
+PTR2E.Effect.FIELDS.ApplyTickMode.HP	HP
+PTR2E.Effect.FIELDS.ApplyTickMode.PP	PP
+PTR2E.Effect.FIELDS.ApplyTickMode.Shield	Shield
+PTR2E.Effect.FIELDS.RemoveEffect.label	Removal Mode
+PTR2E.Effect.FIELDS.RemoveEffect.hint	Should all matching effects be removed or only one?
+PTR2E.Effect.FIELDS.RemoveEffect.All	All
+PTR2E.Effect.FIELDS.RemoveEffect.Oldest	Oldest
+PTR2E.Effect.TurnIntoAffliction	This effect doesn't have a duration since it's a Passive Effect.<br>Would you like to turn it into an Affliction?
+PTR2E.Effect.Fields.duration.turns.label	Affl. Duration (Activations)
+PTR2E.Effect.Fields.duration.turns.hint	The number of activations this Affliction will last before it is automatically deleted.
+Leave blank for Afflictions that should persist indefinitely.
+PTR2E.Effect.Fields.duration.startTurn.label	Applied On Activation
+PTR2E.Effect.Fields.duration.startTurn.hint	The Nth activation of the actor this Affliction applies to, when the Affliction was first applied.
+Note: Generally should not be edited.
+PTR2E.Effect.Fields.duration.remaining.label	Remaining Activations
+PTR2E.Effect.Fields.duration.remaining.hint	The number of activations remaining before this Affliction expires and is removed.
+PTR2E.Effect.Statuses.Labels.fainted	Fainted
+PTR2E.Effect.Statuses.Labels.burn	Burn
+PTR2E.Effect.Statuses.Labels.poison	Poison
+PTR2E.Effect.Statuses.Labels.blight	Blight
+PTR2E.Effect.Statuses.Labels.paralysis	Paralysis
+PTR2E.Effect.Statuses.Labels.drowsy	Drowsy
+PTR2E.Effect.Statuses.Labels.nightmares	Nightmares
+PTR2E.Effect.Statuses.Labels.frozen	Frozen
+PTR2E.Effect.Statuses.Labels.frostbite	Frostbite
+PTR2E.Effect.Statuses.Labels.desync	Desync
+PTR2E.Effect.Statuses.Labels.splinter	Splinter
+PTR2E.Effect.Statuses.Labels.slowed	Slowed
+PTR2E.Effect.Statuses.Labels.hindered	Hindered
+PTR2E.Effect.Statuses.Labels.stunted	Stunted
+PTR2E.Effect.Statuses.Labels.confused	Confused
+PTR2E.Effect.Statuses.Labels.hyper-mode	Hyper Mode
+PTR2E.Effect.Statuses.Labels.weary	Weary
+PTR2E.Effect.Statuses.Labels.exposed	Exposed
+PTR2E.Effect.Statuses.Labels.blinded	Blinded
+PTR2E.Effect.Statuses.Labels.stuck	Stuck
+PTR2E.Effect.Statuses.Labels.bound	Bound
+PTR2E.Effect.Statuses.Labels.drowning	Drowning
+PTR2E.Effect.Statuses.Labels.infested	Infested
+PTR2E.Effect.Statuses.Labels.wind-shear	Wind Shear
+PTR2E.Effect.Statuses.Labels.tased	Tased
+PTR2E.Effect.Statuses.Labels.wracked	Wracked
+PTR2E.Effect.Statuses.Labels.disabled	Disabled
+PTR2E.Effect.Statuses.Labels.nullified	Nullified
+PTR2E.Effect.Statuses.Labels.suppressed	Suppressed
+PTR2E.Effect.Statuses.Labels.lifted	Lifted
+PTR2E.Effect.Statuses.Labels.raised	Raised
+PTR2E.Effect.Statuses.Labels.destined	Destined
+PTR2E.Effect.Statuses.Labels.braced	Braced
+PTR2E.Effect.Statuses.Labels.duel	Duel
+PTR2E.Effect.Statuses.Labels.curled	Curled
+PTR2E.Effect.Statuses.Labels.chanted	Chanted
+PTR2E.Effect.Statuses.Labels.choice-locked	Choice-Locked
+PTR2E.Effect.Statuses.Labels.grounded	Grounded
+PTR2E.Effect.Statuses.Labels.cursed	Cursed
+PTR2E.Effect.Statuses.Labels.true-sight	True Sight
+PTR2E.Effect.Statuses.Labels.marked	Marked
+PTR2E.Effect.Statuses.Labels.unlucky	Unlucky
+PTR2E.Effect.Statuses.Labels.perish	Perish
+PTR2E.Effect.Statuses.Labels.invisible	Invisible
+PTR2E.Effect.Statuses.Labels.transient	Transient
+PTR2E.Effect.Statuses.Labels.fear	Fear
+PTR2E.Effect.Statuses.Labels.leech	Leech
+PTR2E.Effect.Statuses.Labels.rebound	Rebound
+PTR2E.Effect.Statuses.Labels.regen	Regen
+PTR2E.Effect.Statuses.Labels.bleed	Bleed
+PTR2E.Effect.Statuses.Labels.enraged	Enraged
+PTR2E.Effect.Statuses.Labels.charmed	Charmed
+PTR2E.Effect.Statuses.Labels.taunted	Taunted
+PTR2E.Effect.Statuses.Labels.grapple	Grapple
+PTR2E.Effect.Statuses.Labels.resolved	Resolved
+PTR2E.Effect.Statuses.Labels.boosted	Boosted
+PTR2E.Effect.Statuses.Labels.hale	Hale
+PTR2E.Effect.Statuses.Labels.argute	Argute
+PTR2E.Effect.Statuses.Labels.loafing	Loafing
+PTR2E.Effect.Statuses.Labels.advance	Advance
+PTR2E.Effect.Statuses.Labels.delay	Delay
+PTR2E.Effect.Statuses.Descriptions.fainted	<p>When a creature's HP reaches and remains at 0, it is afflicted with Fainted.</p><p>A Fainted creature cannot use Actions, does not benefit from Abilities, and is cured of all @Trait[major-affliction], @Trait[minor-affliction], @Trait[pseudo-affliction], and @Trait[stage-change] effects they possess.</p><p>Fainted is cured when the afflicted creature's HP is greater than 0.</p><p>The creature's @Affliction[weary] count increases by 1 whenever they are cured of Fainted.</p>
+PTR2E.Effect.Statuses.Descriptions.burn	The afflicted creature loses a Tick of HP at the end of each of their Activations. The creature has their default ATK Stages reduced by 1 while Burn is active.
+PTR2E.Effect.Statuses.Descriptions.poison	The afflicted creature loses a Tick of HP at the end of each of their Activations. The afflicted creature’s default SPATK Stages are reduced by 1 while Poison is active.
+PTR2E.Effect.Statuses.Descriptions.blight	At the end of the afflicted creature’s Activation, it loses X Stacks of Blight, where X is 2<sup style='font-size: x-small;'># of Activations passed with Blight</sup> and takes a Tick of HP per Stack lost. The afflicted creature’s default SPATK Stages are reduced by 1 while Blight is active. When a creature receives Blight, it loses the Poison Affliction, with Blight gaining 33% of its remaining Poison Stacks as extra Stacks on Blight. When afflicted with Poisoned X while Blighted, the creature gains +1 to its Blight Stacks.
+PTR2E.Effect.Statuses.Descriptions.paralysis	The afflicted creature's SPD is reduced by 50% and also has @Affliction[slowed] while Paralysis is active. Additionally, whenever the creature takes an Action, there is a 25% chance to apply @Affliction[tased]{Tased 2} to themselves.
+PTR2E.Effect.Statuses.Descriptions.drowsy	The Power of all of the afflicted creature's attacks is reduced by 33%, and the creature cannot utilize the [Priority X] or [Interrupt X] capabilities of their Actions. The afflicted creature's default SPDEF Stages are reduced by 1 while Drowsy is active.
+PTR2E.Effect.Statuses.Descriptions.nightmares	This Affliction can only be applied to Drowsy creatures. The Power of all of the afflicted creature's attacks is reduced by 50%, and the creature cannot utilize the [Priority X] or [Interrupt X] capabilities of their actions. The creature loses a Tick of HP at the end of each of its Activations and has their default SPDEF and ACC Stages reduced by 1 while Nightmares is active. When a creature receives Nightmares, it loses the Drowsy Affliction, and gains 33% of its remaining Drowsy Stacks onto Nightmares, and further Nightmares Stacks cannot be applied.
+PTR2E.Effect.Statuses.Descriptions.frozen	The afflicted creature is unable to use actions (either during its Activations or as interrupts/reactions), but takes 33% less damage from all sources. The afflicted creature's default EVA Stages are reduced by 1. Additional Frozen Stacks cannot be added while Frozen is on a creature. When Frozen ticks down to zero Stacks (not cured), the afflicted creature gains Frostbite 5 and their next Activation is Advanced by 50%.
+PTR2E.Effect.Statuses.Descriptions.frostbite	The afflicted creature loses a Tick of HP at the end of each of their Activations. The creature has -1 default DEF Stages while Frostbite is active.
+PTR2E.Effect.Statuses.Descriptions.desync	<p>When a creature is afflicted with @Affliction[desync], it cannot perform any Actions with the @Trait[interrupt-x] trait. When the afflicted creature is hit, it gains +1 stack of @Affliction[desync]. <br><br>At the end of the afflicted creature's next activation, all stacks of @Affliction[desync] are removed.</p><p>On removal of @Affliction[desync], the afflicted creature suffers a number of ticks of @Trait[dot] damage equal to the number of stacks removed. This is inclusive of the use of curative effects.</p>
+PTR2E.Effect.Statuses.Descriptions.splinter	The afflicted creature loses a Tick of HP when they are damaged by a Physical- or Special-Category attack. Additionally, whenever the creature takes an Action, there is a 15% chance to apply @Affliction[bleed]{Bleed 2} to themselves.
+PTR2E.Effect.Statuses.Descriptions.slowed	The afflicted creature’s Movement Scores are reduced by 50%, rounding down (minimum 2).
+PTR2E.Effect.Statuses.Descriptions.hindered	The afflicted creature has the EHR of its Attacks and Actions decreased by 15%.
+PTR2E.Effect.Statuses.Descriptions.stunted	The afflicted creature is unable to gain HP, PP, or Shields.
+PTR2E.Effect.Statuses.Descriptions.confused	The afflicted creature has its RES decreased by 10%. At the end of the afflicted creature's Activations, it has a 50% chance of using Fumble.
+PTR2E.Effect.Statuses.Descriptions.hyper-mode	While afflicted with Hyper Mode, the afflicted creature gains +20% to all of its Movement Scores, while dealing and taking 15% more damage. As well, the user’s Shadow-Type attacks have +2 default CRIT and +30% EHR. At the start of the afflicted creature’s Activations, it has:<ul><li>a 40% chance to act normally on that Activation.</li><li>a 25% chance to be Choice-Locked 1 to Shadow-Type attacks.</li><li>a 15% chance of ending its Activation and using Fumble.</li><li>a 15% chance of using Backlash.</li><li>a 5% chance to be cured of Hyper Mode.</li></ul>
+PTR2E.Effect.Statuses.Descriptions.weary	<p>While a creature is afflicted with Weary, its default ACC and EVA Stages and its EHR and RES are reduced based on how many Stacks of Weary they possess, and other rules might apply:</p><h4>1 Stack</h4><ul><li>-1 default ACC & EVA Stages</li><li>-10% EHR</li><li>-5% RES</li></ul><h4>2 Stacks</h4><ul><li>-3 default ACC & EVA Stages</li><li>-30% EHR</li><li>-20% RES</li></ul><h4>3 Stacks</h4><ul><li>-1 default ACC & EVA Stages</li><li>-50% EHR</li><li>-35% RES</li></ul><h4>4+ Stacks</h4><ul><li>The afflicted creature is unable to battle.</li></ul><p>A creature gains 1 Stack of Weary whenever they gain @Affliction[fainted]. Weary cannot wear off on its own - a creature must deliberately Rest or consume Items to remove Stacks of Weary.</p>
+PTR2E.Effect.Statuses.Descriptions.exposed	An afflicted creature has its effect RES decreased by 15% and it cannot remove Weary.
+PTR2E.Effect.Statuses.Descriptions.blinded	The afflicted creature is unable to see, ocularly. The creature has their "seeing-based" vision options disabled (standard vision, Darkvision, X-Ray Vision, etc.) and can only perceive using their other senses (as listed in their Traits). If they do not have a way to see, or have someone guiding them, they are unable to target other creatures with Attacks or Actions.
+PTR2E.Effect.Statuses.Descriptions.stuck	While afflicted with Stuck, creatures may not leave the combat area. If the afflicted creature is an owned Pokemon, it cannot willingly switch out (or be switched out by another party). When a creature with the [Trainer] or [Ace] trait would gain Stuck; they instead gain Slowed X, rather than Stuck X.
+PTR2E.Effect.Statuses.Descriptions.bound	The afflicted creature cannot willingly use any Movement. Stacks of Bound do not decrease at the end of a creature's Activation, instead the effect that applied Bound will provide a way of removing the Bound Affliction.
+PTR2E.Effect.Statuses.Descriptions.drowning	The afflicted creature loses a Tick of HP at the end of each of their Activations. The creature is Suppressed and has -1 default EVA Stage while Drowning is active.
+PTR2E.Effect.Statuses.Descriptions.infested	The afflicted creature loses a Tick of HP at the end of each of their Activations. The creature is Hindered and has -1 default DEF Stage while Infested is active.
+PTR2E.Effect.Statuses.Descriptions.wind-shear	The afflicted creature loses a Tick of HP at the end of each of their Activations. The creature has -1 default ACC Stage while Wind Shear is active.
+PTR2E.Effect.Statuses.Descriptions.tased	The afflicted creature loses a Tick of HP at the end of each of their Activations. The creature has -1 default SPDEF Stage while Tased is active.
+PTR2E.Effect.Statuses.Descriptions.wracked	The afflicted creature loses one and a half Ticks of HP at the end of each of their Activations. The creature has -1 default ATK and SPATK Stage while Wracked is active.
+PTR2E.Effect.Statuses.Descriptions.disabled	One of the afflicted creature’s attacks cannot be used, under any circumstances. The move in question is determined by the source of the disabled effect, usually being “the last attack the target used.” If this would prevent them from using any attack, they may Struggle instead.
+PTR2E.Effect.Statuses.Descriptions.nullified	One of the afflicted creature’s abilities is negated, and cannot be activated or benefited from. The ability in question is determined by the source of the nullification, usually determined randomly.
+PTR2E.Effect.Statuses.Descriptions.suppressed	The afflicted creature spends 50% more PP on all actions that use PP, minimum 1.
+PTR2E.Effect.Statuses.Descriptions.lifted	The afflicted creature is held aloft. The creature cannot use [Movement] other than [Teleport] while Lifted and is otherwise considered @Affliction[stuck] and @Affliction[raised] for the duration. A Lifted creature also suffers -4 EVA Stages.
+PTR2E.Effect.Statuses.Descriptions.raised	While a creature is Raised, it is immune to attacks and effects with the [Earthbound] trait.
+PTR2E.Effect.Statuses.Descriptions.destined	When the afflicted creature deals damage with a Physical- or Special-Category Attack to the source of Destined, the afflicted creature is inflicted with the same amount of damage.
+PTR2E.Effect.Statuses.Descriptions.braced	while a creature is Braced, its default DEF and SPDEF Stages are increased by +2 and its default ATK and SPATK Stages are decreased by 1. Additionally, a Braced creature is immune to critical damage. A creature loses the Brace Affliction after it Moves or makes an Attack of its own accord.
+PTR2E.Effect.Statuses.Descriptions.duel	while a creature is afflicted by Duel, the creature and the source of the Affliction have [Crit 2] on attacks they use against one another, and take and deal 1/3 less damage from/to creatures other than themselves. Creatures afflicted with Duel and the source of the Duel are also Stuck. If either the source or afflicted creature Faint or are otherwise removed from battle, the Duel Affliction is removed.
+PTR2E.Effect.Statuses.Descriptions.curled	while Curled, a creature cannot use Held Items and has +1 default DEF Stage. Additionally, moves with the [Curl] Trait have their Power doubled while their user is Curled.
+PTR2E.Effect.Statuses.Descriptions.chanted	If an attack were to deal critical damage to a creature with Chanted, the attack instead deals damage as if it were not a Critical Hit.
+PTR2E.Effect.Statuses.Descriptions.choice-locked	While Choice-Locked, a creature may only use the last attack or action it used. A creature with the Choice-Locked affliction cannot gain further stacks of Choice-Locked in any way. Choice-Locked ends in the event you are unable to perform the choice-locked action.
+PTR2E.Effect.Statuses.Descriptions.grounded	While Grounded, creatures become unable to use their [Flight] movement, nor can they be Lifted or Raised and have those effects removed.
+PTR2E.Effect.Statuses.Descriptions.cursed	While Cursed, an afflicted creature loses three ticks of HP at the end of each of their Activations.
+PTR2E.Effect.Statuses.Descriptions.true-sight	<p>The afflicted creature ignores invisibility and illusions.</p><p>Additionally, the user's Normal- and Fighting-Type attacks can hit Ghost-Type creatures, and the user's Ghost-Type attacks can hit Normal-Type creatures.</p>
+PTR2E.Effect.Statuses.Descriptions.marked	While Marked, all creatures unallied to the afflicted creature and within 8m of it can only target the Marked creature with their attacks. Whenever the creature with Marked is hit by an Attack, reduce the Stack Value of its Marked by 1. A creature that starts or enters the Marked creature's range at any point during their Activation must from that moment on target the Marked creature with any attacks they make, even when leaving the 8m range of the Marked effect.
+PTR2E.Effect.Statuses.Descriptions.unlucky	An afflicted creature cannot utilize its Luck, has its effect RES decreased by 20% and the EHR of its Attacks and Actions decreased by 30%.
+PTR2E.Effect.Statuses.Descriptions.perish	When a creature’s Perish count hits 0, the creature's HP is set to 0. Humans and ‘Ace’ creatures gain Weary 1 instead of losing HP when their Perish count is 0. The Perish Affliction is removed if a creature is switched out or leaves combat. A creature already suffering from Perish will have its duration shortened by 1 when it would normally gain additional Stacks of Perish.
+PTR2E.Effect.Statuses.Descriptions.invisible	<p>The afflicted creature vanishes from sight, and require a special sense to be targeted by Attacks, as covered by Foundry automation.</p><p>Additionally, while Invisible, the creature gains +1 Evasion Stage against AoE Attacks.</p><p>Invisible ends after the creature fully resolves an Attack, after an Attack hitting it is fully resolved, by using a Free Action to end Invisible, or by the end conditions of the effect that granted Invisible.</p><blockquote>You may always attempt to use an attack on a certain tile to try to hit something you cannot see, when doing so, resolve the attack as a Blind GM Roll with a -1 Accuracy Stage penalty.</blockquote>
+PTR2E.Effect.Statuses.Descriptions.transient	The afflicted creature, while still visible, is able to traverse through any material, as if it wasn’t even there. It may use any of its Movements to move through the air or any substance (as if it were always on or in the appropriate substance), ignoring any and all Blocking Terrain. Attacks from unafflicted creatures targeting the user have -40 Accuracy, and afflicted creatures take and deal 75% less damage to/from unafflicted creatures. The afflicted creature loses 1 PP (or gains 1 Weary, if at 0 PP) per Activation while Transient (currently not automated). If the afflicted creature loses Transient while it is an space occupied by a solid material or Blocking Terrain, the creature is forcefully Moved to the nearest open space, taking 2 Ticks of HP per meter Moved.
+PTR2E.Effect.Statuses.Descriptions.fear	The afflicted creature has its effect RES decreased by 15% and their Physical- and Special-Category Attacks have their Power reduced by 25%.
+PTR2E.Effect.Statuses.Descriptions.leech	The afflicted creature loses two Ticks of HP at the end of each of their Activations and the Source that applied Leech gains HP equal to the amount the afflicted creature lost.
+PTR2E.Effect.Statuses.Descriptions.rebound	Damage inflicted on the afflicted creature by Physical- or Special-Category attactks deals ¼ of the inflicted damage on the attacking creature.
+PTR2E.Effect.Statuses.Descriptions.regen	When a creature with Regen concludes an Activation, they heal a Tick of HP.
+PTR2E.Effect.Statuses.Descriptions.bleed	When a creature with Bleed concludes an Activation, they lose a Tick of HP.
+PTR2E.Effect.Statuses.Descriptions.enraged	A creature may only use Physical- or Special-Category moves while it is Enraged.
+PTR2E.Effect.Statuses.Descriptions.charmed	The afflicted creature believes the source of Infatuation is a dear friend or romantic interest. Afflicted creatures have a 50% chance of being unable to target the source of their infatuation with an attack, and have -2 EVA Stages against attacks from the source of their infatuation.
+PTR2E.Effect.Statuses.Descriptions.taunted	The afflicted creature does 40% less damage to creatures other than the source of Taunted. The afflicted creature cannot use Status-category attacks for the duration of Taunted.
+PTR2E.Effect.Statuses.Descriptions.grapple	The afflicted creature possesses -1 default ACC and EVA and may only take Actions with the [Grapple] trait. Creatures that are not in control of a Grapple are also Bound. A creature in control of the Grapple can take a Free Action on their turn to end their participation in Grapple. The creature in control of the Grapple is treated as having the non-in-control creature(s) as being Mounted on itself.<br>If an afflicted creature is the only participant of a Grapple, they lose this Affliction. Hostile actions made whilst Grappled must target a participant of the Grapple.
+PTR2E.Effect.Statuses.Descriptions.boosted	An afflicted creature has its Physical- and Special-Category Attacks deal 25% more damage.
+PTR2E.Effect.Statuses.Descriptions.resolved	An afflicted creature takes 20% less damage from Physical- and Special-Category Attacks.
+PTR2E.Effect.Statuses.Descriptions.hale	An afflicted creature has its effect RES increased by 10%.
+PTR2E.Effect.Statuses.Descriptions.argute	An afflicted creature has the EHR of its Attacks and Actions increase by 25%.
+PTR2E.Effect.Statuses.Descriptions.loafing	<p>A creature automatically gains this Affliction automatically if they are 2+ levels above their Team Leader's level. This Affliction's Stack Count is dynamically determined based on the level of the Afflicted creature and that of their Team Leader. This Affliction applies an assortment of penalties that scale up based on how many Stacks are present:</p><h4>1 Stack</h4><ul><li>-15% to all Damage dealt with Physical- and Special-Category Attacks</li><li>-15% to all Skill checks</li><li>-1 default SPD Stage</li><li>+15% PP Cost</li></ul><h4>2 Stacks</h4><ul><li>-30% to all Damage dealt with Physical- and Special-Category Attacks</li><li>-30% to all Skill Checks</li><li>-1 default SPD Stage</li><li>+30% PP Cost</li><li>-10 flat Accuracy</li><li>Gain @Affliction[unlucky]</li></ul><h4>3 Stacks</h4><ul><li>-50% to all Damage dealt with Physical- and Special-Category Attacks</li><li>-50% to all Skill checks</li><li>-2 default SPD Stage</li><li>+50% PP Cost</li><li>-20 flat Accuracy</li><li>Gain @Affliction[unlucky]</li><li>-2 to all Movement Scores</li></ul><h4>4 Stacks</h4><ul><li>-80% to all Damage dealt with Physical- and Special-Category Attacks</li><li>-80% to all Skill checks</li><li>-2 default SPD Stage</li><li>+80% PP Cost</li><li>-30 flat Accuracy</li><li>Gain @Affliction[unlucky]</li><li>-5 to all Movement Scores</li></ul>
+PTR2E.Effect.Statuses.Descriptions.advance	The afflicted creature's next Activation is Advanced by XY%. Default is 10%.
+PTR2E.Effect.Statuses.Descriptions.delay	The afflicted creature's next Activation is Delayed by XY%. Default is 10%.
+PTR2E.EffectSheet.Tabs.overview.label	Overview
+PTR2E.EffectSheet.Tabs.details.label	Details
+PTR2E.EffectSheet.Tabs.changes.label	Changes
+PTR2E.EffectSheet.Tabs.effects.label	Effects
+PTR2E.EffectSheet.Conditions.weather	Active Weather
+PTR2E.EffectSheet.Conditions.item	Equipped Item
+PTR2E.EffectSheet.Conditions.ability	Equipped Ability
+PTR2E.EffectSheet.ChangeEditor.General.Primitive	Primitive
+PTR2E.EffectSheet.ChangeEditor.General.Brackets	Brackets
+PTR2E.EffectSheet.ChangeEditor.General.Value	Value
+PTR2E.EffectSheet.ChangeEditor.General.Range	Range
+PTR2E.EffectSheet.ChangeEditor.Controls.Edit	Edit as JSON
+PTR2E.EffectSheet.ChangeEditor.Controls.Remove	Delete Change
+PTR2E.EffectSheet.ChangeEditor.Controls.Close	Close Editor
+PTR2E.EffectSheet.ChangeEditor.Controls.Apply	Apply Changes
+PTR2E.EffectSheet.ChangeEditor.Controls.Add	Create Change
+PTR2E.EffectSheet.ChangeEditor.Errors.UnableToSaveDueToValidationFailure	Unable to save changes due to validation failure(s). Please check the changes and resolve the issues.
+PTR2E.EffectSheet.ChangeEditor.Errors.ChangeSyntax	Syntax error in Change/Predicate definition: {message}
+PTR2E.ActorSystem.FIELDS.traits.label	Traits
+PTR2E.ActorSystem.FIELDS.traits.hint	The traits of the actor.
+PTR2E.ActorSystem.FIELDS.advancement.label	Advancement
+PTR2E.ActorSystem.FIELDS.advancement.hint	The advancement of the actor.
+PTR2E.ActorSystem.FIELDS.advancement.advancementPoints.available.label	Available Advancement Point(s)
+PTR2E.ActorSystem.FIELDS.advancement.advancementPoints.available.hint	The number of advancement points available to the actor.
+PTR2E.ActorSystem.FIELDS.experience.label	Experience
+PTR2E.ActorSystem.FIELDS.experience.hint	The experience of the actor.
+PTR2E.ActorSystem.FIELDS.advancement.experience.label	Experience
+PTR2E.ActorSystem.FIELDS.advancement.experience.hint	The experience of the actor.
+PTR2E.ActorSystem.FIELDS.attributes.label	Attributes
+PTR2E.ActorSystem.FIELDS.attributes.hint	The attributes of the actor.
+PTR2E.ActorSystem.FIELDS.skills.label	Skills
+PTR2E.ActorSystem.FIELDS.skills.hint	The skills of the actor.
+PTR2E.ActorSystem.FIELDS.skills.options	Skill List Options
+PTR2E.ActorSystem.FIELDS.skills.toggleHidden	Toggle Hidden Skills
+PTR2E.ActorSystem.FIELDS.skills.editSkills	Open Skills Editor
+PTR2E.ActorSystem.FIELDS.skills.luckRoll	Roll 'End of Day' Luck Check
+PTR2E.ActorSystem.FIELDS.gender.label	Gender
+PTR2E.ActorSystem.FIELDS.gender.male	Male
+PTR2E.ActorSystem.FIELDS.gender.female	Female
+PTR2E.ActorSystem.FIELDS.gender.genderless	Genderless
+PTR2E.ActorSystem.FIELDS.shiny.label	Shiny
+PTR2E.Clocks.Global.Add	Add Clock
+PTR2E.Clocks.Global.Delete.Title	Delete Clock
+PTR2E.Clocks.Global.Delete.Message	Are you sure you want to delete clock: {label}?
+PTR2E.Clocks.Global.Delete.Confirm	Delete
+PTR2E.Clocks.Global.Delete.Cancel	Cancel
+PTR2E.Clocks.Global.Editor.TitleEdit	Edit Clock: {label}
+PTR2E.Clocks.Global.Editor.TitleAdd	Create Clock
+PTR2E.CaptureDialog.Title	Capture Resolution
+PTR2E.CaptureDialog.Instructions	To which Trainer should this captured actor be assigned?
+PTR2E.CaptureDialog.Trainer.label	Trainer
+PTR2E.CaptureDialog.Party.label	Add to Party
+PTR2E.CaptureDialog.Party.hint	Whether the captured actor should be added to the party.
+PTR2E.MoveSystem.FIELDS.grade.label	Grade
+PTR2E.MoveSystem.FIELDS.grade.hint	The grade of the move.
+PTR2E.ActorSheet.StatsFormTitle	Stats Manager
+PTR2E.ActorSheet.Species	Species Editor
+PTR2E.ActorSheet.Inspector	Open Data Inspector
+PTR2E.ActorSheet.Rest	Rest & Relaxation
+PTR2E.ActorSheet.PartySheet	Open Party Sheet
+PTR2E.ActorSheet.OpenDex	Open Dex
+PTR2E.ActorSheet.Dex	Dex
+PTR2E.ActorSheet.Sync	Sync Item Data
+PTR2E.ActorSheet.DexSync	Sync Dex
+PTR2E.ActorSheet.DexSyncPrompt.Title	Synchronize Dex
+PTR2E.ActorSheet.DexSyncPrompt.Prompt	</h3><p style="text-align: center; padding: 0 0.5rem;">Please select with whom this Dex should be synchronized?<br><b>Please note</b>: This will overwrite the Dex of the target with this current Dex.</p>
+PTR2E.ActorSheet.DexSyncPrompt.NoResult	No valid targets found for Dex synchronization.
+PTR2E.ActorSheet.DexSyncPrompt.Success	Successfully synchronized Dexes.
+PTR2E.ActorSheet.Tools	Tools
+PTR2E.ActorSheet.HeightWeight	Height & Weight
+PTR2E.ActorSheet.CarryType	Change Carry Type
+PTR2E.ActorSheet.Temporary.Active	This item <u>was</u> created using IP.<br>Click to toggle.
+PTR2E.ActorSheet.Temporary.Inactive	This item was <u>not</u> created with IP.<br>Click to toggle.
+PTR2E.ActorSheet.ResetIP.title	Reset IP for {name}?
+PTR2E.ActorSheet.ResetIP.content	Are you sure you wish to reset your IP to the Max, and delete all Temporary Consumables on this actor?
+PTR2E.ActorSheet.Tabs.overview.label	Overview
+PTR2E.ActorSheet.Tabs.actions.label	Actions
+PTR2E.ActorSheet.Tabs.actions.combat.label	Combat Actions
+PTR2E.ActorSheet.Tabs.actions.downtime.label	Downtime Actions
+PTR2E.ActorSheet.Tabs.actions.exploration.label	Exploration Actions
+PTR2E.ActorSheet.Tabs.actions.other.label	Generic Actions
+PTR2E.ActorSheet.Tabs.inventory.label	Inventory
+PTR2E.ActorSheet.Tabs.skills.label	Skills
+PTR2E.ActorSheet.Tabs.clocks.label	Crafting & Clocks
+PTR2E.ActorSheet.Tabs.perks.label	Perks & Abilities
+PTR2E.ActorSheet.Tabs.biography.label	Biography
+PTR2E.ActorSheet.Tabs.effects.label	Effects
+PTR2E.ActorSheet.CreateItem	Create Item
+PTR2E.ActorSheet.Browse	Search in Compendium Browser
+PTR2E.ActorSheet.KnownAttacks.hint	Drag & Drop moves onto the actor / known attack sheet to add them as available options.<br><br>Drag & Drop from the Known Attack's sheet onto the Actor's Attack Slots to assign moves to the slots!
+PTR2E.ActorSheet.AvailableAbilities.hint	Drag & drop abilities onto the Actor sheet or the Available Abilities pop-out window to add them as available options. Then, you drag & drop from the Available Abilities pop-out window into an open Ability Slot to assign abilities to the slots!<br><br>Actors gain additional Ability Slots at level 20, 50 and 80. Whenever you gain an Ability from your Species beyond Starting, it must be slotted in these additional Ability Slots. Starting Abilities may be slotted in any slots (meaning, creatures with one Starting Ability will always have that one slotted in the first slot at all times).<br><br> Additional Abilities learned through other sources (i.e. via Perks and Tutoring) may only ever be slotted in the 2nd through 4th slots.
+PTR2E.ActorSheet.Buttons.perkWeb	Open Perk Web
+PTR2E.ActorSheet.Components.actor	Open Actor
+PTR2E.ActorSheet.Components.toggle-hidden-skills	Toggle Hidden Skills
+PTR2E.ActorSheet.Components.EffectComponent.title	{actor}'s Effects
+PTR2E.ActorSheet.Components.ToggleComponent.title	{actor}'s Toggles
+PTR2E.ActorSheet.Components.SkillsComponent.title	{actor}'s Skills
+PTR2E.ActorSheet.Components.FavouriteSkillsComponent.title	{actor}'s Favourite Skills
+PTR2E.ActorSheet.Components.AbilitiesComponent.title	{actor}'s Abilities
+PTR2E.ActorSheet.Components.PerksComponent.title	{actor}'s Perks
+PTR2E.ActorSheet.Components.MovementComponent.title	{actor}'s Movement
+PTR2E.ActorSheet.Components.Effects.title	{actor}'s Effects
+PTR2E.ActorSheet.Components.Effects.tooltip	Popout Effects
+PTR2E.ActorSheet.Components.Toggles.title	{actor}'s Toggles
+PTR2E.ActorSheet.Components.Toggles.tooltip	Popout Toggles
+PTR2E.ActorSheet.Components.Skills.title	{actor}'s Skills
+PTR2E.ActorSheet.Components.Skills.tooltip	Popout Skills
+PTR2E.ActorSheet.Components.Abilities.tooltip	Popout Abilities
+PTR2E.ActorSheet.Components.Perks.tooltip	Popout Perks
+PTR2E.ActorSheet.Components.Movement.title	{actor}'s Movement
+PTR2E.ActorSheet.Components.Movement.tooltip	Popout Movement
+PTR2E.ActorSheet.Inventory.CreateItem	Create Item
+PTR2E.ActorSheet.Inventory.EditItem	Edit Item
+PTR2E.ActorSheet.Inventory.DeleteItem	Delete Item
+PTR2E.ActorSheet.Inventory.Grade	Actor Grade
+PTR2E.ActorSheet.Unspent	{num} Unspent
+PTR2E.ActorSheet.Settings.Content	Other Action Settings can be found here.
+PTR2E.ActorSheet.Settings.Title	Actor Settings
+PTR2E.ActorSheet.Settings.Save	Save Settings
+PTR2E.ActorSheet.Alliance.Default	Default ({alliance})
+PTR2E.ActorSheet.Alliance.Party	Party
+PTR2E.ActorSheet.Alliance.Opposition	Opposition
+PTR2E.ActorSheet.Alliance.Neutral	Neutral
+PTR2E.ActorSidebar.Party.Label	{name}'s Party
+PTR2E.Rest.Camp.label	Camp
+PTR2E.Rest.Camp.hint	
+PTR2E.Rest.PkmnCenter.label	Pokémon Center
+PTR2E.Rest.PkmnCenter.hint	
+PTR2E.Rest.HealthRestoration.label	% HP Restored
+PTR2E.Rest.HealthRestoration.hint	
+PTR2E.Rest.Notifications.Success	Resting applied successfully
+PTR2E.Rest.Notifications.Info	Resting...
+PTR2E.Folder.Sheet.Owner.Label	Owner
+PTR2E.Folder.Sheet.Owner.Hint	Drag actor here to transform this folder into a Party Folder
+PTR2E.Folder.Sheet.Owner.Remove	Remove Owner
+PTR2E.Folder.Sheet.Team.Label	Team Members
+PTR2E.Folder.Sheet.Team.Hint	Drag actor here to transform this folder into a Team Folder
+PTR2E.ArtMap.Title	World Art Map Editor
+PTR2E.ArtMap.Header	<p>This is the World Art Map Editor, which allows you to set-up Custom Art Maps for your world without needing to create a module.</p><p>Art Maps are what the system uses to generate the correct token images for creatures generated using Blueprints. For more information, check <a href='https://2e.ptr.wiki/en/guides/custom-art-map'>the Guide on our Wiki</a>.</p>
+PTR2E.ArtMap.Save	Save Art Map
+PTR2E.ArtMap.Check	Drag & Drop a species item here to check if it would result in a valid token image.
+PTR2E.ArtMap.Results.InvalidItem	The dropped item is not a valid Species item.
+PTR2E.ArtMap.Results.NotFound	No valid token image found for species: {slug}.
+PTR2E.ArtMap.Results.NoResult	Unable to determine token image for species: {slug} with number: {number} and form: {form}.
+PTR2E.ArtMap.Results.Title	Located Image for {name}
+PTR2E.ArtMap.InvalidJSON	The Art Map data is not valid JSON. Please correct the errors and try again.
+PTR2E.Settings.ArtMap.Name	World Art Map
+PTR2E.Settings.ArtMap.Label	Open Editor
+PTR2E.Settings.ArtMap.Hint	Manage the World Art Map used for generating token images for Blueprints.
+PTR2E.Settings.Sidebar.Header	PTR 2e System Settings
+PTR2E.Settings.DevMode.Name	Developer Mode
+PTR2E.Settings.DevMode.Hint	Enable developer mode, this will allow you to commit changes to the Github repository.
+PTR2E.Settings.PlayerFolderCreatePermission.Name	Player Folder Creation
+PTR2E.Settings.PlayerFolderCreatePermission.Hint	Allow the ability for players to create folders from the Party Sheet.
+PTR2E.Settings.PlayerEndTurnPermission.Name	Player End Turn Permission
+PTR2E.Settings.PlayerEndTurnPermission.Hint	Allow the ability for players to end their turn.
+PTR2E.Settings.Traits.Name	Traits Settings
+PTR2E.Settings.Traits.Label	Open Menu
+PTR2E.Settings.Traits.Hint	Manage Traits available in the System
+PTR2E.Settings.Traits.Title	Traits Settings
+PTR2E.Settings.Traits.systemTraits.Label	System Traits
+PTR2E.Settings.Traits.systemTraits.Hint	These traits are defined by the system itself and can therefore not be deleted.<br>You can however override the properties by declaring a User Trait with the same name.<br><br>Please keep in mind that any attached automation to traits will not adhere to overriden core traits.
+PTR2E.Settings.Traits.userTraits.Label	User Traits
+PTR2E.Settings.Traits.userTraits.Hint	Custom traits defined by the Game Master.<br><br>If a trait with the same name as a system trait is defined here, it will override the system trait.
+PTR2E.Settings.Traits.moduleTraits.Label	Module Traits
+PTR2E.Settings.Traits.moduleTraits.Hint	Traits added through a module, they cannot be edited by Game Masters.
+PTR2E.Settings.Skills.Name	Skills Settings
+PTR2E.Settings.Skills.Label	Open Menu
+PTR2E.Settings.Skills.Hint	Manage Skills available in the System
+PTR2E.Settings.Skills.Title	Skills Settings
+PTR2E.Settings.Skills.systemSkills.Label	System Skills
+PTR2E.Settings.Skills.systemSkills.Hint	These skills are defined by the system itself and can therefore not be deleted.<br>Although they can be hidden by default.
+PTR2E.Settings.Skills.userSkills.Label	User Skills
+PTR2E.Settings.Skills.userSkills.Hint	Custom skills defined by the Game Master.
+PTR2E.Settings.Skills.moduleSkills.Label	Module Skills
+PTR2E.Settings.Skills.moduleSkills.Hint	Skills added through a module, they cannot be edited by Game Masters.
+PTR2E.Settings.Skills.description	Optional description that displays on hover of a Skill
+PTR2E.Settings.Skills.deleteSkill.Title	Delete Skill: {name}
+PTR2E.Settings.Skills.deleteSkill.Content	Are you sure you want to delete the skill: {name}?
+PTR2E.Settings.WorldSchemaVersion.Name	World Schema Version
+PTR2E.Settings.WorldSchemaVersion.Hint	The version of the world schema. Don't change this unless you know what you're doing.
+PTR2E.Settings.PokemonTypes.Name	Type Editor
+PTR2E.Settings.PokemonTypes.Label	Open Editor
+PTR2E.Settings.PokemonTypes.Hint	Manage the Elemental Types available in the system.
+PTR2E.Settings.Tokens.Autoscale.Name	Autoscale Tokens
+PTR2E.Settings.Tokens.Autoscale.Hint	Enables auto scaling for smaller tokens.
+PTR2E.Settings.ExpandRolls.Name	Auto Expand Rolls
+PTR2E.Settings.ExpandRolls.Hint	Expand the roll details by default.
+PTR2E.Settings.Settings	Settings
+PTR2E.Settings.CompendiumBrowserSources.DeleteAllInfo	All compendium documents will become browseable, including those with empty sources.
+PTR2E.Settings.CompendiumBrowserSources.DeleteAllQuestion	Are you sure you want to reset all settings for included sources?
+PTR2E.Settings.CompendiumBrowserSources.DeleteAllTitle	Reset Settings
+PTR2E.Settings.CompendiumBrowserSources.Hint	Settings to display only entries with specified sources in the compendium browser.
+PTR2E.Settings.CompendiumBrowserSources.IgnoreAsGM	Let GMs ignore filtering and see all entries.
+PTR2E.Settings.CompendiumBrowserSources.Name	Included Sources
+PTR2E.Settings.CompendiumBrowserSources.ShowEmptySources	Do not filter entries with empty sources.
+PTR2E.Settings.CompendiumBrowserSources.ShowUnknownSources	Do not filter entries with unknown sources.
+PTR2E.Settings.CompendiumBrowserSources.SourcesListHeader	Specified Sources
+PTR2E.Settings.CompendiumBrowserPacks.Hint	Settings to exclude packs from loading
+PTR2E.Settings.CompendiumBrowserPacks.Name	Compendium Browser Packs
+PTR2E.Settings.Blueprint.Name	Blueprint Settings
+PTR2E.Settings.Blueprint.Hint	You should not be seeing this, you likely are because of a module like Monk's Player Settings. These settings are located under a separate tab on the left.
+PTR2E.Settings.Blueprint.Label	Blueprint Defaults
+PTR2E.Settings.Blueprint.Level.Name	Default Blueprint Level
+PTR2E.Settings.Blueprint.Level.Hint	The level must be a positive integer, a range in the format `a-b`, a Rolltable UUID or blank (random).
+PTR2E.Settings.Blueprint.Shiny.Name	Default Blueprint Shiny
+PTR2E.Settings.Blueprint.Shiny.Hint	The % chance for the Pokémon to be shiny.
+PTR2E.Settings.Blueprint.Nature.Name	Default Blueprint Nature
+PTR2E.Settings.Blueprint.Nature.Hint	The nature must be a valid nature, a UUID to a Rolltable or blank (random).
+PTR2E.Settings.Blueprint.Gender.Name	Default Blueprint Gender
+PTR2E.Settings.Blueprint.Gender.Hint	The gender of the Pokémon, if 'Random' is selected, the species' gender ratio is used.
+PTR2E.Settings.Blueprint.Perk.Name	Default Blueprint Perk Config
+PTR2E.Settings.Blueprint.Perk.Hint	Label or ID of the globally saved Perk Generator Config.
+PTR2E.Settings.Metagame.Name	Metagame Settings
+PTR2E.Settings.Metagame.Hint	You should not be seeing this, you likely are because of a module like Monk's Player Settings. These settings are located under a separate tab on the left.
+PTR2E.Settings.Metagame.Label	Metagame Settings
+PTR2E.Settings.Metagame.ShowAccuracy.Name	Show Accuracy
+PTR2E.Settings.Metagame.ShowAccuracy.Hint	Whether the Accuracy details can be seen by players or not. 'Full' allows players to see all the details on hover, 'Result' only shows the result of the roll, 'Result (Ally only)' only shows the result of the roll for allied rolls, otherwise hides it, and 'None' hides it completely. Please note that the dice result for Accuracy & Crit Rolls made by players will always be shown to them, so that they may spend Luck on them.
+PTR2E.Settings.Metagame.ShowAccuracy.Full	Full
+PTR2E.Settings.Metagame.ShowAccuracy.Result	Result
+PTR2E.Settings.Metagame.ShowAccuracy.AllyOnlyResult	Result (Ally only)
+PTR2E.Settings.Metagame.ShowAccuracy.None	None
+PTR2E.Settings.Metagame.ShowDamage.Name	Show Damage
+PTR2E.Settings.Metagame.ShowDamage.Hint	Whether the Damage Roll & Details can be seen by players or not. 'Full' allows players to see all the details on hover, 'Result' only shows the result of the roll, 'Result (Ally only)' only shows the result of the roll for allied rolls, otherwise hides it, and 'None' hides it completely.
+PTR2E.Settings.Metagame.ShowDamage.Full	Full
+PTR2E.Settings.Metagame.ShowDamage.Result	Result
+PTR2E.Settings.Metagame.ShowDamage.AllyOnlyResult	Result (Ally only)
+PTR2E.Settings.Metagame.ShowDamage.None	None
+PTR2E.Settings.Metagame.ShowEffectRolls.Name	Show Effect Rolls
+PTR2E.Settings.Metagame.ShowEffectRolls.Hint	Whether the Effect Rolls can be seen by players or not. 'Full' allows players to see all the details on hover, 'Result' only shows the result of the roll, 'Result (Ally only)' only shows the result of the roll for allied rolls, otherwise hides it, and 'None' hides it completely.
+PTR2E.Settings.Metagame.ShowEffectRolls.Full	Full
+PTR2E.Settings.Metagame.ShowEffectRolls.Result	Result
+PTR2E.Settings.Metagame.ShowEffectRolls.AllyOnlyResult	Result (Ally only)
+PTR2E.Settings.Metagame.ShowEffectRolls.None	None
+PTR2E.Settings.Metagame.ShowDamageTaken.Name	Show Damage Taken
+PTR2E.Settings.Metagame.ShowDamageTaken.Hint	Whether the 'Damage Taken' message of non-allied units should show all details or not. 'Show' will have all information available for players, 'Hide' will remove any numbers & other details from the message for Players.
+PTR2E.Settings.Metagame.ShowDamageTaken.Show	Show
+PTR2E.Settings.Metagame.ShowDamageTaken.Hide	Hide
+PTR2E.Settings.Preferences.Name	User Preferences
+PTR2E.Settings.Preferences.Hint	You should not be seeing this, you likely are because of a module like Monk's Player Settings. These settings are located under a separate tab on the left.
+PTR2E.Settings.Preferences.Label	User Preferences
+PTR2E.Settings.Preferences.MustTarget.Name	Force Targeting before Attack
+PTR2E.Settings.Preferences.MustTarget.Hint	When Enabled, you will be forced to target any amount of creatures before you can resolve an attack.
+PTR2E.Settings.Preferences.OpenSidebar.Name	Automatically Open Sidebar
+PTR2E.Settings.Preferences.OpenSidebar.Hint	When Enabled, the sidebar will automatically open whenever you load foundry.
+PTR2E.Settings.Preferences.SidebarTab.Name	Default Sidebar Tab
+PTR2E.Settings.Preferences.SidebarTab.Hint	The tab that will be opened by default on game launch.
+PTR2E.Settings.Preferences.SidebarTab.Chat	Chat
+PTR2E.Settings.Preferences.SidebarTab.Combat	Combat
+PTR2E.Settings.Preferences.SidebarTab.Scenes	Scenes (GMs only)
+PTR2E.Settings.Preferences.SidebarTab.Actors	Actors
+PTR2E.Settings.Preferences.SidebarTab.Items	Items
+PTR2E.Settings.Preferences.SidebarTab.Journals	Journals
+PTR2E.Settings.Preferences.SidebarTab.Tables	Tables
+PTR2E.Settings.Preferences.SidebarTab.Cards	Cards
+PTR2E.Settings.Preferences.SidebarTab.Macros	Macros
+PTR2E.Settings.Preferences.SidebarTab.Playlists	Playlists
+PTR2E.Settings.Preferences.SidebarTab.Compendium	Compendiums
+PTR2E.Settings.Preferences.SidebarTab.Settings	Settings
+PTR2E.Settings.TutorList.Label	Open Editor
+PTR2E.Settings.TutorList.Name	Tutor List Editor
+PTR2E.Settings.TutorList.Title	Tutor List Editor
+PTR2E.Settings.TutorList.Hint	Manage Tutor Lists and their contents.
+PTR2E.Settings.Playtest.Name	Playtest Settings
+PTR2E.Settings.Playtest.Hint	You should not be seeing this, you likely are because of a module like Monk's Player Settings. These settings are located under a separate tab on the left.
+PTR2E.Settings.Playtest.Label	Playtest Settings
+PTR2E.Settings.Playtest.AVChanges.Name	AV Playtest (#1842)
+PTR2E.Settings.Playtest.AVChanges.Hint	Playtest to better balance the AV formula for mid-high level play. Only use Playtest settings if you know what you are doing, these are subject to change and will be removed in a future update!
+PTR2E.SkillsEditor.ResetSkills.title	Reset Skills for {name}
+PTR2E.SkillsEditor.ResetSkills.content	Are you sure you want to reset the skills for {name}?<br>This will remove all RV investment completely and cannot be undone.
+PTR2E.SkillsEditor.ChangeResources.title	Change Resources for {name}
+PTR2E.SkillsEditor.ChangeResources.content	<header style='color: var(--hint-text-color);'><h3 style='color: var(--hint-text-color); margin-bottom: 0; text-align: center; border-bottom: unset;'>Editing Resources</h3><p class='center-text'>This should only be done with explicit GM Permission!</p><p class='center-text'>Current Value: <b>{value}</b></p></header><content><div class='form-group'><label style='flex-basis: 30%;'>Modify by</label><div class='form-fields'><input style='text-align: center;' type='number' value='0' step='1'/></div></div></content>
+PTR2E.SkillsEditor.ChangeResources.submit	Change Resources
+PTR2E.SkillsEditor.ChangeResources.warn	Resource total for {name} cannot drop below 1.
+PTR2E.SkillsEditor.ChangeLuck.title	Change Luck for {name}
+PTR2E.SkillsEditor.ChangeLuck.content	<header style='color: var(--hint-text-color);'><h3 style='color: var(--hint-text-color); margin-bottom: 0; text-align: center; border-bottom: unset;'>Modifying Luck</h3><p class='center-text'>This should only be done with explicit GM Permission!</p><p class='center-text'>Current Value: <b>{value}</b></p></header><content><div class='form-group'><label style='flex-basis: 30%;'>Modify by</label><div class='form-fields'><input style='text-align: center;' type='number' value='0' step='1'/></div></div></content>
+PTR2E.SkillsEditor.ChangeLuck.submit	Change Luck
+PTR2E.SkillsEditor.ChangeLuck.warn	Luck total for {name} cannot drop below 1.
+PTR2E.SkillsEditor.RollLuck.title	Reroll Luck for {name}
+PTR2E.SkillsEditor.RollLuck.content	<p>Are you sure you want to reroll the luck for {name}?<br>This should only be done with <b>explicit permission</b> from the GM!</p>
+PTR2E.SkillsEditor.RollLuck.roll	{name}'s Luck Roll!
+PTR2E.SkillsEditor.RollLuck.reroll	{name} just <b style='color: #aa0200;' data-tooltip-direction='UP' data-tooltip='Rerolling your luck may only be done with explicit permission from the GM!'>Rerolled</b> their Luck!!
+PTR2E.SkillsEditor.RollLuck.result	The new score of {result} has been applied to their Luck Skill.
+PTR2E.SkillsEditor.override-toggle	Skill Max Override: {status}
+PTR2E.SkillsEditor.override-toggle-tooltip	When enabled, allows skill investment to go above 70 RVs.
+PTR2E.Attributes.hp.Label	Hit Points
+PTR2E.Attributes.hp.Hint	The number of Hit Points (HP) the actor has.
+PTR2E.Attributes.atk.Label	Attack
+PTR2E.Attributes.atk.Hint	The Attack (ATK) of the actor.
+PTR2E.Attributes.atk.Stage.Label	ATK Stages
+PTR2E.Attributes.atk.Stage.Hint	The ATK Stages of the actor.
+PTR2E.Attributes.def.Label	Defense
+PTR2E.Attributes.def.Hint	The Defense (DEF) of the actor.
+PTR2E.Attributes.def.Stage.Label	DEF Stages
+PTR2E.Attributes.def.Stage.Hint	The DEF Stages of the actor.
+PTR2E.Attributes.spa.Label	Special Attack
+PTR2E.Attributes.spa.Hint	The Special Attack (SPATK) bonus of the actor.
+PTR2E.Attributes.spa.Stage.Label	SPATK Stages
+PTR2E.Attributes.spa.Stage.Hint	The SPATK Stages of the actor.
+PTR2E.Attributes.spd.Label	Special Defense
+PTR2E.Attributes.spd.Hint	The Special Defense (SPDEF) bonus of the actor.
+PTR2E.Attributes.spd.Stage.Label	SPDEF Stages
+PTR2E.Attributes.spd.Stage.Hint	The SPDEF Stages of the actor.
+PTR2E.Attributes.spe.Label	Speed
+PTR2E.Attributes.spe.Hint	The Speed (SPD) of the actor.
+PTR2E.Attributes.spe.Stage.Label	SPD Stages
+PTR2E.Attributes.spe.Stage.Hint	The SPD Stages of the actor.
+PTR2E.Attributes.accuracy.Label	Accuracy
+PTR2E.Attributes.accuracy.Hint	The Accuracy (ACC) of the actor.
+PTR2E.Attributes.accuracy.Stage.Label	ACC Stages
+PTR2E.Attributes.accuracy.Stage.Hint	The ACC Stages of the actor.
+PTR2E.Attributes.evasion.Label	Evasion
+PTR2E.Attributes.evasion.Hint	The Evasion (EVA) of the actor.
+PTR2E.Attributes.evasion.Stage.Label	EVA Stages
+PTR2E.Attributes.evasion.Stage.Hint	The EVA Stages of the actor.
+PTR2E.Attributes.crit-rate.Label	Critical Hit Rate
+PTR2E.Attributes.crit-rate.Hint	The Critical Hit Rate (CRIT) of the actor.
+PTR2E.Attributes.crit-rate.Stage.Label	Crit Stages
+PTR2E.Attributes.crit-rate.Stage.Hint	The CRIT Stages of the actor.
+PTR2E.Combat.Combatant.InitiativeNotZeroOrNull	Initiative must be a number that is 0 or more.
+PTR2E.Combat.Messages.Activation	Start of {name}'s Activation
+PTR2E.Combat.Messages.Round	Start of Round {round}
+PTR2E.Combat.Messages.End	End of Combat
+PTR2E.Combat.Messages.ConfusionRoll	{name} is Confused! Will they hit themselves...?
+PTR2E.Combat.Messages.ConfusionRollSuccess	{name} does not hit themselves!
+PTR2E.Combat.Messages.Advanced	Advanced {name}'s activation by {amount}%!
+PTR2E.Combat.Messages.Delayed	Delayed {name}'s activation by {amount}%!
+PTR2E.Combat.Messages.EffectsRemovedAfterAttacking	The following effects were removed due to attacking:
+PTR2E.Combat.Messages.EffectsRemovedAfterAttacked	The following effects were removed due to being attacked:
+PTR2E.Combat.Round.Name	Round
+PTR2E.Combat.Summon.Messages.HasActions	<p>Resolves actions in the following order...</p>
+PTR2E.Combat.Summon.Messages.Action	<li>{name}</li>
+PTR2E.Combat.Summon.Messages.NoActions	<p>Has no actions to resolve!</p>
+PTR2E.Combat.Summon.Messages.LastActivation	<p><u>Will expire after this activation!</u></p>
+PTR2E.Combat.Summon.Messages.Delay	<p style='line-height: 1.6;'>{name}'s resolves their Delayed {action}!</p>
+PTR2E.Combat.ContextMenu.ResetAV	Reset to BaseAV
+PTR2E.Combat.ContextMenu.ApplyDelayOrAdvancement.name	Apply Delay/Advancement
+PTR2E.Combat.ContextMenu.ApplyDelayOrAdvancement.title	Apply Delay/Advancement to {name}?
+PTR2E.Combat.ContextMenu.ApplyDelayOrAdvancement.content	<div class='form-group'><label><b>Current</b>: {current}%</label><div class='form-fields'><input name='value' type='number' value='0' min='-100' max='100'/></div><p class='hint'>Max delay for this actor is {max}% </p><p class='hint'>Negative % is Delay, Positive % is Advancement</p></div>
+PTR2E.Combat.ContextMenu.ApplyDelayOrAdvancement.ok	Apply Change
+PTR2E.Combat.ContextMenu.ApplyAdHocMovement.name	Apply Ad-Hoc Movement
+PTR2E.Combat.ContextMenu.ApplyAdHocMovement.title	Apply Ad-Hoc Movement to {name}?
+PTR2E.Combat.ContextMenu.ApplyAdHocMovement.content	The movement will be recalculated as soon as you start dragging the Token, and is removed upon turn end/clearing movement history.
+PTR2E.Combat.ContextMenu.ApplyAdHocMovement.ok	Apply Movement
+PTR2E.FIELDS.inventory.held.label	Held Slots
+PTR2E.FIELDS.inventory.worn.label	Worn Slots
+PTR2E.FIELDS.inventory.accessory.label	Accessory Slots
+PTR2E.FIELDS.inventory.belt.label	Belt Slots
+PTR2E.FIELDS.inventory.backpack.label	Backpack Slots
+PTR2E.FIELDS.consumable.type.label	Type
+PTR2E.FIELDS.consumable.type.hint	The type of consumable.
+PTR2E.FIELDS.consumable.type.food	Food
+PTR2E.FIELDS.consumable.type.restorative	Restorative
+PTR2E.FIELDS.consumable.type.boosters	Boosters
+PTR2E.FIELDS.consumable.type.ammo	Ammo
+PTR2E.FIELDS.consumable.type.evolution-item	Evolution Item
+PTR2E.FIELDS.consumable.type.pokeball	Pokeball
+PTR2E.FIELDS.consumable.type.other	Other
+PTR2E.FIELDS.consumable.stack.label	Stack
+PTR2E.FIELDS.consumable.stack.hint	The maximum quantity this consumable can have in a stack.
+PTR2E.FIELDS.consumable.modifier.label	Capture Rate Modifier
+PTR2E.FIELDS.consumable.modifier.hint	The Capture Rate Modifier of this Pokeball.
+PTR2E.FIELDS.consumable.cost.label	IP Cost
+PTR2E.FIELDS.consumable.cost.hint	The Inventory Point Cost for this Item.
+PTR2E.FIELDS.gear.crafting.skill.label	Crafting Skill
+PTR2E.FIELDS.gear.crafting.skill.hint	The skill required to craft this gear.
+PTR2E.FIELDS.gear.crafting.spans.label	Crafting Spans
+PTR2E.FIELDS.gear.crafting.spans.hint	The number of spans required to craft this gear.
+PTR2E.FIELDS.gear.crafting.materials.label	Crafting Materials
+PTR2E.FIELDS.gear.crafting.materials.hint	The materials required to craft this gear.
+PTR2E.FIELDS.gear.ammoType.label	Ammunition Type
+PTR2E.FIELDS.gear.ammoType.hint	A list of valid ammunition [Traits] that this gear can use as ammunition.
+PTR2E.FIELDS.gear.ammo.label	Ammunition
+PTR2E.FIELDS.gear.ammo.hint	The current item selected as ammunition for this gear.
+PTR2E.FIELDS.gear.equipped.carryType.label	Carry Type
+PTR2E.FIELDS.gear.equipped.carryType.hint	The type of carry this gear is.
+PTR2E.FIELDS.gear.equipped.carryType.stowed	Stowed
+PTR2E.FIELDS.gear.equipped.carryType.held	Held
+PTR2E.FIELDS.gear.equipped.carryType.worn	Worn
+PTR2E.FIELDS.gear.equipped.carryType.dropped	Dropped
+PTR2E.FIELDS.gear.equipped.carryType.equipped	Equipped
+PTR2E.FIELDS.gear.equipped.handsHeld.label	Hands Held
+PTR2E.FIELDS.gear.equipped.handsHeld.hint	The number of hands this gear requires to hold.
+PTR2E.FIELDS.gear.equipped.slot.label	Carry Slot
+PTR2E.FIELDS.gear.equipped.slot.hint	The type of slot this gear is carried in.
+PTR2E.FIELDS.gear.equipped.slot.accessory	Accessory
+PTR2E.FIELDS.gear.equipped.slot.held	Held
+PTR2E.FIELDS.gear.equipped.slot.worn	Worn
+PTR2E.FIELDS.gear.equipped.slot.belt	Belt
+PTR2E.FIELDS.gear.equipped.slot.backpack	Backpack
+PTR2E.FIELDS.gear.equipped.slot.slotless	Slotless
+PTR2E.FIELDS.gear.equipped.held1	Held 1H
+PTR2E.FIELDS.gear.equipped.held2	Held 2H
+PTR2E.FIELDS.gear.equipped.equipped	Equipped
+PTR2E.FIELDS.gear.equipped.worn	Worn
+PTR2E.FIELDS.gear.equipped.stowed	Stowed
+PTR2E.FIELDS.gear.equipped.dropped	Dropped
+PTR2E.FIELDS.gear.equipped.belt	On Belt
+PTR2E.FIELDS.gear.fling.power.label	Power
+PTR2E.FIELDS.gear.fling.power.hint	What power Fling has when this gear is flung.
+PTR2E.FIELDS.gear.fling.accuracy.label	Accuracy
+PTR2E.FIELDS.gear.fling.accuracy.hint	The accuracy of Fling when this gear is flung.
+PTR2E.FIELDS.gear.fling.pokemonType.label	Fling's Elemental Type
+PTR2E.FIELDS.gear.fling.pokemonType.hint	The Elemental Type of Fling when this gear is flung.
+PTR2E.FIELDS.gear.fling.hide.label	Hide Variant
+PTR2E.FIELDS.gear.fling.hide.hint	Whether to show the Fling Attack Variant of this item or not.
+PTR2E.FIELDS.gear.grade.label	Grade
+PTR2E.FIELDS.gear.grade.hint	The grade of the gear.
+PTR2E.FIELDS.gear.quantity.label	Quantity
+PTR2E.FIELDS.gear.quantity.hint	The quantity of the gear.
+PTR2E.FIELDS.gear.rarity.label	Rarity
+PTR2E.FIELDS.gear.rarity.hint	The rarity of the gear.
+PTR2E.FIELDS.gear.rarity.common	Common
+PTR2E.FIELDS.gear.rarity.uncommon	Uncommon
+PTR2E.FIELDS.gear.rarity.rare	Rare
+PTR2E.FIELDS.gear.rarity.unique	Unique
+PTR2E.FIELDS.weapon.weaponType.label	Weapon Type
+PTR2E.FIELDS.weapon.weaponType.hint	The type of weapon. (Temporary field)
+PTR2E.FIELDS.weapon.weaponPp.label	Weapon PP
+PTR2E.FIELDS.weapon.weaponPp.hint	The PP of the weapon. (Temporary field)
+PTR2E.FIELDS.weapon.weaponRange.label	Weapon Range
+PTR2E.FIELDS.weapon.weaponRange.hint	The range of the weapon. (Temporary field)
+PTR2E.FIELDS.actions.label	Actions
+PTR2E.FIELDS.actions.attack.label	Attack Action
+PTR2E.FIELDS.actions.attack.accuracy.label	Accuracy Localization Prefix
+PTR2E.FIELDS.actions.attack.accuracy.hint	The accuracy of the attack.
+PTR2E.FIELDS.slug.label	Slug
+PTR2E.FIELDS.slug.hint	The slug is a unique identifier for this entity. Generally should not be edited unless you know what you are doing.
+PTR2E.FIELDS.description.label	Effect Description
+PTR2E.FIELDS.description.hint	The effect description of this document.
+PTR2E.FIELDS.collapsed.label	Collapsed
+PTR2E.FIELDS.collapsed.hint	Whether this container is collapsed or not when rendered in an Actor's inventory.
+PTR2E.FIELDS.container.label	Container
+PTR2E.FIELDS.container.hint	The container item in which this item is stored
+PTR2E.FIELDS.actionName.label	Name
+PTR2E.FIELDS.actionName.hint	The name of the Action.
+PTR2E.FIELDS.actionType.label	Action Type
+PTR2E.FIELDS.actionType.hint	The type of Action.
+PTR2E.FIELDS.actionTraits.label	Traits
+PTR2E.FIELDS.actionTraits.hint	The traits of the Action.
+PTR2E.FIELDS.target.label	Target
+PTR2E.FIELDS.target.hint	The type of targets this action can affect.
+PTR2E.FIELDS.distance.label	Range Increment
+PTR2E.FIELDS.distance.hint	The RIP distance of the action.
+PTR2E.FIELDS.unit.label	Unit
+PTR2E.FIELDS.unit.hint	The measurement unit of the Action.
+PTR2E.FIELDS.activationCost.label	Action Cost
+PTR2E.FIELDS.activationCost.hint	The action cost to activate the Action.
+PTR2E.FIELDS.free.label	Free Entry
+PTR2E.FIELDS.free.hint	Free Entries do not take up Slots and are always available.
+PTR2E.FIELDS.trigger.label	Trigger
+PTR2E.FIELDS.trigger.hint	The trigger of the Action. (if any)
+PTR2E.FIELDS.delay.label	Delay
+PTR2E.FIELDS.delay.hint	The delay value of the Action. (if any)
+PTR2E.FIELDS.priority.label	Priority
+PTR2E.FIELDS.priority.hint	The priority value of the Action. (if any)
+PTR2E.FIELDS.power.label	Power
+PTR2E.FIELDS.power.hint	The power of the Attack.
+PTR2E.FIELDS.accuracy.label	Accuracy
+PTR2E.FIELDS.accuracy.hint	The accuracy of the Attack.
+PTR2E.FIELDS.defaultVariant.label	Default Variant
+PTR2E.FIELDS.defaultVariant.hint	If set, whenever you execute this attack, this variant will be selected by default instead of the original attack.
+PTR2E.FIELDS.pokemonType.label	Elemental Type
+PTR2E.FIELDS.pokemonType.labelPlural	Elemental Types
+PTR2E.FIELDS.pokemonType.labelShort	Type
+PTR2E.FIELDS.pokemonType.hint	The Elemental Type of the Entity.
+PTR2E.FIELDS.pokemonType.hintPlural	The Elemental Types of this Entity.
+PTR2E.FIELDS.pokemonCategory.label	Category
+PTR2E.FIELDS.pokemonCategory.hint	The Category of the Attack.
+PTR2E.FIELDS.pokemonNumber.label	Number
+PTR2E.FIELDS.pokemonNumber.hint	The National Dex ID of the Pokemon.
+PTR2E.FIELDS.captureRate.label	Capture Rate
+PTR2E.FIELDS.captureRate.hint	The Capture Rate of the Pokemon.
+PTR2E.FIELDS.diet.label	Diet
+PTR2E.FIELDS.diet.hint	The Diet of the Pokemon.
+PTR2E.FIELDS.size.category.label	Size Category
+PTR2E.FIELDS.size.category.hint	The Size Category of the Creature.
+PTR2E.FIELDS.size.type.label	Measurement Type
+PTR2E.FIELDS.size.type.hint	The Measurement Type of the Creature.
+PTR2E.FIELDS.size.height.class	Height Class
+PTR2E.FIELDS.size.height.average	Species Average Height
+PTR2E.FIELDS.size.height.label	Height
+PTR2E.FIELDS.size.height.hint	The Height of the Creature in Meters.
+PTR2E.FIELDS.size.weight.class	Weight Class
+PTR2E.FIELDS.size.weight.average	Species Average Weight
+PTR2E.FIELDS.size.weight.label	Weight
+PTR2E.FIELDS.size.weight.hint	The Weight of the Creature in Kilos.
+PTR2E.FIELDS.genderRatio.label	Gender Ratio
+PTR2E.FIELDS.genderRatio.hint	Gender Ratio in 8ths chance of being Female, -1 if genderless.
+PTR2E.FIELDS.eggGroups.label	Egg Groups
+PTR2E.FIELDS.eggGroups.hint	The Egg Groups of the Pokemon.
+PTR2E.FIELDS.habitats.label	Habitats
+PTR2E.FIELDS.habitats.hint	The Habitats of the Pokemon.
+PTR2E.FIELDS.abilities.starting.label	Starting Abilities
+PTR2E.FIELDS.abilities.starting.hint	The Abilities the Pokemon starts with.
+PTR2E.FIELDS.abilities.basic.label	Basic Abilities
+PTR2E.FIELDS.abilities.basic.hint	The Basic Abilities the Pokemon can learn.
+PTR2E.FIELDS.abilities.advanced.label	Advanced Abilities
+PTR2E.FIELDS.abilities.advanced.hint	The Advanced Abilities the Pokemon can learn.
+PTR2E.FIELDS.abilities.master.label	Master Abilities
+PTR2E.FIELDS.abilities.master.hint	The Master Abilities the Pokemon can learn.
+PTR2E.FIELDS.inventoryPoints.current.label	Current
+PTR2E.FIELDS.inventoryPoints.current.hint	The current inventory points of this actor, used for manual tracking of IP expenditure.
+PTR2E.FIELDS.inventoryPoints.max.label	Max
+PTR2E.FIELDS.inventoryPoints.max.hint	The maximum inventory points this actor can have, based on their resources skill.
+PTR2E.FIELDS.clock.id.label	Clock ID
+PTR2E.FIELDS.clock.id.hint	The unique identifier of the clock. Must be exactly 16 characters long and only contain letters and numbers.
+PTR2E.FIELDS.clock.label.label	Clock Label
+PTR2E.FIELDS.clock.label.hint	The label of the clock.
+PTR2E.FIELDS.clock.value.label	Clock Value
+PTR2E.FIELDS.clock.value.hint	The current value of the clock.
+PTR2E.FIELDS.clock.max.label	Clock Max
+PTR2E.FIELDS.clock.max.hint	The maximum value of the clock.
+PTR2E.FIELDS.clock.color.label	Clock Color
+PTR2E.FIELDS.clock.color.hint	The color of the clock.
+PTR2E.FIELDS.clock.private.label	Private Clock
+PTR2E.FIELDS.clock.private.hint	Whether the clock is only visible to GMs.
+PTR2E.FIELDS.prerequisites.label	Prerequisites
+PTR2E.FIELDS.prerequisites.hint	The prerequisites to pickup this Perk.
+PTR2E.FIELDS.autoUnlock.label	Auto Unlock
+PTR2E.FIELDS.autoUnlock.hint	The predicate to automatically unlock this Perk. Primarily used for 'Gain Trait' based perks.
+PTR2E.FIELDS.apCost.label	AP Cost
+PTR2E.FIELDS.apCost.hint	The Advancement Point cost to purchase this Perk.
+PTR2E.FIELDS.design.arena.label	Arena
+PTR2E.FIELDS.design.arena.hint	Physical / Mental / Social
+PTR2E.FIELDS.design.arena.physical	Physical
+PTR2E.FIELDS.design.arena.mental	Mental
+PTR2E.FIELDS.design.arena.social	Social
+PTR2E.FIELDS.design.approach.label	Approach
+PTR2E.FIELDS.design.approach.hint	Power / Finesse / Resilience
+PTR2E.FIELDS.design.approach.power	Power
+PTR2E.FIELDS.design.approach.finesse	Finesse
+PTR2E.FIELDS.design.approach.resilience	Resilience
+PTR2E.FIELDS.design.archetype.label	Archetype
+PTR2E.FIELDS.design.archetype.hint	The Archetype to which this perk belongs
+PTR2E.FIELDS.perk.variant.label	Perk Type
+PTR2E.FIELDS.perk.variant.hint	The type of Perk, either 'Basic', 'Tiered' or 'Multi'.
+PTR2E.FIELDS.perk.variant.basic	Basic
+PTR2E.FIELDS.perk.variant.tiered	Tiered
+PTR2E.FIELDS.perk.variant.multi	Multi
+PTR2E.FIELDS.perk.mode.label	Perk Mode
+PTR2E.FIELDS.perk.mode.hint	The mode of the Perk
+PTR2E.FIELDS.perk.mode.shared	Shared
+PTR2E.FIELDS.perk.mode.individual	Individual
+PTR2E.FIELDS.perk.mode.replace	Replace
+PTR2E.FIELDS.perk.mode.coexist	Coexist
+PTR2E.FIELDS.perk.global.label	Global Perk
+PTR2E.FIELDS.perk.global.hint	Whether this perk is shown on everyone's Perk Web (Checked), or only on the webs listed below (Unchecked).
+PTR2E.FIELDS.perk.webs.label	Species Webs
+PTR2E.FIELDS.perk.webs.hint	The Species Webs this perk is shown on (if any). Drag & Drop species to add them to the list.
+PTR2E.FIELDS.perk.traitWebs.label	Trait Webs
+PTR2E.FIELDS.perk.traitWebs.hint	The Trait Webs this perk is shown on (if any).
+PTR2E.FIELDS.node.x.label	X
+PTR2E.FIELDS.node.x.hint	The Column Position in the Grid
+PTR2E.FIELDS.node.y.label	Y
+PTR2E.FIELDS.node.y.hint	The Row Position in the Grid
+PTR2E.FIELDS.node.i.label	I
+PTR2E.FIELDS.node.i.hint	I is the equivalent to X but in Hexagonal Grid Space
+PTR2E.FIELDS.node.j.label	J
+PTR2E.FIELDS.node.j.hint	J is the equivalent to Y but in Hexagonal Grid Space
+PTR2E.FIELDS.node.connected.label	Connected
+PTR2E.FIELDS.node.connected.hint	List of all nodes (slugs) which are connected to this node
+PTR2E.FIELDS.node.hidden.label	Hidden
+PTR2E.FIELDS.node.hidden.hint	Whether this node is hidden to players or not
+PTR2E.FIELDS.node.type.label	Type
+PTR2E.FIELDS.node.type.hint	The type of node
+PTR2E.FIELDS.node.tier.rank.label	Rank
+PTR2E.FIELDS.node.tier.rank.hint	Which tier is this?
+PTR2E.FIELDS.node.tier.uuid.label	UUID
+PTR2E.FIELDS.node.tier.uuid.hint	The UUID of the Perk Item that represents this Tier
+PTR2E.FIELDS.node.config.alpha.label	Alpha
+PTR2E.FIELDS.node.config.alpha.hint	The alpha (transparency) value of the node.
+PTR2E.FIELDS.node.config.backgroundColor.label	Background Color
+PTR2E.FIELDS.node.config.backgroundColor.hint	The background color of the node.
+PTR2E.FIELDS.node.config.borderColor.label	Border Color
+PTR2E.FIELDS.node.config.borderColor.hint	The border color of the node.
+PTR2E.FIELDS.node.config.borderWidth.label	Border Width
+PTR2E.FIELDS.node.config.borderWidth.hint	The border width of the node.
+PTR2E.FIELDS.node.config.texture.label	Texture
+PTR2E.FIELDS.node.config.texture.hint	The texture of the node (URL to img).
+PTR2E.FIELDS.node.config.tint.label	Tint
+PTR2E.FIELDS.node.config.tint.hint	The tint of the node.
+PTR2E.FIELDS.node.config.scale.label	Scale
+PTR2E.FIELDS.node.config.scale.hint	The scale of the node. (Should be 1 for normal nodes, or 1.6 for base nodes)
+PTR2E.FIELDS.stats.label	Base Stats
+PTR2E.FIELDS.movement.primary.label	Movement
+PTR2E.FIELDS.powerPoints.label	PP Cost
+PTR2E.FIELDS.powerPoints.hint	The number of Power Points the Action uses up when activated.
+PTR2E.FIELDS.powerPoints.short	PP
+PTR2E.FIELDS.powerPoints.value.label	Current
+PTR2E.FIELDS.powerPoints.value.hint	The number of Power Points the Move uses.
+PTR2E.FIELDS.powerPoints.max.label	Max
+PTR2E.FIELDS.powerPoints.max.hint	The maximum number of Power Points the Move can have.
+PTR2E.FIELDS.hidden.label	Hide from Action List
+PTR2E.FIELDS.hidden.hint	Hide this passive action from the action list, useful for things like static stat buffs.
+PTR2E.FIELDS.health.label	Health
+PTR2E.FIELDS.health.hint	The health of the actor.
+PTR2E.FIELDS.health.short	HP
+PTR2E.FIELDS.health.value.label	Current
+PTR2E.FIELDS.health.value.hint	The health value of the actor.
+PTR2E.FIELDS.health.max.label	Max
+PTR2E.FIELDS.health.max.hint	The maximum health value of the actor.
+PTR2E.FIELDS.shield.short	Shield
+PTR2E.FIELDS.shield.value.label	Current
+PTR2E.FIELDS.shield.value.hint	The shield value of the actor.
+PTR2E.FIELDS.shield.max.label	Max
+PTR2E.FIELDS.shield.max.hint	The maximum shield value of the actor.
+PTR2E.FIELDS.nature.label	Nature
+PTR2E.FIELDS.nature.hint	The nature of the actor.
+PTR2E.FIELDS.experience.label	Experience
+PTR2E.FIELDS.experience.hint	The experience of the actor.
+PTR2E.FIELDS.experience.short	EXP
+PTR2E.FIELDS.experience.current.label	Current EXP
+PTR2E.FIELDS.experience.current.hint	The current experience value of the actor.
+PTR2E.FIELDS.experience.next.label	Next EXP Req.
+PTR2E.FIELDS.experience.next.hint	The experience value required to reach the next level.
+PTR2E.FIELDS.experience.diff.label	EXP to Next
+PTR2E.FIELDS.experience.diff.hint	The experience value required to reach the next level.
+PTR2E.FIELDS.level.label	Level
+PTR2E.FIELDS.level.hint	The level of the actor.
+PTR2E.FIELDS.preventEvolution.label	Prevent Evolution
+PTR2E.FIELDS.preventEvolution.hint	Prevent this species from evolving during generation regardless of their level.
+PTR2E.FIELDS.duration.label	Duration
+PTR2E.FIELDS.duration.hint	The amount of activations this Summon gets before dissipating.
+PTR2E.FIELDS.baseAV.label	Base AV
+PTR2E.FIELDS.baseAV.hint	The base AV of the Summon.
+PTR2E.FIELDS.damageType.label	Damage Type
+PTR2E.FIELDS.damageType.hint	Whether this attack deals Power based damage or has an alternative flat formula.
+PTR2E.FIELDS.damageFormula.label	Damage Formula
+PTR2E.FIELDS.damageFormula.hint	You have access to @actor referring to the actor taking damage, as well as the shorthand @health.max and @health.current. For example, 1 tick of damage would be: '@health.max * (1/16)'
+PTR2E.FIELDS.attackStat.label	Attack Stat
+PTR2E.FIELDS.attackStat.hint	The stat used to calculate the damage of this attack, you can use either a direct value, 'owner' to denote it should use the appropriate attacking stat from the Summon's owner, or an injected value (e.g. '@actor.system.attributes.atk.value').
+PTR2E.FIELDS.offensiveStat.label	Offensive Stat
+PTR2E.FIELDS.offensiveStat.hint	The stat that should be used to calculate the 'Attack' portion of the Damage Calculation. Defaults to 'atk'/'spa' depending on the Attack Category if unset.
+PTR2E.FIELDS.defensiveStat.label	Defensive Stat
+PTR2E.FIELDS.defensiveStat.hint	The stat that should be used to calculate the 'Defense' portion of the Damage Calculation. Defaults to 'def'/'spd' depending on the Attack Category if unset.
+PTR2E.FIELDS.attackPredicate.label	Attack Predicate
+PTR2E.FIELDS.attackPredicate.hint	Can be used to automate attacks that can only be used under certain conditions, such as, only in rainy weather.
+PTR2E.FIELDS.targetType.label	Summon Target Type
+PTR2E.FIELDS.targetType.hint	Whom should be targeted, if this is 'Target', it will use the currently targeted token as the target based on when the summon is made, if it is 'Owner', it will use the owner of the summon as the target.
+PTR2E.FIELDS.targetUuid.label	Summon Target UUID
+PTR2E.FIELDS.targetUuid.hint	The UUID of the target token, generally this should be left unset as it will be automatically set when the summon is made.
+PTR2E.FIELDS.summon.label	Summon
+PTR2E.FIELDS.summon.hint	UUID of the Summon Item, which should be summoned when taking this Action.
+PTR2E.FIELDS.details.alliance.label	Alliance
+PTR2E.FIELDS.details.alliance.hint	The Allegiance of the actor. The 'Default' value is calculated based on Foundry's ownership permissions.
+PTR2E.FIELDS.details.biography.label	Biography
+PTR2E.FIELDS.details.biography.hint	A free form field to store any details about this character.
+PTR2E.FIELDS.details.history.label	Evolution History
+PTR2E.FIELDS.details.device.label	Capture Device
+PTR2E.FIELDS.details.device.hint	The type of Pokéball (/capture device) this Creature is caught in. (this field has no automation associated with it.)
+PTR2E.FIELDS.publication.source.label	Source
+PTR2E.FIELDS.publication.source.hint	What is the source of this data? E.g. Core Dex
+PTR2E.FIELDS.publication.authors.label	Authors
+PTR2E.FIELDS.publication.authors.hint	Authors to Credit
+PTR2E.FIELDS.publication.notes.label	Notes
+PTR2E.FIELDS.publication.notes.hint	Any additional notes about this data, you can also use this for Dex Entries.
+PTR2E.Token.ActorLinkForced	{type} actors cannot be unlinked.
+PTR2E.Token.Appearance	Appearance
+PTR2E.Token.SecretDisposition.Label	Secret Disposition
+PTR2E.Token.SecretDisposition.Hint	Activate the "secret" disposition, which displays a purple border for owners and no border or cursor change for all others.
+PTR2E.Token.Size.Dimensions	Dimensions
+PTR2E.Token.Size.Label	Size
+PTR2E.Token.Size.LinkToActorSize.Link	Link to Actor Size
+PTR2E.Token.Size.LinkToActorSize.Unlink	Unlink from Actor Size
+PTR2E.ActorSize.Diminutive	Diminutive
+PTR2E.ActorSize.Tiny	Tiny
+PTR2E.ActorSize.Small	Small
+PTR2E.ActorSize.Medium	Medium
+PTR2E.ActorSize.Large	Large
+PTR2E.ActorSize.Huge	Huge
+PTR2E.ActorSize.Gigantic	Gigantic
+PTR2E.ActorSize.Titanic	Titanic
+PTR2E.ActorSize.Max	Max
+PTR2E.ItemSheet.Tabs.overview.label	Overview
+PTR2E.ItemSheet.Tabs.details.label	Details
+PTR2E.ItemSheet.Tabs.attack.label	Attack
+PTR2E.ItemSheet.Tabs.actions.label	Actions
+PTR2E.ItemSheet.Tabs.effects.label	Effects
+PTR2E.ItemSheet.SendToChatLabel	Send to Chat
+PTR2E.ItemSheet.Actions.EphemeralVariantWarning	You are unable to edit/delete auto-generated Attack Variants.
+PTR2E.SpeciesSheet.Tabs.overview.label	Overview
+PTR2E.SpeciesSheet.Tabs.details.label	Details
+PTR2E.SpeciesSheet.Tabs.evolution.label	Evolutions
+PTR2E.SpeciesSheet.Tabs.moves.label	Moves
+PTR2E.SpeciesSheet.Tabs.forms.label	Forms
+PTR2E.SpeciesSheet.perk.label	Evo Perk Location
+PTR2E.SpeciesSheet.perk.hint	The location of the Evolution Perk on this species' perk web.
+PTR2E.SpeciesSheet.SendToChatLabel	Send to Chat
+PTR2E.SpeciesSheet.evolutions.label	Evolutions
+PTR2E.SpeciesSheet.evolutions.missing	No further evolutions, drop species here to add one
+PTR2E.SpeciesSheet.evolutions.methods.label	Evolution Methods
+PTR2E.SpeciesSheet.evolutions.methods.missing	No method specified, please add one.
+PTR2E.SpeciesSheet.evolutions.methods.type.label	Type
+PTR2E.SpeciesSheet.evolutions.methods.type.hint	The type of this method (Minimum Level, Item Held, Move Known, Gender)
+PTR2E.SpeciesSheet.evolutions.methods.type.level.label	Level
+PTR2E.SpeciesSheet.evolutions.methods.type.level.hint	The minimum level the creature must be to evolve into this form
+PTR2E.SpeciesSheet.evolutions.methods.type.item.label	Item
+PTR2E.SpeciesSheet.evolutions.methods.type.item.hint	The item the creature must be holding to evolve into this form (the item will be consumed)
+PTR2E.SpeciesSheet.evolutions.methods.type.move.label	Move
+PTR2E.SpeciesSheet.evolutions.methods.type.move.hint	The move the creature must know to evolve into this form
+PTR2E.SpeciesSheet.evolutions.methods.type.gender.label	Gender
+PTR2E.SpeciesSheet.evolutions.methods.type.gender.hint	The Gender the creature must be to evolve into this form
+PTR2E.SpeciesSheet.evolutions.methods.type.gender.male	Male
+PTR2E.SpeciesSheet.evolutions.methods.type.gender.female	Female
+PTR2E.SpeciesSheet.evolutions.methods.type.gender.genderless	Genderless
+PTR2E.SpeciesSheet.evolutions.methods.value.label	Value
+PTR2E.SpeciesSheet.evolutions.methods.value.hint	The value of the method, hover over individual fields for more specific details.
+PTR2E.SpeciesSheet.evolutions.methods.operand.label	And / Or
+PTR2E.SpeciesSheet.evolutions.methods.operand.hint	All requirements marked as 'And' must be met, while only one one of the requirements marked as 'Or' needs to be.
+PTR2E.SpeciesSheet.evolutions.methods.operand.and	And
+PTR2E.SpeciesSheet.evolutions.methods.operand.or	Or
+PTR2E.SpeciesSheet.evolutions.copyPasteTree.copy	Evolution tree from species '{name}' copied
+PTR2E.SpeciesSheet.evolutions.copyPasteTree.paste.title	Paste Evolution Tree?
+PTR2E.SpeciesSheet.evolutions.copyPasteTree.paste.content	Are you sure you wish to overwrite the Evolution Tree for '{thisName}'?<br><br>The copied version's 1st Stage is: '{copyName}'?<br><br><i><b>This action cannot be undone.</b></i>
+PTR2E.SpeciesSheet.evolutions.copyPasteTree.paste.success	Evolution tree from species '{name}' pasted
+PTR2E.SpeciesSheet.moves.dropMoveError	Only moves can be added to this list
+PTR2E.PartySheet.Tabs.overview.label	Overview
+PTR2E.PartySheet.Tabs.party.label	Organize Party/Boxes
+PTR2E.PartySheet.Tabs.skills.label	Skills Overview
+PTR2E.PartySheet.PartyLabel	Party
+PTR2E.PartySheet.Boxes	Boxes
+PTR2E.PartySheet.CreateFolder	Create Folder
+PTR2E.PartySheet.EmptyBox	Empty box...
+PTR2E.PartySheet.RootFolder	Root Folder
+PTR2E.TeamSheet.Tabs.overview.label	Overview
+PTR2E.TeamSheet.Tabs.party.label	Parties
+PTR2E.TeamSheet.Tabs.skills.label	Skills Overview
+PTR2E.TokenPanel.Tabs.attack-slots.label	Attack Slots
+PTR2E.TokenPanel.Tabs.attack-slots.inactive	
+PTR2E.TokenPanel.Tabs.attack-slots.active	
+PTR2E.TokenPanel.Tabs.attack-other.label	Other Attacks
+PTR2E.TokenPanel.Tabs.attack-other.inactive	
+PTR2E.TokenPanel.Tabs.attack-other.active	
+PTR2E.TokenPanel.Tabs.passives.label	Passives
+PTR2E.TokenPanel.Tabs.passives.inactive	Show Passives
+PTR2E.TokenPanel.Tabs.passives.active	Hide Passives
+PTR2E.TokenPanel.Tabs.generic-actions.label	Generic Actions
+PTR2E.TokenPanel.Tabs.generic-actions.inactive	
+PTR2E.TokenPanel.Tabs.generic-actions.active	
+PTR2E.TokenPanel.Tabs.skills.label	Skills
+PTR2E.TokenPanel.Tabs.skills.inactive	Show Skills
+PTR2E.TokenPanel.Tabs.skills.active	Hide Skills
+PTR2E.TokenPanel.Tabs.effects.label	Effects
+PTR2E.TokenPanel.Tabs.effects.inactive	Show Effects
+PTR2E.TokenPanel.Tabs.effects.active	Hide Effects
+PTR2E.TokenPanel.Tabs.party.label	Party
+PTR2E.TokenPanel.Tabs.party.inactive	Show Party
+PTR2E.TokenPanel.Tabs.party.active	Hide Party
+PTR2E.TokenPanel.Tabs.movement.label	Movement
+PTR2E.TokenPanel.Tabs.movement.inactive	Show Movement Panel
+PTR2E.TokenPanel.Tabs.movement.active	Hide Movement Panel
+PTR2E.Status.AccuracyRoll.Label	Accuracy Roll
+PTR2E.Status.AccuracyRoll.Hint	The roll to determine if the attack hits.
+PTR2E.Status.MoveAccuracy.Label	Move Accuracy
+PTR2E.Status.MoveAccuracy.Hint	The accuracy of the move.
+PTR2E.Status.CritRoll.Label	Critical Hit Roll
+PTR2E.Status.CritRoll.Hint	The roll to determine if the attack is a Critical Hit.
+PTR2E.Status.CritDC.Label	Critical Hit DC
+PTR2E.Status.CritDC.Hint	The Critical Hit DC of this attack, calculated based on the attacker's CRIT Stages.
+PTR2E.Status.AdjustedStages.Label	Adjusted Stages
+PTR2E.Status.AdjustedStages.Hint	The combined Accuracy Stages of the attacker, and Evasion Stages of the defender. (max 6, min -6)
+PTR2E.Status.CritStages.Label	CRIT Stages
+PTR2E.Status.CritStages.Hint	The CRIT Stages applied to this attack (min 0, max 4)
+PTR2E.Status.OtherModifiers	Other Modifiers
+PTR2E.Status.ChangeToCritical	Make Crit
+PTR2E.Status.ChangeToMiss	Make Miss
+PTR2E.Status.ChangeToHit	Make Hit
+PTR2E.Status.AccuracyPercentileMod.Label	Percentile Accuracy Mod
+PTR2E.Status.AccuracyPercentileMod.Hint	Percentile modifier applied to this attack's accuracy.
+PTR2E.Status.AccuracyFlatMod.Label	Flat Accuracy Mod
+PTR2E.Status.AccuracyFlatMod.Hint	Flat modifier applied to this attack's accuracy.
+PTR2E.Damage.ApplyDamage	Apply Damage
+PTR2E.Damage.Apply	Apply
+PTR2E.Damage.ApplyAll	Apply All
+PTR2E.Damage.ApplyAllHit	Apply All Hit
+PTR2E.Damage.ApplyCrash	Apply Crash
+PTR2E.Damage.level.Label	Level
+PTR2E.Damage.level.Hint	The level of the attacker.
+PTR2E.Damage.power.Label	Power
+PTR2E.Damage.power.Hint	The power of the attack.
+PTR2E.Damage.attack.Label	Attack
+PTR2E.Damage.attack.Hint	The appropriate attack bonus of the attacker.
+PTR2E.Damage.defense.Label	Defense
+PTR2E.Damage.defense.Hint	The appropriate defense bonus of the defender.
+PTR2E.Damage.targets.Label	Targets
+PTR2E.Damage.targets.Hint	1 if single target, otherwise 0.75.
+PTR2E.Damage.critical.Label	Critical
+PTR2E.Damage.critical.Hint	1.5 if crit, 2 if crit and sniper ability, otherwise 1.
+PTR2E.Damage.random.Label	Random
+PTR2E.Damage.random.Hint	Random damage multiplier.
+PTR2E.Damage.stab.Label	STAB
+PTR2E.Damage.stab.Hint	The same type attack bonus.
+PTR2E.Damage.type.Label	Type
+PTR2E.Damage.type.Hint	Effectiveness bonus or penalty.
+PTR2E.Damage.other.Label	Other
+PTR2E.Damage.other.Hint	Other damage modifiers.
+PTR2E.Damage.flatDamage.Label	Flat Damage
+PTR2E.Damage.flatDamage.Hint	Flat damage bonus or penalty.
+PTR2E.Damage.health.max.Label	Max Health
+PTR2E.Damage.health.max.Hint	The maximum health of the defender.
+PTR2E.Damage.health.current.Label	Current Health
+PTR2E.Damage.health.current.Hint	The current health of the defender.
+PTR2E.Actions.attack.Label	Attack Actions
+PTR2E.Actions.CreateVariantLabel	Create Variant
+PTR2E.Actions.VariantOfLabel	Open Original
+PTR2E.Actions.DeleteVariantLabel	Delete Variant
+PTR2E.Actions.OpenItemLabel	Open Item
+PTR2E.UI.DevMode.CommitToGithub.Label	Commit to Github
+PTR2E.UI.DevMode.CommitToGithub.Hint	Commit the current changes to the Github repository.
+PTR2E.UI.DevMode.Name	Developer Mode
+PTR2E.UI.DevMode.Hint	Enable developer mode.
+PTR2E.UI.Warnings.GrantItem.RemovalPrevented	Removal of {item} is prevented by {preventer}.
+PTR2E.UI.Warnings.RemoveEffect.NoEffectsToRemove	There are no effects to remove that match the selector.
+PTR2E.UI.TokenTagPrompt.TargetToken	Target a token by mouse-hovering one and pressing T. Press Escape to cancel.
+PTR2E.UI.TokenTagPrompt.TargetTokenFling	Target the token you wish to fling by mouse-hovering one and pressing T. Press Escape to cancel.
+PTR2E.UI.TokenTagPrompt.Timeout	Effect creation cancelled due to lack of target.
+PTR2E.Dialog.DeleteDocumentContent	Are you sure you want to delete: {name}?
+PTR2E.Dialog.DeleteDocumentTitle	Delete {name}?
+PTR2E.Dialog.DeleteAction.Title	Delete?
+PTR2E.Dialog.DeleteAction.Content	Are you sure you want to delete: {name}?
+PTR2E.Dialog.OutOfTurnAction.Title	Out of Turn Action
+PTR2E.Dialog.OutOfTurnAction.Content	It's not your turn! Are you using this as an [Interrupt]?
+PTR2E.Dialog.TargetSelector.Target	Target
+PTR2E.Dialog.TargetSelector.Pick	Pick {target}
+PTR2E.Dialog.TargetSelector.Type.accuracy	Accuracy Roll
+PTR2E.Dialog.TargetSelector.Type.damage	Damage Roll
+PTR2E.Dialog.TargetSelector.Type.crit	Crit Roll
+PTR2E.Dialog.TargetSelector.Type.target-effect	Target Effect: {name}
+PTR2E.Dialog.TargetSelector.Type.origin-effect	Origin Effect: {name}
+PTR2E.Dialog.TargetSelector.Type.defensive-effect	Defensive Effect: {name}
+PTR2E.Dialog.TargetSelector.Type.self-effect	Self Effect: {name}
+PTR2E.Dialog.RenameDocumentTitle	Rename Blueprint
+PTR2E.Dialog.RenameDocumentContent	Enter the new name for this blueprint.
+PTR2E.Dialog.DelayActionTitle	Delay Action
+PTR2E.Dialog.DelayActionContent	For how many activations would you like to Delay this action? (1/2/3)
+PTR2E.Dialog.ResetTutorListDefault	Are you sure you want to reset the Tutor List? This will remove all custom tutors and restore the default list.
+PTR2E.Dialog.ResetTutorListTitle	Reset Tutor List
+PTR2E.Dialog.AddOrEditTutorListTitle	Tutor List Settings
+PTR2E.Dialog.ConfirmEndTurn.Title	End Turn
+PTR2E.Dialog.ConfirmEndTurn.Content	<h3 class='mb-0'>Are you sure you want to end your turn?</h3><p><b>This cannot be undone!</b></p><p><small><i>Note: You can press Enter to continue; or hold shift to skip this dialog completely!</i></small></p>
+PTR2E.Skills.luck.label	Luck
+PTR2E.Skills.luck.hint	Luck is representative of a "cosmic karma", one that guides a creature's favors and fortunes. Luck allows the manipulation of Skill Checks, and a few other aspects of the game. Luck is a resource that only Player Characters and Aces have, due to the "plot importance" these creatures tend to have, both in-game and out-of-game. At character creation, a Player determines their initial luck by rolling 3d6 and multiplying the result by 5.<br><br>For more information, see the Luck section of the Rules, under Skill Checks & Luck.
+PTR2E.Skills.accounting.label	Accounting
+PTR2E.Skills.accounting.hint	This skill is used to look over records, be they financial, inventory, or otherwise and look for discrepancies. Things that just don't add up. Serves a niche as an investigation skill, or potentially a professional skill for campaigns that way inclined.
+PTR2E.Skills.acrobatics.label	Acrobatics
+PTR2E.Skills.acrobatics.hint	The Acrobatics skill is responsible for jumping and vaulting, along with activities such as zip wiring and parachuting. It does not, however, cover trying to fly at speed but it can be utilized in place of Running for Threaded movement.
+PTR2E.Skills.appraise.label	Appraise
+PTR2E.Skills.appraise.hint	This skill is used to determine the relative value of an object. A successful Appraise role might lend an edge as part of a Negotiation, or yield information pertaining to the quality of a piece of gear a character might have.
+PTR2E.Skills.archaeology.label	Archaeology
+PTR2E.Skills.archaeology.hint	This skill is used to study ancient things. This includes studying ruins, knowledge of past civilizations, and deciphering lost inscriptions.
+PTR2E.Skills.aura-sense.label	Aura Sense
+PTR2E.Skills.aura-sense.hint	The Aura Sense skill governs interactions with Aura, ranging from perceiving and analyzing aura to manipulating it and the process of Channeling.
+PTR2E.Skills.climb.label	Climb
+PTR2E.Skills.climb.hint	This is a fairly straightforward skill. It governs the pace and aptitude for climbing, and it what creatures use to Rush while burrowing.
+PTR2E.Skills.computers.label	Computers
+PTR2E.Skills.computers.hint	The all-around skill that governs the use of computers and the internet. GMs may find this skill warrants converting into a skill category for more tech-intensive campaigns.
+PTR2E.Skills.conversation.label	Conversation
+PTR2E.Skills.conversation.hint	This is a general-purpose social skill that covers interaction uses such as charming and persuading. Any socialization that doesn't cover lying, intimidation or deal-making. In the unusual event that this roll needs to be opposed, the other side should also use Conversation.
+PTR2E.Skills.disguise.label	Disguise
+PTR2E.Skills.disguise.hint	For when you need to pretend to be someone or something else. Opposed by Psychology or Spot, depending on which is more appropriate.
+PTR2E.Skills.electronics.label	Electronics
+PTR2E.Skills.electronics.hint	This skill is used to understand electronics and perform electrical repairs on devices. Some Pokemon may use the Electronics skill to manipulate or disrupt electrical devices.
+PTR2E.Skills.engineering.label	Engineering
+PTR2E.Skills.engineering.hint	This skill is used to understand complex engineering designs. If appropriate can be used in design and construction capacities, but more commonly it would be utilized by a character seeking to sabotage or damage a structure or vehicle.
+PTR2E.Skills.fast-talk.label	Fast Talk
+PTR2E.Skills.fast-talk.hint	The skill used to bamboozle, confound, and lie your way around obstacles. Obfuscate your intent with either masterful ad-lib deception, or by merely confusing your opponent.
+PTR2E.Skills.flying.label	Flying
+PTR2E.Skills.flying.hint	The Flying skill is used to Rush for Flying Movement, governing a creature's capacity for self-induced flight.
+PTR2E.Skills.handiwork.label	Handiwork
+PTR2E.Skills.handiwork.hint	The Handiwork skill covers various trades and crafts, mainly covering construction, woodworking, sewing, fletching, plumbing, smithing, and more! This ranges from broad knowledge of specific trades to specific capability in applying said knowledge, like in terms of Crafting.
+PTR2E.Skills.history.label	History
+PTR2E.Skills.history.hint	This skill is used to establish familiarity with historical events. It tends to be more applicable to more recent history, as the ancient falls within the purview of the Archaeology skill.
+PTR2E.Skills.husbandry.label	Husbandry
+PTR2E.Skills.husbandry.hint	The function of this skill is to feed and care for others. This skill governs cooking, breeding and general care of both Pokemon and humans.
+PTR2E.Skills.intimidate.label	Intimidate
+PTR2E.Skills.intimidate.hint	The Intimidate skill is what you need when you want to scare someone or bully your way into getting what you want. It may get you results, but creatures will likely remember you and it will not be fondly. This skill can be opposed with Intimidate or Leadership.
+PTR2E.Skills.leadership.label	Leadership
+PTR2E.Skills.leadership.hint	This skill is used to establish authority over others similar to Intimidate, however with respect rather than fear. It can be used to inspire and command, and interacts with Pack Mon perks. You may use the Leadership skill to bolster an ally that someone is attempting to intimidate.
+PTR2E.Skills.legal.label	Legal
+PTR2E.Skills.legal.hint	This skill represents a character's understanding of the legal system and its processes, and can either utilize that knowledge to help stay out of trouble or to have the knowledge needed to manipulate procedures to their advantage.
+PTR2E.Skills.lift.label	Lift
+PTR2E.Skills.lift.hint	This skill governs the raw physical ability to lift and carry and to perform feats of strength beyond what a creature could normally do comfortably.
+PTR2E.Skills.listen.label	Listen
+PTR2E.Skills.listen.hint	This skill governs the ability to detect creatures or activity through hearing.
+PTR2E.Skills.locksmith.label	Locksmith
+PTR2E.Skills.locksmith.hint	The art of picking locks. This can be used as a general breaking & entering skill, with computers governing hacking one's way into electronic systems. In suitably advanced settings, consider allowing Locksmith to work with electronic locks also.
+PTR2E.Skills.mechanics.label	Mechanics
+PTR2E.Skills.mechanics.hint	This skill is to perform mechanical repairs and upgrades to machines or devices and working with simpler electrical components. These can range from repairing small gadgets, like flashlights, household appliances, traditional motor vehicles, factory machines, etc., but will likely not cover "smart" devices, like high-end smart phones, non-mechancal computers, or cyberpunk/sci-fi type "bleeding edge" devices and implements in more contemporary campaign settings.
+PTR2E.Skills.medicine.label	Medicine
+PTR2E.Skills.medicine.hint	This skill governs all medical training, whether that be diagnostics, first aid or surgery.
+PTR2E.Skills.natural-world.label	Natural World
+PTR2E.Skills.natural-world.hint	The Natural World skill is used for a character to understand the fundamentals of nature, such as identifying trees and mosses and types of berries and mushrooms. Also covers non-artistic gardening pursuits.
+PTR2E.Skills.navigate.label	Navigate
+PTR2E.Skills.navigate.hint	This skill is used to find your way when traveling outside of your normal default habitat. This is as true for migratory Pokemon as it is for humans leaving their cities, but would not be required for a Pokemon staying in its forest, or the human navigating around the city in which they live.
+PTR2E.Skills.negotiation.label	Negotiation
+PTR2E.Skills.negotiation.hint	This skill covers the art of the deal. If you want something and the other creature is willing to give you it, for a price, then this skill can be used to determine who gets the better end of the deal.
+PTR2E.Skills.profession-specific.label	Profession (Specific)
+PTR2E.Skills.profession-specific.hint	This skill represents the user's skill and experience in a specific line of work (businessman, chef, teacher, etc.).
+PTR2E.Skills.psychology.label	Psychology
+PTR2E.Skills.psychology.hint	This skill is used to determine someone's mental or emotional state. This can either be from a perspective of reading their intentions, providing them with treatment (such as traumatized Shadow Pokemon), or seeing through someone's Disguise act or Fast Talking.
+PTR2E.Skills.read-lips.label	Read Lips
+PTR2E.Skills.read-lips.hint	This skill is used when a character is able to see someone speaking but is unable to hear them for whatever reason, and wants to understand what they are saying. Potentially useful for any hearing-impaired characters.
+PTR2E.Skills.research.label	Research
+PTR2E.Skills.research.hint	This skill is used to hit the books at the library or similar. Specifically for finding out information that your character needs but does not already know by virtue of their other skills.
+PTR2E.Skills.resources.label	Resources
+PTR2E.Skills.resources.hint	This skill cannot be raised using skill points after level 1. The Resources skill is used to determine your character's spending power, and can also serve as a measure of their status.
+PTR2E.Skills.ride.label	Ride
+PTR2E.Skills.ride.hint	The Ride skill is used to stay mounted on another creature. For gentle transit, Ride checks generally should not be required, but once things get tense a Ride skill can be all that separates you from a mouthful of dirt. May also be used in riding competitions.
+PTR2E.Skills.running.label	Running
+PTR2E.Skills.running.hint	The Running skill is for when overland creatures gotta go fast. Use this skill to Rush using Overland Movement, or to participate in feats of speed during events such as a Pokeathlon.
+PTR2E.Skills.sleight-of-hand.label	Sleight of Hand
+PTR2E.Skills.sleight-of-hand.hint	This skill covers feats of legerdemain and physical misdirection, such as card tricks and other non-magical illusions along with the likes of picking pockets.
+PTR2E.Skills.spot.label	Spot
+PTR2E.Skills.spot.hint	As the name implies, this skill is utilized to spot things, usually something hard to see or outright hidden. That can be creatures within your field of view trying to use Stealth against you, or it can be used in an investigative context to look for hidden clues.
+PTR2E.Skills.stealth.label	Stealth
+PTR2E.Skills.stealth.hint	This skill covers efforts to conceal yourself that do not rely on disguise or social interaction. This is opposed by Listen where creatures do not have you in their field of view, or Spot if they do. Can also be utilized to blend into crowds and to tail unsuspecting marks.
+PTR2E.Skills.survival.label	Survival
+PTR2E.Skills.survival.hint	This skill is used to find shelter and to seek out edible foods in the wilderness. It may be appropriate to use for field crafting of things like rafts and temporary bridges, especially if you do not have a full handyman's or mechanic's toolset to tackle normally.
+PTR2E.Skills.swim.label	Swim
+PTR2E.Skills.swim.hint	The Swim skill covers all applications of the Acrobatics and Running skills but in the water, including using Rush. It also covers any checks that might be required in line with diving.
+PTR2E.Skills.teaching.label	Teaching
+PTR2E.Skills.teaching.hint	This skill is used to help instruct another creature in a skill or other knowledge you already possess. Used for more general Aid rolls and all varieties of Tutoring.
+PTR2E.Skills.track.label	Track
+PTR2E.Skills.track.hint	The Track skill is used to follow the trail that another creature has left in order to follow them to their home or other location. If the creature is actively trying to avoid being followed, this is opposed by Stealth. Also used for Fishing.
+PTR2E.Skills.arts.label	Arts
+PTR2E.Skills.arts.hint	This is a collection of undefined skills for the most part, though some examples might exist such as Painting or Flower Arrangement. This skill is a measure of talent for creative pursuits and is left to the player to define the bounds of their art.
+PTR2E.Skills.arts.painting.label	Painting
+PTR2E.Skills.arts.painting.hint	This skill is used to create works of art using paint. This can be used to create paintings, murals, or other works of art.
+PTR2E.Skills.arts.sculpting.label	Sculpting
+PTR2E.Skills.arts.sculpting.hint	This skill is used to create works of art using clay or stone. This can be used to create sculptures, statues, or other works of art.
+PTR2E.Skills.arts.acting.label	Acting
+PTR2E.Skills.arts.acting.hint	This skill is used to perform on stage or in front of a camera. This can be used to act in plays, movies, or other performances.
+PTR2E.Skills.arts.dancing.label	Dancing
+PTR2E.Skills.arts.dancing.hint	This skill is used to perform dance routines. This can be used to dance in shows, competitions, or other performances.
+PTR2E.Skills.arts.singing.label	Singing
+PTR2E.Skills.arts.singing.hint	This skill is used to perform songs. This can be used to sing in concerts, competitions, or other performances.
+PTR2E.Skills.arts.flower-arrangement.label	Flower Arrangement
+PTR2E.Skills.arts.flower-arrangement.hint	This skill is used to create works of art using flowers. This can be used to create bouquets, wreaths, or other works of art.
+PTR2E.Skills.arts.writing.label	Writing
+PTR2E.Skills.arts.writing.hint	This skill is used to create written works. This can be used to write books, articles, or other written works.
+PTR2E.Skills.occult.label	Occult
+PTR2E.Skills.occult.hint	The Occult skills are actually several skills under one group, purchased separately. These are Psychic, Ghost, Dragon, Fairy, Spiritual, Legendary, Paradox. The skills cover knowledge about the topics they’re named for. GMs may wish to add more Occult knowledge as appropriate for their campaign setting.
+PTR2E.Skills.occult.psychic.label	Psychic
+PTR2E.Skills.occult.psychic.hint	This skill is used to understand and use psychic powers, including using Rush while utilizing Teleport Movement.
+PTR2E.Skills.occult.ghost.label	Ghost
+PTR2E.Skills.occult.ghost.hint	This skill is used to understand and interact with ghostly entities.
+PTR2E.Skills.occult.dragon.label	Dragon
+PTR2E.Skills.occult.dragon.hint	This skill is used to understand and interact with dragon-like entities.
+PTR2E.Skills.occult.fairy.label	Fairy
+PTR2E.Skills.occult.fairy.hint	This skill is used to understand and interact with fairy-like entities.
+PTR2E.Skills.occult.spiritual.label	Spiritual
+PTR2E.Skills.occult.spiritual.hint	This skill is used to understand and interact with spiritual entities.
+PTR2E.Skills.occult.legendary.label	Legendary
+PTR2E.Skills.occult.legendary.hint	This skill is used to understand and interact with legendary entities.
+PTR2E.Skills.occult.paradox.label	Paradox
+PTR2E.Skills.occult.paradox.hint	This skill is used to understand and interact with paradoxical entities.
+PTR2E.Skills.occult.alchemy.label	Alchemy
+PTR2E.Skills.occult.alchemy.hint	Alchemy governs the rigorous, practical approach toward bridging the gap between convential science and supernatural phenomena. Usually focused on materials science, the foundational knowledge of alchemy generally requires a solid background in a number of other sciences and occult disciplines.
+PTR2E.Skills.occult.thaumaturgy.label	Thaumaturgy
+PTR2E.Skills.occult.thaumaturgy.hint	Thaumaturgy is the knowledge of the deeper magical mysteries - wisdom, theory, and speculation. Thaumaturgy is the purest, but the most dangerous, approach to learning and wielding magic. Mages must balance their own hubris with the great temptations beyond the veil.
+PTR2E.Skills.performance.label	Performance
+PTR2E.Skills.performance.hint	Performance comes in Cool, Clever, Cute, Beauty and Tough variations and these are the primary skills used for Pokemon Contests, but that doesn’t need to be their only applications. We encourage you to let your creativity thrive with these.
+PTR2E.Skills.performance.cool.label	Cool
+PTR2E.Skills.performance.cool.hint	This skill is used to perform cool tricks or stunts. This can be used to impress an audience, intimidate an opponent, or show off in general.
+PTR2E.Skills.performance.clever.label	Clever
+PTR2E.Skills.performance.clever.hint	This skill is used to perform clever tricks or stunts. This can be used to outsmart an opponent, solve a puzzle, or show off in general.
+PTR2E.Skills.performance.cute.label	Cute
+PTR2E.Skills.performance.cute.hint	This skill is used to perform cute tricks or stunts. This can be used to charm an audience, distract an opponent, or show off in general.
+PTR2E.Skills.performance.beauty.label	Beauty
+PTR2E.Skills.performance.beauty.hint	This skill is used to perform beautiful tricks or stunts. This can be used to impress an audience, inspire an opponent, or show off in general.
+PTR2E.Skills.performance.tough.label	Tough
+PTR2E.Skills.performance.tough.hint	This skill is used to perform tough tricks or stunts. This can be used to intimidate an audience, overpower an opponent, or show off in general.
+PTR2E.Skills.pilot.label	Pilot
+PTR2E.Skills.pilot.hint	This group of skills, purchased separately, measure a character’s ability to pilot a vehicle. The example Piloting skills we have included here are Bike, Small Motor Vehicles, Cars, Utility Vehicles, Military Ground Vehicles, Walkers, Aircraft, Aerospace Vehicles, Exotic Vehicle (Specific), Watercraft. You may wish to add or remove from this list as appropriate for your campaign setting (such as carriages in a fantasy setting.)
+PTR2E.Skills.pilot.bike.label	Bike
+PTR2E.Skills.pilot.bike.hint	This skill is used to pilot a bike.
+PTR2E.Skills.pilot.small-motor-vehicles.label	Small Motor Vehicles
+PTR2E.Skills.pilot.small-motor-vehicles.hint	This skill is used to pilot small motor vehicles.
+PTR2E.Skills.pilot.cars.label	Cars
+PTR2E.Skills.pilot.cars.hint	This skill is used to pilot cars.
+PTR2E.Skills.pilot.utility-vehicles.label	Utility Vehicles
+PTR2E.Skills.pilot.utility-vehicles.hint	This skill is used to pilot utility vehicles.
+PTR2E.Skills.pilot.military-ground-vehicles.label	Military Ground Vehicles
+PTR2E.Skills.pilot.military-ground-vehicles.hint	This skill is used to pilot military ground vehicles.
+PTR2E.Skills.pilot.walkers.label	Walkers
+PTR2E.Skills.pilot.walkers.hint	This skill is used to pilot walkers.
+PTR2E.Skills.pilot.aircraft.label	Aircraft
+PTR2E.Skills.pilot.aircraft.hint	This skill is used to pilot aircraft.
+PTR2E.Skills.pilot.aerospace-vehicles.label	Aerospace Vehicles
+PTR2E.Skills.pilot.aerospace-vehicles.hint	This skill is used to pilot aerospace vehicles.
+PTR2E.Skills.pilot.exotic-vehicle-specific.label	Exotic Vehicle (Specific)
+PTR2E.Skills.pilot.exotic-vehicle-specific.hint	This skill is used to pilot a specific exotic vehicle.
+PTR2E.Skills.pilot.watercraft.label	Watercraft
+PTR2E.Skills.pilot.watercraft.hint	This skill is used to pilot watercraft.
+PTR2E.Skills.science.label	Science
+PTR2E.Skills.science.hint	The Science group skill covers a number of fields, purchased separately. Examples include Astronomy, Biology, Botany, Chemistry, Cryptography, Forensics, Geology, Mathematics, Meteorology, Parapsychology, Pharmacy, Physics, Zoology. Pokémon-specific fields include Megalobiology, Terastology, Ultrology, Paradoxian Studies. The GM may add to or remove from this list as appropriate to their campaign. This skill represents specialized knowledge in a field and will generally rely upon either specific perks, or a situational application that the GM or Player must call for.
+PTR2E.Skills.science.astronomy.label	Astronomy
+PTR2E.Skills.science.astronomy.hint	This skill is used to study the stars and planets.
+PTR2E.Skills.science.biology.label	Biology
+PTR2E.Skills.science.biology.hint	This skill is used to study living organisms.
+PTR2E.Skills.science.botany.label	Botany
+PTR2E.Skills.science.botany.hint	This skill is used to study plants.
+PTR2E.Skills.science.chemistry.label	Chemistry
+PTR2E.Skills.science.chemistry.hint	This skill is used to study chemicals.
+PTR2E.Skills.science.cryptography.label	Cryptography
+PTR2E.Skills.science.cryptography.hint	This skill is used to study codes and ciphers.
+PTR2E.Skills.science.forensics.label	Forensics
+PTR2E.Skills.science.forensics.hint	This skill is used to study evidence from crime scenes.
+PTR2E.Skills.science.geology.label	Geology
+PTR2E.Skills.science.geology.hint	This skill is used to study rocks and minerals.
+PTR2E.Skills.science.mathematics.label	Mathematics
+PTR2E.Skills.science.mathematics.hint	This skill is used to study numbers and equations.
+PTR2E.Skills.science.meteorology.label	Meteorology
+PTR2E.Skills.science.meteorology.hint	This skill is used to study the weather.
+PTR2E.Skills.science.palaeontology.label	Palaeontology
+PTR2E.Skills.science.palaeontology.hint	This skill is used to study ancient organisms and fossils.
+PTR2E.Skills.science.parapsychology.label	Parapsychology
+PTR2E.Skills.science.parapsychology.hint	This skill is used to study psychic phenomena, and for using Rush while utilizing Teleport Movement.
+PTR2E.Skills.science.pharmacy.label	Pharmacy
+PTR2E.Skills.science.pharmacy.hint	This skill is used to study drugs and medicines.
+PTR2E.Skills.science.physics.label	Physics
+PTR2E.Skills.science.physics.hint	This skill is used to study matter and energy.
+PTR2E.Skills.science.zoology.label	Zoology
+PTR2E.Skills.science.zoology.hint	This skill is used to study animals.
+PTR2E.Skills.science.eschatobiology.label	Eschatobiology
+PTR2E.Skills.science.eschatobiology.hint	This skill is used to study the biology and mechanics governing Mega Evolution.
+PTR2E.Skills.science.megalobiology.label	Megalobiology
+PTR2E.Skills.science.megalobiology.hint	This skill is used to study the Dynamax Phenomenon.
+PTR2E.Skills.science.terastology.label	Terastology
+PTR2E.Skills.science.terastology.hint	This skill is used to study the Terastal Phenomenon.
+PTR2E.Skills.science.ultrology.label	Ultrology
+PTR2E.Skills.science.ultrology.hint	This skill is used to study the biology of Ultra Beasts.
+PTR2E.Skills.science.paradoxian-studies.label	Paradoxian Studies
+PTR2E.Skills.science.paradoxian-studies.hint	This skill is used to study the biology of Paradox Pokemon.
+PTR2E.PokemonGeneration.Progress.Prefix	PTR2E | Pkmn Generator | 
+PTR2E.PokemonGeneration.Progress.Step	Preparing Actor Data for {name}...
+PTR2E.PokemonGeneration.Progress.Perks	Generating perks for {name}...
+PTR2E.PokemonGeneration.Progress.PerksDone	Finalizing Actor Data for {name}...
+PTR2E.PokemonGeneration.Progress.GenerationStep	Creating all prepared Actors...
+PTR2E.PokemonGeneration.Progress.TokenGenerationStep	Creating Tokens for all Generated Actors...
+PTR2E.PokemonGeneration.Progress.Complete	Actor Generation Complete!
+PTR2E.Tours.welcome.title	Welcome to the PTR2e Beta Test!
+PTR2E.Tours.welcome.description	This is a guided tour of the system to help you get started.
+PTR2E.Tours.welcome.steps.welcome.title	Beta Test
+PTR2E.Tours.welcome.steps.welcome.content	Since you are playing a Beta of PTR2e, you are likely to run into Foundry Bugs and likely even find certain aspects of the rules that aren't quite fully fleshed out, or may not be quite as balanced as we would like!
+That said, we have been in Closed Alpha for about a year now, and have run multiple successfull campaigns in that period of time, so we expect most things to go quite smoothly!
+Please be sure to provide feedback whenever you can, now is the time to get your suggestions in!
+PTR2E.Tours.welcome.steps.discord.title	Discord
+PTR2E.Tours.welcome.steps.discord.content	The Discord is the primary place for communication and support for the system.
+You can find the Discord <a href="https://discord.gg/ptrfvtt">here</a>.
+PTR2E.Tours.welcome.steps.feedback.title	Reporting Bugs, providing Feedback and Suggestions!
+PTR2E.Tours.welcome.steps.feedback.content	If you ever run into a bug, or have feedback or suggestions, please let us know!
+There are a couple ways you can do so:<ul><li>On the discord post in #2e-feedback</li><li>Use one of the following commands on the Discord Server:<ul><li><code>/create-issue 2e</code></li><li><code>/bug-report 2e</code></li><li><code>/feature-request 2e</code></li></ul></li><li>Directly report things over on the <a href="https://github.com/pokemon-tabletop-reunited/ptr2e/issues">Github</a></li></ul>
+PTR2E.Tours.welcome.steps.rules.title	Finding the Rules
+PTR2E.Tours.welcome.steps.rules.content	The rules can both be found on the <a href="https://2e.ptr.wiki/rules">PTR2e Wiki</a> as well as in <a style="color: black;" class="content-link" draggable="true" data-link="" data-uuid="Compendium.ptr2e.core-rules.JournalEntry.3Zed6QGJWaqICRaw" data-type="JournalEntry" data-tooltip="Journal Entry" data-id="3Zed6QGJWaqICRaw" data-pack="ptr2e.core-rules"><i class="fas fa-book-open"></i>The Rules</a> journal here within Foundry!.
+PTR2E.Tours.welcome.steps.style.title	Style Tip!
+PTR2E.Tours.welcome.steps.style.content	Foundry has added build in support for Light vs Dark mode, and we're making use of this! Please check out the core Foundry Settings to set your preferred mode!
+PTR2E.Tours.welcome.steps.next.title	Next Steps
+PTR2E.Tours.welcome.steps.next.content	We've included a bunch of Tours for you to use to learn more about the Foundry side of things.
+If you ever need to check them out again, you can find them in Tour Management in the Settings Tab of the Sidebar.
+PTR2E.Tours.folders.title	Folders
+PTR2E.Tours.folders.description	Learn more about the PTR2e Unique Team & Party Folders. There to upgrade your organisational needs!
+PTR2E.Tours.folders.steps.welcome.title	Welcome to the Folders Tour!
+PTR2E.Tours.folders.steps.welcome.content	This tour will guide you through the Team and Party Folders, unique to PTR2e!
+Lets get started with creating a New Folder!
+PTR2E.Tours.folders.steps.createDialog.title	Creating a New Folder
+PTR2E.Tours.folders.steps.createDialog.content	While creating a Folder you can set up either a Team or a Party by dragging any Actor to the appropriate field.
+Teams are a collection of Actors, for example all your PCs or perhaps all the NPCs in a specific location.
+Parties meanwhile are for a Trainer or Expedition Leader and their Pokémon.
+PTR2E.Tours.folders.steps.createParty.title	Creating a Party
+PTR2E.Tours.folders.steps.createParty.content	Dragging in an Actor onto the 'Owner' field will create a Party Folder for that actor, as can be seen here for Tour-san!
+Party Folders automatically display all their associated Actors within them once they've been created
+This includes the owner and their direct Party Members
+Any other related Actors can be added in any (regular) Sub Folder, for example a 'Box' Folder for all the Pokémon in a PC's Box.
+PTR2E.Tours.folders.steps.openPartySheet.title	Opening a Party Sheet
+PTR2E.Tours.folders.steps.openPartySheet.content	You can open a Party Sheet by clicking the 'Open Party Sheet' icon on a Party Folder.
+This will show you all the details of the Party.
+PTR2E.Tours.folders.steps.openedPartySheet.title	Opened Party Sheet
+PTR2E.Tours.folders.steps.openedPartySheet.content	Here you can see the Party Sheet for Tour-san, including all their Party Members.
+In the 'Organize Party/Boxes' Tab you can see all the Actors owned by the Owner, and manage them from here.
+PTR2E.Tours.folders.steps.organizeParty.title	Organize party
+PTR2E.Tours.folders.steps.organizeParty.content	Simply by Dragging & Dropping actors between the Party & Boxes sections you can easily manage your Party Members and Boxed Pokémon.
+Tip: You can drag an entire box into the party to swap the contents of that box with the party!
+PTR2E.Tours.folders.steps.addPartyMembers.title	Adding Party Members
+PTR2E.Tours.folders.steps.addPartyMembers.content	You can add Party Members to a Party Folder by dragging in any Actor on top of the folder or it's 'Party' section in the Sidebar's Actor Tab. This will automatically add them to the Party Folder.
+PTR2E.Tours.folders.steps.createTeam.title	Creating a Team
+PTR2E.Tours.folders.steps.createTeam.content	Dragging in an Actor onto the 'Team Members' field will create a Team Folder including that Actor, as you can see here for Tour-san and their Voltorb!
+This won't directly move these actors into this folder, allowing you to keep track of any related Actors, like all PCs or all the NPCs in a specific location, without moving them around.
+PTR2E.Tours.folders.steps.openTeamSheet.title	Opening a Team Sheet
+PTR2E.Tours.folders.steps.openTeamSheet.content	You can open a Team Sheet by clicking the 'Open Team Sheet' icon on a Team Folder.
+This will show you all the details of the Team, including all the Team Members.
+PTR2E.Tours.folders.steps.openedTeamSheet.title	Opened Team Sheet
+PTR2E.Tours.folders.steps.openedTeamSheet.content	Here you can see the Team Sheet of which Tour-san and their Voltorb are part of.
+In the Team's Parties Tab you can see all the Parties owned by Team Members, and manage them from here. (Coming Soon!)
+PTR2E.Tours.actorSheet.title	Actor Sheet Walkthrough
+PTR2E.Tours.actorSheet.description	A walkthrough of the Character Sheet, to help you get started with making your first character!
+PTR2E.Tours.actorSheet.steps.welcome.title	Welcome to the Actor Sheet Walkthrough!
+PTR2E.Tours.actorSheet.steps.welcome.content	This tour will guide you through the Actor Sheet, where you can see all the details of your Characters and NPCs!
+Let's get started with the Character Overview!
+PTR2E.Tours.actorSheet.steps.overview.title	Character Overview
+PTR2E.Tours.actorSheet.steps.overview.content	On the overview tab you can see some basic details of your Character.
+Such as your type effectiveness chart, favourited skills list, movement speeds, and stats.
+PTR2E.Tours.actorSheet.steps.favouriteSkills.title	Favourite Skills
+PTR2E.Tours.actorSheet.steps.favouriteSkills.content	Any skills marked as Favourite will show up in the favourite list, for quick access and reference!
+Favourite skills also show in the Token Panel's 'Skills' Tab!
+PTR2E.Tours.actorSheet.steps.movement.title	Movement
+PTR2E.Tours.actorSheet.steps.movement.content	You can see your Character's Movement Speeds in the Movement Section.
+At this point in time there is no automation for tracking speed, and so you will have to track this manually until it is added in a later build!
+PTR2E.Tours.actorSheet.steps.stats.title	Stats
+PTR2E.Tours.actorSheet.steps.stats.content	Over here you can see your stats radar, you can open up the editor by double clicking on the radar!
+PTR2E.Tours.actorSheet.steps.statsEditor.title	Stats Editor
+PTR2E.Tours.actorSheet.steps.statsEditor.content	In the Stats Editor you can adjust your stats, and see how they affect your derived stats!
+Humanoids will be able to assign both their Base Stats and EVs, while Pokémon can only update their EVs.
+PTR2E.Tours.actorSheet.steps.sidebar.title	Sidebar
+PTR2E.Tours.actorSheet.steps.sidebar.content	The Sidebar is available in every tab and shows you some basic details like your HP, PP, EXP and Combat Stages.
+You can also access the Perk Web from here!
+PTR2E.Tours.actorSheet.steps.actions.title	Actions
+PTR2E.Tours.actorSheet.steps.actions.content	The Actions Tab is where you can find all the different Actions your Character can take.
+This includes Attack Actions, Passives, Generic Actions, and more.
+PTR2E.Tours.actorSheet.steps.attacks.title	Attack Actions
+PTR2E.Tours.actorSheet.steps.attacks.content	Every Character can know an unlimited amount of Attacks! However, they may only have a maximum of 6 Attacks occuping their Attack Slots, which can be changed whenever you Camp through the 'Known Attacks' menu.
+PTR2E.Tours.actorSheet.steps.knownAttacks.title	Known Attacks
+PTR2E.Tours.actorSheet.steps.knownAttacks.content	From here you can simply drag & drop the Attacks you want to use today into the right slot on the Actor Sheet, as well as manage which Attacks you know in general.
+'Free' Attacks, those that do not take up an Attack Slot such as Fling, are not shown here.
+PTR2E.Tours.actorSheet.steps.otherAttacks.title	Other Attacks
+PTR2E.Tours.actorSheet.steps.otherAttacks.content	Any Attack that doesn't take up an Attack Slot, shows up here.
+PTR2E.Tours.actorSheet.steps.genericActions.title	Generic Actions
+PTR2E.Tours.actorSheet.steps.genericActions.content	Besides the Combat Actions tab there are also the Downtime Actions and Generic Actions tab, some of these may be used in combat, but most are for out of combat use.
+PTR2E.Tours.actorSheet.steps.inventory.title	Inventory
+PTR2E.Tours.actorSheet.steps.inventory.content	The Inventory Tab is where you can see all the Items your Character is carrying.
+This includes all the Items in their Backpack, as well as any Items they are Wearing or Holding.
+Currently the inventory has an extremely basic implementation, and the appropriate sections will show up once you add items of their types to your sheet.
+PTR2E.Tours.actorSheet.steps.inventoryPoints.title	Inventory Points
+PTR2E.Tours.actorSheet.steps.inventoryPoints.content	You can see how many Inventory Points your Character has in the Inventory Points Section and track them!
+For now, you will have to track these manually until we add automation for this in a later build!
+PTR2E.Tours.actorSheet.steps.skills.title	Skills
+PTR2E.Tours.actorSheet.steps.skills.content	The Skills Tab is where you can see all the Skills your Character knows.
+Skills can effectively be in 3 states, 'Favourited', 'Normal' and 'Hidden'.
+Favourite skills show at the top of the Skills list, as well as showing up in the 'Favourite Skills' component and Token Panel's 'Skills' tab.
+Hidden Skills meanwhile aren't shown, you can use this to hide skills that aren't important to your settings, or that you doubt your character will ever use!
+You can always unhide them using the 'Toggle Hidden Skills' button on the right-hand side.
+PTR2E.Tours.actorSheet.steps.popoutSkills.title	Popout Skills
+PTR2E.Tours.actorSheet.steps.popoutSkills.content	A lot of components can be 'Popped Out', just like the Skills List!
+This allows you to have multiple components that are on different tabs open at once, or even exclusively open a component in a new window and be able to close the Character Sheet!
+You can do this by simply clicking the 'Popout' Icon in the top right corner of any component that supports this.
+PTR2E.Tours.actorSheet.steps.editSkills.title	Edit Skills
+PTR2E.Tours.actorSheet.steps.editSkills.content	Whenever you have skill points to spend it'll be quite obvious by the glowing 'Open Skills Editor' button!
+Click it to open the Skills Editor and spend your points!
+PTR2E.Tours.actorSheet.steps.perks.title	Perks
+PTR2E.Tours.actorSheet.steps.perks.content	The Perks Tab is where you can see all the Perks your Character has, as well as any possible Abilities.
+PTR2E.Tours.actorSheet.steps.traits.title	Traits
+PTR2E.Tours.actorSheet.steps.traits.content	Besides Perks & Abilities, you can also view any Traits your actor has here.
+You can manually add more traits here simply by clicking on the bar and typing the required trait in.
+Traits are currently partially automated, for example any Traits from your Species will be added here. But any traits granted by Perks or other sources will have to be added manually for the foreseeable future.
+PTR2E.Tours.actorSheet.steps.effects.title	Effects
+PTR2E.Tours.actorSheet.steps.effects.content	The Effects Tab is where you can see all the Effects your Character has.
+Like poor Tour-san here who is Fainted.
+Adding effects can be done either through Automation, through dragging in an Effect from the Foundry Sidebar or another Sheet, or through the right-click token-status menu.
+Please note that currently the right-click token status menu shows *all* Afflictions in the system, this will later be streamlined to only show those that are pertinent like Fainted, Paralyzed, etc.
+PTR2E.Tours.perkWeb.title	Perk Web
+PTR2E.Tours.perkWeb.description	The Perk Web is how you can see and purchase Perks for your Player Characters and NPCs! This tour will guide you on how to use it!
+PTR2E.Tours.perkWeb.steps.welcome.title	Welcome to the Perk Web Tour!
+PTR2E.Tours.perkWeb.steps.welcome.content	This tour will guide you through the Perk Web, where you can see all the Perks available to your Character!
+PTR2E.Tours.perkWeb.steps.rules.title	Perk Rules Overview
+PTR2E.Tours.perkWeb.steps.rules.content	Perks are purchased using 'Advancement Points' which are gained through leveling up, and can be spent on any Perk that you meet the prerequisites for.
+Besides any prerequisite you may need, every Perk can only be picked up if you have a different perk that connects to it on the Web!
+That's why the very first perk you will pick up will be one of the 6 'Root' perks, these perks are special in the sense that you can always pick them up, even with no connection, and the first one is free!
+PTR2E.Tours.perkWeb.steps.open-web.title	Open the Perk Web
+PTR2E.Tours.perkWeb.steps.open-web.content	On the Actor Sheet, in the bottom left corner, you will find the button to open the Perk Web.
+Whenever you gain new Advancement Points from level-up, the button will glow to indicate you have Perk Points to spend!
+PTR2E.Tours.perkWeb.steps.web-overview.title	Perk Web Overview
+PTR2E.Tours.perkWeb.steps.web-overview.content	The Perk Web consists of 3 parts, the left sidebar shows you information about your character as well as any info about a perk you have selected.
+The center shows you the Perk Web itself
+Finally, the right sidebar allows you to search for perks and filter them.
+Lets quickly cover the left sidebar!
+PTR2E.Tours.perkWeb.steps.hud-header.title	Header Bar
+PTR2E.Tours.perkWeb.steps.hud-header.content	The header bar has 3 important functions, the left most button allows you to refresh the Perk Web's data, in case you or your GM makes any changes to your Actor or a Perk on the web; so you can see the changes reflected!
+Besides that, on the right end, you can find the perk web close button! Very useful, lest you get stuck in here forever!
+PTR2E.Tours.perkWeb.steps.hud-header-webs.title	Web Selector
+PTR2E.Tours.perkWeb.steps.hud-header-webs.content	Finally, the select bar in the center allows you to swap to different webs unique to your Actor, for example, a Species' Personal Perk Web, which will also show their Evolution Perks!
+PTR2E.Tours.perkWeb.steps.hud-actor.title	Actor Info
+PTR2E.Tours.perkWeb.steps.hud-actor.content	Right below we can find the Actor Info, showing you how many Advancement Points you currently have available to spend!
+PTR2E.Tours.perkWeb.steps.actor-sheet.title	Actor Sheet
+PTR2E.Tours.perkWeb.steps.actor-sheet.content	While you're in the Web, you can open any Foundry Sheet like normal, your Actor Sheet will always show up in minimized in th top left corner.
+If you have a module such as Quick Insert installed, you can also search for any Actor/Item/etc. to open it on-top of the Perk Web View.
+PTR2E.Tours.perkWeb.steps.web-controls.title	Controls
+PTR2E.Tours.perkWeb.steps.web-controls.content	You can move the web either by using the scroll bars on the right and bottom, using the [Scroll Wheel] (while holding [Shift] for Horizontal scroll), or by dragging the web around while holding [Right Click].
+You can zoom in and out using [Left Click]/[Right Click], or by using the Zoom Level Dropdown on the left sidebar.
+To view detailed information on a Perk, you can [Left Click] it to reveal its details.
+Hovering over a Perk will show you its Tooltip overview.
+PTR2E.Tours.perkWeb.steps.perk-overview.title	Perk Overview
+PTR2E.Tours.perkWeb.steps.perk-overview.content	I've gone ahead and selected 'Root 1' for you, as you can see over on the left, it's a very simple perk, it's even free!
+You can easily buy a perk by clicking the purchasing button right below the perk's details, or, if you already own the perk, you will find that the button has changed to a 'Refund' button!
+
+Please Note: As of Beta 1, there is no automation to check whether a Refund is a 'Valid' Refund. This means that you by refunding a perk you could invalidate other perks, please make sure to only refund perks with the permission of your GM and after making sure it doesn't break any connections!
+PTR2E.Tours.perkWeb.steps.perk-styling.title	Perk Colors & Styling
+PTR2E.Tours.perkWeb.steps.perk-styling.content	A Perk's availability can quickly be glanced by looking at its border color & style, go over each option:<ul style='max-height: 30vh; overflow-y: auto;'><li><span style='font-weight: bold; color: #2ECFF5;'>Purchased:</span> These perks can easily be identified by their <span style='font-weight: bold; color: #2ECFF5;'>thick blue border</span>, and are the perks you have already obtained!</li><li><span style='font-weight: bold; color: #379762;'>Available:</span> These perks can be identified by their <span style='font-weight: bold; color: #379762;'>Green Border</span> & <span style='font-weight: bold; color: #ffffff;'>White Glow</span>, these are perks you have a valid connection to, meet all the Prerequisites for *and* have enough Advancement Points to purchase!</li><li><span style='font-weight: bold; color: #FBA151;'>Missing Prerequisite:</span> These perks are easily identified by their <span style='font-weight: bold; color: #FBA151;'>Dashed Orange Borders</span>. These are perks that you currently have access to, but do not meet all the Prerequisites for, or do not have enough Advancement Points for. Check their details to figure out what you're missing!</li><li><span style='font-weight: bold; color: #4254bb;'>Skipped Perk:</span> Sometimes you may find a perk with a <span style='font-weight: bold; color: #4254bb;'>Dark Blue/Purple Border</span>, these are perks that are 'Auto Purchased' or 'Skipped' for your Character, for example, the perk Inner Warmth gives your Fire type the [Heater] trait, however, your Torchic already gets this trait from their Species! Thus, while you haven't purchased this perks with your Advancement Points, it counts as having been purchased since Torchic already has the [Heater] trait.</li><li><span style='font-weight: bold; color: #9E4FCE;'>Tiered Perk:</span> Another uncommon perk collor is <span style='font-weight: bold; color: #9E4FCE;'>Purple Bordered</span> perks, these are perks that have multiple tiers and can thus be purchased multiple times!</li><li><span style='font-weight: bold; color: #851a1a;'>Invalid Connection:</span> Perks that your actor owns, but do not have a Valid Connection can be identified by their <span style='font-weight: bold; color: #851a1a;'>Red Dashed Borders & Glow</span>. These Perks lack a valid connection leading back to a Root, and thus are 'Invalid', if you ever find yourself with an Invalid Perk, please resolve the issue by fixing purchasing its connections; or discuss with your GM how to fix the situation. A build with an 'Invalid' perk would be considered 'cheating'.</li><li><span style='font-weight: bold; color: #919AA2;'>Unavailable Perk:</span> Last but not least, unavailable perks which can be identified by their <span style='font-weight: bold; color: #919AA2;'>Dashed Gray Borders & Greyed out icon</span>. These perks simply don't have any connection to your currently picked up perks, so you have to work towards them if you wish to unlock them!</li></ul>
+PTR2E.Tours.perkWeb.steps.perk-example.title	Example
+PTR2E.Tours.perkWeb.steps.perk-example.content	As an example, Tour-san has purchased Root 1, which is connected to these two perks here, Tactician & Mobilize. Tactician requires us to have at least 30 in the Leadership Skill, meanwhile Mobilize only requires 20. As Tour-san only has 25, Mobilize is currently available, but Tactician is not, as indicated by their Green & Orange Borders respectively.
+PTR2E.Tours.perkWeb.steps.search.title	Search & Filter
+PTR2E.Tours.perkWeb.steps.search.content	Over on the right-hand side, you can Search & Filter for Perks, and makes use of the Compendium Browser's Perk Tab. By default, the search won't load any perks to keep the web snappy, but you can easily load them in by clicking the 'Load Perk Search' button. After which, you can search for any perk you may want!
+Clicking on a perk will make the Web pan to that perk, and show you its details! Sometimes Perks are on the web multiple times, clicking on the same perk again will cycle through all the locations it can be found in!
+PTR2E.Tours.characterCreation.title	Character Creation
+PTR2E.Tours.characterCreation.description	An interactive walkthrough of the Character Creation process, to help you get started with making your first character!
+PTR2E.Tours.characterCreation.steps.welcome.title	Unfinished Tour
+PTR2E.Tours.characterCreation.steps.welcome.content	This tour is coming in a future build!
+PTR2E.Tours.generatingPokemon.title	Generating Pokémon & How to use Blueprints
+PTR2E.Tours.generatingPokemon.description	A Walkthrough on 'Blueprints' and the 'Dex Drag-In' system, a returning fan-favourite feature from 1e for quickly generating Pokémon!
+PTR2E.Tours.generatingPokemon.steps.welcome.title	Welcome to the Pokémon Generation Tour!
+PTR2E.Tours.generatingPokemon.steps.welcome.content	This is a short tour to grant you one of the most powerful tools in the PTR2e system, the 'Dex Drag-In' & Blueprint system!
+PTR2E.Tours.generatingPokemon.steps.dex-drag-in.title	Dex Drag-In
+PTR2E.Tours.generatingPokemon.steps.dex-drag-in.content	It's incredibly simple, to generate a Pokemon you can do so by dragging any species item, whether that's from the world, the compendium (browser), or what we would recommed; using the module <a href="https://foundryvtt.com/packages/quick-insert">Quick Insert</a>, onto the Canvas! (your Scene)
+This will open up the Blueprint screen, where you can change certain generation settings.
+PTR2E.Tours.generatingPokemon.steps.example.title	Example
+PTR2E.Tours.generatingPokemon.steps.example.content	For example, when I drag Bulbasaur's species item onto the Canvas, this screen would be shown!
+Allowing you to set properties such as the Level or Level Range of the generated mon.
+Once you've set all the options you want, you simply hit 'Generate Actor(s)'!
+PTR2E.Tours.generatingPokemon.steps.blueprints.title	Using Blueprints
+PTR2E.Tours.generatingPokemon.steps.blueprints.content	Blueprints can also be created as Items of their own, at which point they allow creating any range of creatures, from single specialized NPCs, to a Trainer & their party, whether those members are set-in-stone, or even from a random table!
+This is also one of the easiest way to create a Trainer & their Party and share it with the Community!
+You can Import/Export Blueprints through Foundry's regular way of doing so: right clicking the Item in the Item Tab and selecting the appropriate option.
+PTR2E.Tours.compendiumBrowser.title	Finding your items in the Compendium Browser
+PTR2E.Tours.compendiumBrowser.description	A guide on how to use the Compendium Browser to find all the items you need!
+PTR2E.Tours.compendiumBrowser.steps.welcome.title	Welcome to the Compendium Browser Tour!
+PTR2E.Tours.compendiumBrowser.steps.welcome.content	The Compendium Browser is a useful tool that allows you to look for & filter data more easily then through the regular Foundry interface.
+PTR2E.Tours.compendiumBrowser.steps.browser-open.title	Open Compendium Browser
+PTR2E.Tours.compendiumBrowser.steps.browser-open.content	Step 1 is opening up the Compendium Browser, the button to do so can be found in the 'Compendiums' tab of the Sidebar.
+PTR2E.Tours.compendiumBrowser.steps.browser-opened.title	Initial Load
+PTR2E.Tours.compendiumBrowser.steps.browser-opened.content	Whenever you open the Compendium Browser, it will show you a blank screen, as to avoid loading unnecessary data by default.
+To continue you simply click one of the item-type options at the top.
+PTR2E.Tours.compendiumBrowser.steps.moves-tab.title	Moves Tab
+PTR2E.Tours.compendiumBrowser.steps.moves-tab.content	For example, once we have opened the Moves Tab we'll get a list of Moves in the System. You can filter these on the left-hand side.
+Useful to know is that you can hover over items in the Compendium Browser like you can in Actor Sheets to view their tooltip preview!
+PTR2E.Tours.compendiumBrowser.steps.filtering.title	Example: Filter for 'Dash' Moves
+PTR2E.Tours.compendiumBrowser.steps.filtering.content	Using the 'Traits' filter, we can for example search for all moves that contain the 'Dash' Trait.
+You can combine any amount of filters to find exactly what you're looking for!
+PTR2E.Tours.automation.title	Effects Automation & The Data Inspector
+PTR2E.Tours.automation.description	A technical guide on how to use the Data Inspector to automate effects, and how to use the Automation System!
+PTR2E.Tours.automation.steps.welcome.title	Welcome to the Automation Tour!
+PTR2E.Tours.automation.steps.welcome.content	The Automation Tour will give you a quick overview of where in the UI to find the automation tools, for an in-depth technical guide you will want to check out the <a href="https://2e.ptr.wiki/en/rules/foundry/automation-guide">Wiki</a>.
+PTR2E.Tours.automation.steps.effects.title	Active Effect Automation
+PTR2E.Tours.automation.steps.effects.content	PTR2e uses a heavily upgraded variant of the Foundry Active Effect system to automate the effects of basically any item, whether that's a move, ability, perk or otherwise. If you are familiar with PTR 1e or the PF2e system, you will find that the automation system is very compatible to the 'Rules based Automation' of those two systems.
+An effect can be added to any type of item, including the 'Effect' item, which can be useful to store effects you may wish to temporarily include on Actors, such as the '+1 Attack Stages' effect item.
+PTR2E.Tours.automation.steps.effects-tab.title	Effects Tab
+PTR2E.Tours.automation.steps.effects-tab.content	In the effects tab of any Item/Actor you will see which effects are currently active, and on items you will be able to create new ones with the [+] button at the top right corner.
+PTR2E.Tours.automation.steps.create-effect.title	Create Effect Dialog
+PTR2E.Tours.automation.steps.create-effect.content	There are two types of Active Effect, Afflictions & Passive Effects. An Affliction will automatically expire after a certain amount of turns have passed and also have the option to trigger 'End of Turn' effects, meanwhile Passive Effects, as the name implies, don't expire nor have the capability to trigger 'End of Turn' effects.
+The '+1 Attack Stage' effect is an example of an Affliction.
+PTR2E.Tours.automation.steps.effect-overview.title	Effect Overview
+PTR2E.Tours.automation.steps.effect-overview.content	In this tab you can change default Active Effect settings; important to note is for effects to properly work the 'Transfer Effect' option should be enabled, and the 'Effect Suspended' option should be disabled.
+PTR2E.Tours.automation.steps.effect-details.title	Effect Details
+PTR2E.Tours.automation.steps.effect-details.content	Meanwhile in the Details tab you can set more detailed options, such as the duration of the affliction, any End of Turn damage it should deal, and more.
+PTR2E.Tours.automation.steps.effect-changes-1.title	Effect Changes [1/3]
+PTR2E.Tours.automation.steps.effect-changes-1.content	And then we get to the meat of the Automation system, Effect Changes.
+As mentioned earlier, if you are familiar with the 'Rules Based Automation' system, you should find the functionality here very familiar, except instead of 'Rules' we now have 'Changes'.
+Changes can be anything from a simple stat change, to a more complex modifier on a roll, or even adding effect applications to attacks, or granting different items & effect! For full details please check the <a href="https://2e.ptr.wiki/en/rules/foundry/automation-guide">Automation Guide on the wiki</a>.
+PTR2E.Tours.automation.steps.effect-changes-2.title	Effect Changes [2/3]
+PTR2E.Tours.automation.steps.effect-changes-2.content	You can simply add changes with the 'Create Change' button, and change the type of change you wish to create with the dropdown.
+For '+1 Attack Stage' you can see there is one change of type 'AE-Like', which allows for a simple stat change, in this case, +1 to the Attack Combat Stage.
+PTR2E.Tours.automation.steps.effect-changes-3.title	Effect Changes [3/3]
+PTR2E.Tours.automation.steps.effect-changes-3.content	A useful tool to know about is the 'Edit as JSON' button, this will open the JSON view of the change, allowing you to make more complex changes than the UI allows for, or to copy a change to another item.
+PTR2E.Tours.automation.steps.data-inspector.title	Data Inspector
+PTR2E.Tours.automation.steps.data-inspector.content	The Data Inspector is a powerful tool that allows you to see the data of an Item, Actor or Chat Message.
+You can open the Data Inspector either by selecting 'Open Data Inspector' from an Actor/Item sheet's toolbar dropdown menu or by right-clicking a Chat Message that has a Roll and selecting 'Open Data Inspector'
+PTR2E.Tours.automation.steps.data-inspector-actor.title	Data Inspector - Actor
+PTR2E.Tours.automation.steps.data-inspector-actor.content	This is the Data Inspector for an Actor.
+Here you can view all underlying data.
+Useful for figuring out the path of an attribute, or which Rolloptions are currently applied to an Actor.
+You can check usage & control details by hovering on the [?] icon in the toolbar.
+PTR2E.Tours.automation.steps.data-inspector-chat.title	Data Inspector - Chat Roll
+PTR2E.Tours.automation.steps.data-inspector-chat.content	This is the Data Inspector for a Chat Message that contains a Roll.
+Here you can see all Selectors that this roll checked against as well as all Roll Options that where applied from the User and possible Target.
+On the right side you can see the modifiers to the roll itself.
+In the case of a roll that targets multiple Actors, you can choose to view target-based details by selecting the appropriate target on the left.
+PTR2E.Tours.misc.title	Miscellaneous & FAQ
+PTR2E.Tours.misc.description	A collection of miscellaneous tips and tricks, as well as a FAQ!
+PTR2E.Tours.misc.steps.welcome.title	Welcome to the Miscellaneous & FAQ Tour!
+PTR2E.Tours.misc.steps.welcome.content	This tour is here to quickly show you a couple of buttons and features that you may have otherwise missed, as well as answer some frequently asked questions!
+PTR2E.Tours.misc.steps.tooltips.title	Tooltips
+PTR2E.Tours.misc.steps.tooltips.content	Hovering over most things in the system will show you a tooltip with more information, this can be a great way to quickly get more information on a topic!
+But not only that, if you pause for a moment, you will see a circle fill up, once it's filled up the tooltip will be 'locked in place', allowing you to interact with it, copying text, pressing buttons, or hovering over other elements which may have their own Tooltips!
+You can also 'Middle Mouse Click' to instantly lock a tooltip in place!
+PTR2E.Tours.misc.steps.exp-tracker.title	EXP & Venture Tracker
+PTR2E.Tours.misc.steps.exp-tracker.content	Over on the left hand-side controls, you can find some useful tools, like the EXP Tracker, which allows you to mark down any Circumstance Modifiers for your current Venture as they occur!
+Besides this, you can also find the 'Training' tab here, which you can use for the 'Super Training' Camp Activity!
+PTR2E.Tours.misc.steps.user-config.title	User Configuration
+PTR2E.Tours.misc.steps.user-config.content	A couple of features; like the EXP & Venture Tracker, make use of what characters are marked as PCs in Foundry.
+Thus to get automation to fully function; players must set their PCs as their 'Player Character' in the Foundry User Configuration which they can access from down here, in the bottom left corner.
+PTR2E.Tours.misc.steps.tutor-list.title	Tutor List
+PTR2E.Tours.misc.steps.tutor-list.content	Ever wonder what moves are tutorable to your Characters? Worry not, you can find a list of all tutorable moves in the 'Tutor List' Application!
+It can be accessed from the Sidebar, or by using the 'Open Tutor List' button in the Biography tab of the Actor Sheet!
+PTR2E.Tours.misc.steps.text-enrichers.title	Text Enrichers
+PTR2E.Tours.misc.steps.text-enrichers.content	PTR 2e supports a couple of custom Text Enrichers that can help you easily reference other data!<p>Unfamiliar with the term 'Text Enricher'? Text enrichers allow you to easily reference other types of data; for example, in a Journal Entry you can reference to another page, an actor, or even an item, by for example using <codeblock>@UUID[Compendium.ptr2e.core-effects.Item.burnconditioitem]</codeblock>, which would create a clickable button for the Burn Affliction!</p><p>The following enrichers are added by the system:</p><ul><li><codeblock>@Trait[slug-of-trait]</codeblock> This makes a hoverable Trait link so you can quickly reference the Trait's info!</li><li><codeblock>@Affliction[slug-of-affliction]</codeblock> This creates an item link much like <codeblock>@UUID</codeblock> without needing to know the full id of the affliction!</li><li><codeblock>@Tick[number]</codeblock> Allows the quick creation of buttons that heal or deal Tick based Damage. You can also use <codeblock>@Tick[number pp]</codeblock> and <codeblock>@Tick[number shield]</codeblock> to deal/heal against PP and Shield Health respectively.</li></ul>
+PTR2E.Tours.misc.steps.habitat-table.title	Habitat Tables
+PTR2E.Tours.misc.steps.habitat-table.content	Dynamic Habitat Tables are generated automatically based on the 'habitat' field of Species in the Core Species Compendium.
+These tables can be used in Blueprint Generation to generate random Pokémon based on their habitat, or to quickly find a Pokémon of a specific habitat!
+<b>Please note:</b> these tables are 'virtual' tables, meaning you cannot use them in Macros the same way you would a regular table, they are, *generally*, only available for use in the Blueprint Generation system.
+PTR2E.Ranges.self	Affects the character using this Action.
+PTR2E.Ranges.ally	Affects one Ally within Range
+PTR2E.Ranges.enemy	Affects one Enemy within Range
+PTR2E.Ranges.creature	Affects one Creature within Range
+PTR2E.Ranges.object	Affects one Object within Range
+PTR2E.Ranges.blast	Choose one space within RIP 1, the Blast radius is a X.5m radius circle/sphere, centered on the selected space, where X is the value of the [Blast X] trait on this Action.
+PTR2E.Ranges.cone	Using the Foundry Cone tool, draw a cone from the center of the character token using this Action, with a length equal to the RIP plus the distance from the center of the character token to the edge of the token.<br><br>For example, a Medium creature w/ cone 3 would draw a cone 3.5m long, while a Large creature would draw one 4.0m long.
+PTR2E.Ranges.line	A 1m wide line that is RIP long, starting from the center of the character token using this Action.
+PTR2E.Ranges.wide-line	A wide line is similar to a regular line, except for its just as wide as the width of the character token using this Action, minimum 2m wide.
+PTR2E.Ranges.emanation	An emanation is a RIP meter radius circle centered on the character token using this Action.
+PTR2E.Ranges.field	Field targets every creature in the current combat.
+PTR2E.Ranges.aura	An Aura is an Emanation that persists around the character token using this Action.
+PTR2E.Ranges.allied-aura	An Allied Aura is an Aura that only affects allies.
+PTR2E.Ranges.enemy-aura	An Enemy Aura is an Aura that only affects enemies.
+PTR2E.TypeMatrix.Title	Type Matrix
+PTR2E.TypeMatrix.Hint	Open Type Matrix
+PTR2E.TypeMatrix.AddType.Label	Add Type
+PTR2E.TypeMatrix.AddType.Hint	Please provide the name & icons for the new type.
+PTR2E.TypeMatrix.AddType.Name.Name	Type Name
+PTR2E.TypeMatrix.AddType.Name.Hint	The name of the type.
+PTR2E.TypeMatrix.AddType.IconImg.Name	Type Icon
+PTR2E.TypeMatrix.AddType.IconImg.Hint	The icon to use for the type.
+PTR2E.TypeMatrix.AddType.Hide.Name	Hide Type
+PTR2E.TypeMatrix.AddType.Hide.Hint	Whether to hide the type from the Type Effectiveness List.
+PTR2E.TypeMatrix.Reset.Label	Reset to Default
+PTR2E.TypeMatrix.Reset.Title	Reset Type Matrix
+PTR2E.TypeMatrix.Reset.Content	Are you sure you want to reset the Type Matrix to its default values?
+PTR2E.TypeMatrix.Submit	Submit
+PTR2E.TypeMatrix.Delete.Title	Delete type
+PTR2E.TypeMatrix.Delete.Label	Delete
+PTR2E.TypeMatrix.Delete.Content	Are you sure you want to delete this type?
+PTR2E.TypeMatrix.Delete.Error	Core types cannot be deleted by the GM. They can only be overridden by modules.
+PTR2E.TypeMatrix.Dialog.Title	Edit Type
+PTR2E.DistanceToTarget.Hint	When clicked, outputs the distance between current selected token and all targeted tokens to chat.
+PTR2E.DistanceToTarget.NoTargets	No targets selected, please select a target to measure the distance to.
+PTR2E.DistanceToTarget.NoSelf	You need to have a token controlled as a starting point to measure from.
+PTR2E.DistanceToTarget.NoGrid	The Scene you are currently in does not have a grid, please select a different Scene or enable the grid on this Scene.
+PTR2E.DistanceToTarget.WrongGrid	Currently this tool only supports Square Grids.
+PTR2E.FlingCalculator.Hint	When clicked, outputs the Fling Statistics that would be used for throwing the targeted actor.
+PTR2E.FlingCalculator.NoTargets	No valid targets selected, please select a target to fling.
+PTR2E.FlingCalculator.NoSelf	You need to have a token controlled defining whom is throwing whom.
+PTR2E.Save	Save
+PTR2E.Link	Link
+PTR2E.Unlink	Unlink

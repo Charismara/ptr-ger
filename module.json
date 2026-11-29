@@ -1,0 +1,29 @@
+{
+  "id": "ptr2e-german",
+  "title": "PTR 2e Deutsch",
+  "description": "Ermöglicht es dem Gamemaster, die Spielsprache auf Deutsch umzustellen. UI-Texte der PTR 2e-System werden auf Deutsch erzwungen und Pokémon, Attacken, Fähigkeiten und Typen werden mit ihren offiziellen deutschen Namen angezeigt. Kompatibel mit Foundry VTT 13 und 14 sowie PTR 2e ab Version 1.5.0 bis zum Current.",
+  "version": "0.2.0",
+  "authors": [
+    {
+      "name": "Charismara"
+    }
+  ],
+  "type": "module",
+  "compatibility": {
+    "minimum": "13.0.0",
+    "verified": "14.361"
+  },
+  "esmodules": [
+    "module.mjs"
+  ],
+  "languages": [
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    }
+  ],
+  "url": "https://github.com/Charismara/ptr-ger",
+  "manifest": "https://github.com/Charismara/ptr-ger/releases/latest/download/module.json",
+  "download": "https://github.com/Charismara/ptr-ger/releases/latest/download/ptr2e-german.zip"
+}
