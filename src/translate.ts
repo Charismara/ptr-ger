@@ -160,7 +160,7 @@ export class NameDictionary {
   translateElement(root: HTMLElement): void {
     if (!root || root.nodeType !== 1) return;
 
-    const skipTags = new Set(["SCRIPT", "STYLE", "TEMPLATE", "TEXTAREA", "OPTION", "NOSCRIPT"]);
+    const skipTags = new Set(["SCRIPT", "STYLE", "TEMPLATE", "TEXTAREA", "INPUT", "OPTION", "NOSCRIPT"]);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     let current: Node | null = walker.nextNode();

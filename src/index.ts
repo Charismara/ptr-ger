@@ -33,6 +33,14 @@ let catalog: Catalog | null = null;
 let active = false;
 let warnedNoSystem = false;
 
+// MutationObserver that catches content added to the DOM *after* the render
+// hooks fired — e.g. move lists in sheets, compendium item cards, tabs and
+// dynamically injected rows. The render hooks only see the HTML at render
+// time; anything inserted later (via JS, tab switching, sortable lists) is
+// missed. The observer watches the whole body and translates any newly added
+// element/text so it works regardless of the rendering mechanism.
+// (Declarations and start/stop helpers live further below.)
+
 const RENDER_HOOKS = [
   "renderActorSheet",
   "renderActorSheetV2",
@@ -105,6 +113,62 @@ function unregisterHooks(): void {
   hookHandlers.clear();
 }
 
+// Queue of DOM nodes to translate, filled by the observer and flushed on a
+// short debounce so a burst of mutations is handled in one pass.
+const mutationRoots: Element[] = [];
+let mutationScheduled = false;
+
+function handleMutations(): void {
+  mutationScheduled = false;
+  if (!active || !dictionary) return;
+  const roots = mutationRoots;
+  mutationRoots.length = 0;
+  for (const root of roots) {
+    if (root && root.nodeType === 1) {
+      dictionary.translateElement(root as HTMLElement);
+    }
+  }
+}
+
+let mutationObserver: MutationObserver | null = null;
+
+function startObserver(): void {
+  if (mutationObserver) return;
+  mutationObserver = new MutationObserver((mutations: MutationRecord[]) => {
+    if (!active || !dictionary) return;
+    for (const m of mutations) {
+      // Newly added nodes: translate them and their subtrees.
+      for (const node of m.addedNodes) {
+        if (node.nodeType === 1) {
+          mutationRoots.push(node as Element);
+        }
+      }
+      // Text content changes inside existing elements: translate the parent.
+      if (m.type === "characterData" && m.target?.parentElement?.nodeType === 1) {
+        mutationRoots.push(m.target.parentElement);
+      }
+    }
+    if (!mutationScheduled) {
+      mutationScheduled = true;
+      setTimeout(handleMutations, 60);
+    }
+  });
+  mutationObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+}
+
+function stopObserver(): void {
+  if (mutationObserver) {
+    mutationObserver.disconnect();
+    mutationObserver = null;
+  }
+  mutationScheduled = false;
+  mutationRoots.length = 0;
+}
+
 async function apply(): Promise<void> {
   if (active) {
     deactivate();
@@ -126,12 +190,14 @@ async function apply(): Promise<void> {
 
   forceGermanOn(catalog);
   registerHooks();
+  startObserver();
   active = true;
 }
 
 function deactivate(): void {
   forceGermanOff();
   unregisterHooks();
+  stopObserver();
   active = false;
 }
 
