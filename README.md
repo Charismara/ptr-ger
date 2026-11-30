@@ -40,6 +40,15 @@ https://github.com/Charismara/ptr-ger/releases/latest/download/module.json
 
 > Das PTR2e-System muss installiert und aktiviert sein.
 
+## Releases & Versionierung
+
+Ein GitHub-Actions-Workflow (`.github/workflows/latest-release.yml`) erstellt bei jedem Push auf `main` automatisch ein versioniertes Release:
+
+- Die **Release-Nummer / der Git-Tag** wird aus dem `version`-Feld in `module.json` gelesen — eine neue Version wird also allein durch das Hochsetzen dieses Feldes veröffentlicht.
+- Die Release-Assets `module.json` (Manifest) und `module.zip` (Paket) werden unter `/releases/latest/download/` abgelegt, auf die das Manifest bereits zeigt.
+
+Um eine neue Version zu veröffentlichen: `version` in `module.json` erhöhen, auf `main` committen/pushen — der Rest passiert automatisch.
+
 ## Datenquellen
 
 - Pokémon-/Attackennamen (deutsch): [`PokeAPI/api-data`](https://github.com/PokeAPI/api-data) — `data/api/v2/move/*/index.json`, `data/api/v2/pokemon-species/*/index.json`, `data/api/v2/pokemon-form/*/index.json`
