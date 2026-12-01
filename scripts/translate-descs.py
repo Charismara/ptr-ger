@@ -2843,6 +2843,133 @@ V2_FIXES = [
     (re.compile(r"\bStage Changes\b"), "Stufenänderungen"),
     (re.compile(r"\bStage Change\b"), "Stufenänderung"),
 
+    # ===== GRAMMAR FIXES =====
+
+    # --- Word doubling (remove duplicate) ---
+    (re.compile(r"\bder der\b"), "der"),
+    (re.compile(r"\bdie die\b"), "die"),
+    (re.compile(r"\bdas das\b"), "das"),
+    (re.compile(r"\bund und\b"), "und"),
+    (re.compile(r"\bvon von\b"), "von"),
+    (re.compile(r"\bmit mit\b"), "mit"),
+    (re.compile(r"\bauf auf\b"), "auf"),
+    (re.compile(r"\bzu zu\b"), "zu"),
+    (re.compile(r"\bsind sind\b"), "sind"),
+    (re.compile(r"\beine eine\b"), "eine"),
+
+    # --- Contractions ---
+    (re.compile(r"\bzu der\b"), "zur"),
+    (re.compile(r"\bzu dem\b"), "zum"),
+    (re.compile(r"\bvon dem\b"), "vom"),
+    (re.compile(r"\bbei dem\b"), "beim"),
+    (re.compile(r"\bin dem\b"), "im"),
+    (re.compile(r"\ban dem\b"), "am"),
+
+    # --- Wrong gender: der -> die (feminine nouns) ---
+    (re.compile(r"\bder Bedingung\b"), "die Bedingung"),
+    (re.compile(r"\bder Fähigkeit\b"), "die Fähigkeit"),
+    (re.compile(r"\bder Runde\b"), "die Runde"),
+    (re.compile(r"\bder Stufe\b"), "die Stufe"),
+    (re.compile(r"\bder Chance\b"), "die Chance"),
+    (re.compile(r"\bder Form\b"), "die Form"),
+    (re.compile(r"\bder Initiative\b"), "die Initiative"),
+    (re.compile(r"\bder Aktivierung\b"), "die Aktivierung"),
+    (re.compile(r"\bder Attacken\b"), "die Attacken"),
+    (re.compile(r"\bder KP\b"), "die KP"),
+
+    # --- Wrong gender: der/die -> das (neuter nouns) ---
+    (re.compile(r"\bder Wetter\b"), "das Wetter"),
+    (re.compile(r"\bdie Wetter\b"), "das Wetter"),
+    (re.compile(r"\bder Terrain\b"), "das Terrain"),
+    (re.compile(r"\bdie Terrain\b"), "das Terrain"),
+    (re.compile(r"\bder Ziel\b"), "das Ziel"),
+    (re.compile(r"\bdie Ziel\b(?! des)"), "das Ziel"),
+
+    # --- Wrong gender: die/das -> der (masculine nouns) ---
+    (re.compile(r"\bdie Effekt\b(?! des)"), "der Effekt"),
+    (re.compile(r"\bdas Effekt\b"), "der Effekt"),
+    (re.compile(r"\bdie Schaden\b(?! des)"), "der Schaden"),
+    (re.compile(r"\bdas Schaden\b"), "der Schaden"),
+    (re.compile(r"\bdie Typ\b(?! des)"), "der Typ"),
+    (re.compile(r"\bdas Typ\b"), "der Typ"),
+
+    # --- Wrong article: eine -> ein (masculine/neuter nouns) ---
+    (re.compile(r"\beine Anwender\b"), "ein Anwender"),
+    (re.compile(r"\beine Ziel\b"), "ein Ziel"),
+    (re.compile(r"\beine Schaden\b"), "ein Schaden"),
+    (re.compile(r"\beine Wetter\b"), "ein Wetter"),
+    (re.compile(r"\beine Effekt\b"), "ein Effekt"),
+    (re.compile(r"\beine Typ\b"), "ein Typ"),
+    (re.compile(r"\beine KP\b"), "KP"),
+
+    # --- Wrong genitive: der -> des ---
+    (re.compile(r"\bder Anwenders\b"), "des Anwenders"),
+    (re.compile(r"\bder Ziels\b"), "des Ziels"),
+
+    # --- von der Anwender -> vom Anwender ---
+    (re.compile(r"\bvon der Anwender\b"), "vom Anwender"),
+
+    # --- Adjective endings ---
+    (re.compile(r"\balle gültige\b"), "alle gültigen"),
+
+    # --- Wrong prepositions ---
+    (re.compile(r"\bbetroffen um\b"), "betroffen von"),
+    (re.compile(r"\berhöht zu\b"), "erhöht auf"),
+    (re.compile(r"\berhöht sich zu\b"), "erhöht sich auf"),
+    (re.compile(r"\bändert zu\b"), "ändert in"),
+    (re.compile(r"\bändert sich zu\b"), "ändert sich in"),
+    (re.compile(r"\bAntwort zu\b"), "Antwort auf"),
+    (re.compile(r"\bin Antwort zu\b"), "als Antwort auf"),
+    (re.compile(r"\bstattdessen von\b"), "stattdessen"),
+
+    # --- "ändert ihre" -> "ändert seinen" (Typ is masculine) ---
+    (re.compile(r"\bändert ihre Typ\b"), "ändert seinen Typ"),
+    (re.compile(r"\bändert ihre\b"), "ändert seinen"),
+
+    # --- Remaining English possessive 's on German nouns ---
+    # Handle "des/der/die X's" first to avoid doubling ("des des Anwenders")
+    (re.compile(r"des Anwender's"), "des Anwenders"),
+    (re.compile(r"der Anwender's"), "des Anwenders"),
+    (re.compile(r"Anwender's"), "des Anwenders"),
+    (re.compile(r"des Ziel's"), "des Ziels"),
+    (re.compile(r"der Ziel's"), "des Ziels"),
+    (re.compile(r"Ziel's"), "des Ziels"),
+    (re.compile(r"des Attacke's"), "der Attacke"),
+    (re.compile(r"Attacke's"), "der Attacke"),
+    (re.compile(r"des Kreatur's"), "der Kreatur"),
+    (re.compile(r"Kreatur's"), "der Kreatur"),
+    (re.compile(r"des Wetter's"), "des Wetters"),
+    (re.compile(r"Wetter's"), "des Wetters"),
+    (re.compile(r"des Effekt's"), "des Effekts"),
+    (re.compile(r"Effekt's"), "des Effekts"),
+
+    # --- Remaining English words ---
+    (re.compile(r"\bAny\b"), "Jede"),
+    (re.compile(r"\bany\b"), "jede"),
+    (re.compile(r"\bBeing\b"), "Während"),
+    (re.compile(r"\bbeing\b"), "während"),
+    (re.compile(r"\bThey\b"), "Sie"),
+    (re.compile(r"\bthey\b"), "sie"),
+    (re.compile(r"\bBefore\b"), "Vor"),
+    (re.compile(r"\bbefore\b"), "vor"),
+    (re.compile(r"\bOther\b"), "Andere"),
+    (re.compile(r"\bother\b"), "andere"),
+    (re.compile(r"\bNew\b"), "Neu"),
+    (re.compile(r"\bnew\b"), "neu"),
+    (re.compile(r"\bThat\b"), "Das"),
+    (re.compile(r"\bthat\b"), "das"),
+    (re.compile(r"\bOwn\b"), "Eigene"),
+    (re.compile(r"\bown\b"), "eigene"),
+    (re.compile(r"\bsetting\b"), "Setzen"),
+    (re.compile(r"\bActive\b"), "Aktive"),
+
+    # --- "nutzend" -> "beim Nutzen von" (awkward gerund) ---
+    (re.compile(r"\bnutzend\b"), "beim Nutzen von"),
+
+    # --- "die der" article chain (remove first) ---
+    (re.compile(r"\bdie der Kreatur\b"), "die Kreatur"),
+    (re.compile(r"\bdie der Attacke\b"), "die Attacke"),
+
     # Fix double periods from source
     (re.compile(r"\.\.+"), "."),
 ]
@@ -2857,6 +2984,11 @@ def translate_segment(text):
         out = re.sub(en, de, out)
     # V2 word-order correction (must run after all substitutions)
     for rx, repl in V2_FIXES:
+        # Re-compile with IGNORECASE if not already set, to catch
+        # capitalized variants at sentence starts (e.g. "Der Wetter"
+        # vs "der Wetter", "Alle gültige" vs "alle gültige").
+        if not (rx.flags & re.IGNORECASE):
+            rx = re.compile(rx.pattern, rx.flags | re.IGNORECASE)
         out = rx.sub(repl, out)
     return out
 
