@@ -34,6 +34,7 @@ const DICT = {
   species: null,      // slug -> German species name
   revMoves: null,     // english name (lowercased) -> German move name  (for mixed-text token matching)
   revSpecies: null,   // english name (lowercased) -> German species name
+  descriptions: null, // "moveSlug__actionSlug" -> German description HTML
   loaded: false
 };
 
@@ -161,21 +162,24 @@ const isMoveOrSpecies = (type) => type === "move" || type === "species";
 async function loadDictionaries() {
   const base = `modules/${MODULE_ID}/lang/de/`;
   try {
-    const [moves, species, revMoves, revSpecies] = await Promise.all([
+    const [moves, species, revMoves, revSpecies, descriptions] = await Promise.all([
       fetch(`${base}moves.json`).then((r) => r.json()),
       fetch(`${base}species.json`).then((r) => r.json()),
       fetch(`${base}reverse-moves.json`).then((r) => r.json()),
-      fetch(`${base}reverse-species.json`).then((r) => r.json())
+      fetch(`${base}reverse-species.json`).then((r) => r.json()),
+      fetch(`${base}move-descriptions.json`).then((r) => r.json())
     ]);
     DICT.moves = Object.assign(Object.create(null), moves);
     DICT.species = Object.assign(Object.create(null), species);
     DICT.revMoves = revMoves;
     DICT.revSpecies = revSpecies;
+    DICT.descriptions = descriptions;
     DICT.loaded = true;
     console.info(
       `[${MODULE_ID}] Wörterbücher geladen: ` +
       `${Object.keys(moves).length} Attacken, ` +
-      `${Object.keys(species).length} Pokémon.`
+      `${Object.keys(species).length} Pokémon, ` +
+      `${Object.keys(descriptions).length} Beschreibungen.`
     );
   } catch (err) {
     console.error(`[${MODULE_ID}] Wörterbücher konnten nicht geladen werden:`, err);
@@ -294,7 +298,82 @@ function translateItemSheet(app, html) {
         if (direct) el.textContent = direct;
       }
     }
+
+    // 4) Translate the effect description(s). The move sheet renders each
+    //    action's description as enriched HTML in an "Effect Description"
+    //    fieldset. We replace the enriched content with a re-enriched
+    //    version of our German translation, so @Enricher links still work.
+    translateMoveDescriptions(app, item, root);
   }
+}
+
+/**
+ * Replace rendered move-description HTML with the German translation,
+ * re-enriching it so @Affliction/@Trait/@UUID links stay functional.
+ */
+function translateMoveDescriptions(app, item, root) {
+  if (!DICT.descriptions) return;
+  const moveSlug = item.system?.slug || sluggify(item.name);
+  const actions = item.system?.actions;
+  if (!actions) return;
+
+  // The enriched description is rendered inside the sheet. We find
+  // description containers and replace their innerHTML. The PTR2e move
+  // sheet uses formField with enriched=enrichedDescription, which renders
+  // as a .form-group > .form-fields > div (or similar) containing the
+  // enriched HTML.
+  //
+  // Strategy: for each action, look up the German description, enrich it,
+  // and inject it. We match description containers by their content —
+  // find elements whose text contains English rule-text markers.
+  const enrich = globalThis.TextEditor?.enrichHTML ?? (async (s) => s);
+
+  (async () => {
+    let replaced = 0;
+    for (const action of (Array.isArray(actions) ? actions : Array.from(actions))) {
+      const actionSlug = action.slug || sluggify(action.name || "");
+      const key = `${moveSlug}__${actionSlug}`;
+      const deDesc = DICT.descriptions[key];
+      if (!deDesc) continue;
+
+      // Enrich the German description (resolves @Enricher into links).
+      let enriched;
+      try {
+        enriched = typeof enrich === "function"
+          ? await enrich(deDesc, { secrets: false, documents: true, links: true })
+          : deDesc;
+      } catch {
+        enriched = deDesc;
+      }
+
+      // Find the description container for this action. The enriched
+      // description renders as HTML in a form-group. We look for
+      // elements containing the original English text markers and
+      // replace their innerHTML.
+      const origDesc = action.description || "";
+      if (!origDesc) continue;
+
+      // The description fieldset contains the enriched HTML. We find it
+      // by looking for the "Effect Description" legend or any container
+      // with enriched content matching the original description's text.
+      const descContainers = queryAll(root, ".form-group .form-fields, .description, .enriched-content, .editor-content");
+      for (const container of descContainers) {
+        const currentHTML = container.innerHTML || "";
+        // Check if this container currently shows the (enriched) original
+        // description by comparing plain-text content.
+        const currentText = (container.textContent || "").trim();
+        const origText = origDesc.replace(/<[^>]+>/g, "").replace(/@\w+\[[^\]]+\](\{[^}]*\})?/g, "").trim();
+        if (origText && currentText.includes(origText.slice(0, 40))) {
+          container.innerHTML = enriched;
+          replaced++;
+          break;
+        }
+      }
+    }
+    if (replaced > 0) {
+      console.debug(`[${MODULE_ID}] translateMoveDescriptions: ${replaced} Beschreibung(en) übersetzt für ${item.name}.`);
+    }
+  })();
 }
 
 /* ------------------------------------------------------------------ *
