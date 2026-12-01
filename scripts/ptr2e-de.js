@@ -431,19 +431,45 @@ function trDirectoryEntry(entry) {
  * ------------------------------------------------------------------ */
 
 /**
+ * Normalize any compendium-index-like object into an array of entry
+ * objects. Handles: Foundry Collection (Map subclass that may iterate
+ * values OR [key,value] pairs), plain arrays, and objects exposing a
+ * `.contents` array. Each yielded item that is a [key, value] pair is
+ * unwrapped to its value.
+ */
+function indexToArray(index) {
+  if (!index) return [];
+  // .contents array (DocumentCollection)
+  if (Array.isArray(index.contents)) return index.contents.slice();
+  // plain array
+  if (Array.isArray(index)) return index.slice();
+  // iterable (Map / Collection)
+  if (typeof index[Symbol.iterator] === "function") {
+    const out = [];
+    for (const item of index) {
+      // Foundry Collection iterates values; a raw Map iterates
+      // [key, value] pairs. Unwrap pairs whose value is an object
+      // with the expected index shape.
+      if (Array.isArray(item) && item.length === 2 && item[1] && typeof item[1] === "object") {
+        out.push(item[1]);
+      } else {
+        out.push(item);
+      }
+    }
+    return out;
+  }
+  return [];
+}
+
+/**
  * Translate the `name` field of every move/species entry in a
  * CompendiumIndex (a Collection/Map of CompendiumIndexData).
- * @param {Iterable} index  the index collection (or array)
+ * @param {object} index  the index collection (or array)
  */
 function translateIndexEntries(index) {
-  if (!index) return 0;
-  // Collection (Map subclass) → iterate values; plain array → iterate items
-  const iterable = (typeof index[Symbol.iterator] === "function")
-    ? index
-    : (Array.isArray(index?.contents) ? index.contents : null);
-  if (!iterable) return 0;
+  const entries = indexToArray(index);
   let count = 0;
-  for (const entry of iterable) {
+  for (const entry of entries) {
     if (!entry || !entry.type || !entry.name) continue;
     const de = trDirectoryEntry(entry);
     if (de && de !== entry.name) {
@@ -507,77 +533,126 @@ function patchExistingIndexes() {
   }
 }
 
+/**
+ * Comprehensive diagnostic — run `game.ptr2eDE.diagnose()` in the browser
+ * console to see exactly what the module is doing in this environment.
+ * Returns and logs a structured report.
+ */
+function diagnose() {
+  const g = globalThis.game || {};
+  const report = {
+    module: MODULE_ID,
+    foundryVersion: g.version,
+    systemId: g.system?.id,
+    dictsLoaded: DICT.loaded,
+    moveCount: DICT.moves ? Object.keys(DICT.moves).length : 0,
+    speciesCount: DICT.species ? Object.keys(DICT.species).length : 0,
+    indexPatched: _indexPatched,
+    CompendiumCollectionExists: !!(globalThis.CompendiumCollection ?? g.foundry?.collections?.CompendiumCollection),
+    packs: [],
+    sampleLookups: {}
+  };
+
+  // Sample translations
+  report.sampleLookups = {
+    "move:absorb": trMoveBySlug("absorb"),
+    "move:tackle": trMoveBySlug("tackle"),
+    "move:Psychic(name)": trMoveByName("Psychic"),
+    "species:bulbasaur": trSpeciesByName("bulbasaur"),
+    "species:golem-alolan": trSpeciesByName("golem-alolan"),
+    "trName:Absorb": trName("Absorb"),
+    "trName:bulbasaur": trName("bulbasaur")
+  };
+
+  // Inspect every PTR2e compendium pack
+  const packs = g.packs;
+  if (packs) {
+    for (const pack of packs) {
+      const md = pack?.metadata || {};
+      const isPtr2e = md.system === "ptr2e" || md.packageName === "ptr2e" || (md.id || "").includes("core-");
+      if (!isPtr2e && !["core-species", "core-moves"].includes(md.id)) continue;
+      const idx = pack?.index;
+      let size = 0, sampleEntry = null;
+      try {
+        const entries = indexToArray(idx);
+        size = entries.length;
+        const first = entries[0];
+        if (first) {
+          sampleEntry = {
+            _id: first._id, type: first.type, name: first.name,
+            hasSystem: !!first.system, systemSlug: first.system?.slug,
+            keys: Object.keys(first)
+          };
+        }
+      } catch (err) { sampleEntry = { error: String(err) }; }
+      report.packs.push({
+        id: md.id,
+        type: md.type,
+        indexed: pack?.indexed,
+        indexSize: size,
+        sampleEntry
+      });
+    }
+  }
+
+  console.group(`[${MODULE_ID}] Diagnose`);
+  console.log("Report:", report);
+  console.log("Dictionaries loaded:", report.dictsLoaded);
+  console.log("getIndex patched:", report.indexPatched);
+  console.log("CompendiumCollection exists:", report.CompendiumCollectionExists);
+  console.log("Sample lookups:", report.sampleLookups);
+  console.log("PTR2e packs:", report.packs);
+  console.groupEnd();
+  return report;
+}
+
 function translateSidebarTab(app, html, context) {
   const root = asElement(html);
   if (!root) return;
 
-  // Only the compendium / item directories contain moves & species.
-  // Guard via the tree data so we don't churn unrelated sidebar tabs.
+  // APPROACH 1 (most robust): directly translate any .entry-name whose
+  // visible text matches a known English move/species name. This does
+  // NOT rely on data-entry-id, system.slug, or context.tree structure —
+  // it works purely on the rendered text, so it is immune to index
+  // field availability, lazy-loading order, and jQuery/native quirks.
+  // trName() only returns a translation for EXACT matches, so unrelated
+  // entries (abilities, perks, folders) are never touched.
+  let domCount = 0;
+  for (const el of queryAll(root, ".entry-name, .directory-item .name, .document-name")) {
+    // v14 entry-name nodes: <a class="entry-name"><span>Name</span></a>
+    // or <h4 class="entry-name document-name"><a>Name</a></h4>.
+    // Translate the deepest text-bearing child.
+    const target = el.querySelector?.("span, a") || el;
+    const text = target?.textContent?.trim();
+    if (!text) continue;
+    const de = trName(text);
+    if (de && de !== text) {
+      target.textContent = de;
+      domCount++;
+    }
+  }
+
+  // APPROACH 2 (data-layer): also patch the context.tree entry objects
+  // in-place, so any downstream consumer (and future re-renders that
+  // reuse the cached tree) sees translated names.
   const tree = context?.tree;
-  if (!tree || !Array.isArray(tree.entries) && !Array.isArray(tree.children)) {
-    // Fallback: patch any entry-name whose text we can translate directly.
-    for (const el of queryAll(root, ".directory-item[data-entry-id] .entry-name, li.directory-item .entry-name")) {
-      patchEntryName(el, null);
+  if (tree) {
+    const treeEntries = [];
+    if (Array.isArray(tree.entries)) treeEntries.push(...tree.entries);
+    if (Array.isArray(tree.children)) {
+      for (const child of tree.children) {
+        if (child && Array.isArray(child.entries)) treeEntries.push(...child.entries);
+      }
     }
-    return;
-  }
-
-  const entries = [];
-  if (Array.isArray(tree.entries)) entries.push(...tree.entries);
-  if (Array.isArray(tree.children)) {
-    for (const child of tree.children) {
-      if (child && Array.isArray(child.entries)) entries.push(...child.entries);
-    }
-  }
-
-  // Build id -> german-name for every translatable entry.
-  const idMap = new Map();
-  for (const entry of entries) {
-    if (!entry) continue;
-    const de = trDirectoryEntry(entry);
-    if (de) {
-      const id = entry.id || entry._id;
-      if (id) idMap.set(String(id), de);
+    for (const entry of treeEntries) {
+      if (!entry || !entry.type || !entry.name) continue;
+      const de = trDirectoryEntry(entry);
+      if (de && de !== entry.name) entry.name = de;
     }
   }
 
-  if (!idMap.size) return;
-
-  // Patch each matching DOM node. Use jQuery if available (v14 passes
-  // a JQuery object), otherwise native querySelector.
-  const patchNode = (el) => {
-    const li = el.closest?.(".directory-item[data-entry-id]") || el;
-    const id = li.getAttribute?.("data-entry-id") || li.dataset?.entryId;
-    const de = id ? idMap.get(String(id)) : null;
-    if (de) patchText(el, de);
-  };
-  for (const el of queryAll(root, ".directory-item[data-entry-id] .entry-name")) {
-    patchNode(el);
-  }
-}
-
-/** Replace the visible text of an entry-name node, preserving any inner
- *  child elements (e.g. level badges, icons) by editing only the first
- *  text-bearing child. Falls back to textContent if structure differs. */
-function patchEntryName(el, de) {
-  if (!el || !de) {
-    const text = el?.textContent?.trim();
-    if (!text) return;
-    const d = trName(text);
-    if (!d || d === text) return;
-    patchText(el, d);
-    return;
-  }
-  patchText(el, de);
-}
-
-function patchText(el, de) {
-  // v14 entry-name nodes look like: <a class="entry-name"><span>Name</span>…</a>
-  // or <h4 class="entry-name"><a>Name</a></h4>. Edit the deepest first text node.
-  const span = el.querySelector?.("span, a");
-  const target = span || el;
-  if (target.textContent?.trim() && target.textContent.trim() !== de) {
-    target.textContent = de;
+  if (domCount > 0) {
+    console.debug(`[${MODULE_ID}] renderSidebarTab: ${domCount} Namen im DOM übersetzt.`);
   }
 }
 
@@ -704,6 +779,14 @@ Hooks.once("setup", () => {
     sluggify,
     translateMove: (nameOrSlug) => trMoveBySlug(nameOrSlug) || trMoveByName(nameOrSlug),
     translateSpecies: (nameOrSlug) => trSpeciesBySlug(nameOrSlug) || trSpeciesByName(nameOrSlug),
+    translateName: trName,
+    diagnose,
+    /** Re-translate every loaded compendium index and re-render the
+     *  sidebar. Useful after a manual dictionary update. */
+    retranslate: () => {
+      patchExistingIndexes();
+      rerenderAfterReady();
+    },
     dictionaries: DICT
   };
   globalThis.game = globalThis.game || {};
