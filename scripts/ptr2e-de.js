@@ -30,11 +30,14 @@ const MODULE_ID = "ptr2e-de";
 
 /** Translation dictionaries, loaded once at setup. */
 const DICT = {
-  moves: null,        // slug -> German move name
-  species: null,      // slug -> German species name
-  revMoves: null,     // english name (lowercased) -> German move name  (for mixed-text token matching)
-  revSpecies: null,   // english name (lowercased) -> German species name
-  descriptions: null, // "moveSlug__actionSlug" -> German description HTML
+  moves: null,               // slug -> German move name
+  species: null,             // slug -> German species name
+  abilities: null,           // slug -> German ability name
+  revMoves: null,            // english name (lowercased) -> German move name  (for mixed-text token matching)
+  revSpecies: null,          // english name (lowercased) -> German species name
+  revAbilities: null,        // english name (lowercased) -> German ability name
+  descriptions: null,        // "moveSlug__actionSlug" -> German description HTML
+  abilityDescriptions: null, // "abilitySlug" -> German ability description HTML
   loaded: false
 };
 
@@ -87,6 +90,7 @@ function queryAll(root, selector) {
 const bySlug = (dict, slug) => (slug && dict) ? (dict[slug] ?? null) : null;
 const trMoveBySlug = (slug) => bySlug(DICT.moves, slug);
 const trSpeciesBySlug = (slug) => bySlug(DICT.species, slug);
+const trAbilityBySlug = (slug) => bySlug(DICT.abilities, slug);
 
 /**
  * Move lookup by display name. Uses the reverse map first (exact,
@@ -126,6 +130,10 @@ function trItem(app, item) {
     // For species the name (not system.slug) identifies the form.
     return trSpeciesByName(item.name) || trSpeciesBySlug(item.system?.slug);
   }
+  if (item.type === "ability") {
+    const slug = item.system?.slug || sluggify(item.name);
+    return trAbilityBySlug(slug);
+  }
   return null;
 }
 
@@ -136,6 +144,7 @@ function trReverse(name) {
   if (!key) return null;
   if (DICT.revMoves && DICT.revMoves[key]) return DICT.revMoves[key];
   if (DICT.revSpecies && DICT.revSpecies[key]) return DICT.revSpecies[key];
+  if (DICT.revAbilities && DICT.revAbilities[key]) return DICT.revAbilities[key];
   return null;
 }
 
@@ -150,10 +159,10 @@ function trName(text) {
   if (!t) return null;
   const de = trReverse(t);
   if (de) return de;
-  return trMoveBySlug(sluggify(t)) || trSpeciesBySlug(sluggify(t));
+  return trMoveBySlug(sluggify(t)) || trSpeciesBySlug(sluggify(t)) || trAbilityBySlug(sluggify(t));
 }
 
-const isMoveOrSpecies = (type) => type === "move" || type === "species";
+const isMoveOrSpecies = (type) => type === "move" || type === "species" || type === "ability";
 
 /* ------------------------------------------------------------------ *
  * Dictionary loading
@@ -162,24 +171,43 @@ const isMoveOrSpecies = (type) => type === "move" || type === "species";
 async function loadDictionaries() {
   const base = `modules/${MODULE_ID}/lang/de/`;
   try {
-    const [moves, species, revMoves, revSpecies, descriptions] = await Promise.all([
+    const [moves, species, revMoves, revSpecies, descriptions,
+           abilities, abilityDescriptions] = await Promise.all([
       fetch(`${base}moves.json`).then((r) => r.json()),
       fetch(`${base}species.json`).then((r) => r.json()),
       fetch(`${base}reverse-moves.json`).then((r) => r.json()),
       fetch(`${base}reverse-species.json`).then((r) => r.json()),
-      fetch(`${base}move-descriptions.json`).then((r) => r.json())
+      fetch(`${base}move-descriptions.json`).then((r) => r.json()),
+      fetch(`${base}abilities.json`).then((r) => r.json()),
+      fetch(`${base}ability-descriptions.json`).then((r) => r.json())
     ]);
     DICT.moves = Object.assign(Object.create(null), moves);
     DICT.species = Object.assign(Object.create(null), species);
+    DICT.abilities = Object.assign(Object.create(null), abilities);
     DICT.revMoves = revMoves;
     DICT.revSpecies = revSpecies;
+    // Build reverse ability map at runtime: english name (lowercased) -> German name
+    // Also include slug -> German name for token replacement in descriptions.
+    const revAb = Object.create(null);
+    for (const [slug, deName] of Object.entries(abilities)) {
+      revAb[slug] = deName;
+      revAb[slug.replace(/-/g, " ")] = deName;
+      // Reconstruct the English name from the slug and add it as a key.
+      // The slug is derived from the English name, so this is reliable.
+      const enName = slug.replace(/-/g, " ");
+      revAb[enName.toLowerCase()] = deName;
+    }
+    DICT.revAbilities = revAb;
     DICT.descriptions = descriptions;
+    DICT.abilityDescriptions = abilityDescriptions;
     DICT.loaded = true;
     console.info(
       `[${MODULE_ID}] Wörterbücher geladen: ` +
       `${Object.keys(moves).length} Attacken, ` +
       `${Object.keys(species).length} Pokémon, ` +
-      `${Object.keys(descriptions).length} Beschreibungen.`
+      `${Object.keys(abilities).length} Fähigkeiten, ` +
+      `${Object.keys(descriptions).length} Move-Beschreibungen, ` +
+      `${Object.keys(abilityDescriptions).length} Ability-Beschreibungen.`
     );
   } catch (err) {
     console.error(`[${MODULE_ID}] Wörterbücher konnten nicht geladen werden:`, err);
@@ -199,7 +227,7 @@ let _sortedKeys = null;
 function sortedReverseKeys() {
   if (_sortedKeys) return _sortedKeys;
   const keys = new Set();
-  for (const m of [DICT.revMoves, DICT.revSpecies]) {
+  for (const m of [DICT.revMoves, DICT.revSpecies, DICT.revAbilities]) {
     if (m) for (const k of Object.keys(m)) if (k) keys.add(k);
   }
   _sortedKeys = Array.from(keys).sort((a, b) => b.length - a.length);
@@ -213,7 +241,7 @@ function replaceTokensInString(str) {
   let result = str;
   for (const en of keys) {
     if (!result.toLowerCase().includes(en)) continue; // fast skip
-    const de = DICT.revMoves[en] || DICT.revSpecies[en];
+    const de = DICT.revMoves[en] || DICT.revSpecies[en] || DICT.revAbilities[en];
     if (!de) continue;
     const esc = en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
     const re = new RegExp(`(?<![\\w-])${esc}(?![\\w-])`, "gi");
@@ -305,6 +333,13 @@ function translateItemSheet(app, html) {
     //    version of our German translation, so @Enricher links still work.
     translateMoveDescriptions(app, item, root);
   }
+
+  // 5) For abilities, translate the description (same approach as moves,
+  //    but keyed by the ability slug directly — abilities have a single
+  //    description, not per-action descriptions).
+  if (item.type === "ability") {
+    translateAbilityDescriptions(app, item, root);
+  }
 }
 
 /**
@@ -378,6 +413,50 @@ function translateMoveDescriptions(app, item, root) {
     }
     if (replaced > 0) {
       console.debug(`[${MODULE_ID}] translateMoveDescriptions: ${replaced} Beschreibung(en) übersetzt für ${item.name}.`);
+    }
+  })();
+}
+
+/**
+ * Replace rendered ability-description HTML with the German translation,
+ * re-enriching it so @Affliction/@Trait/@UUID links stay functional.
+ * Abilities have a single description (system.description), keyed by slug.
+ */
+function translateAbilityDescriptions(app, item, root) {
+  if (!DICT.abilityDescriptions) return;
+  const abilitySlug = item.system?.slug || sluggify(item.name);
+  const deDesc = DICT.abilityDescriptions[abilitySlug];
+  if (!deDesc) return;
+
+  const origDesc = item.system?.description || "";
+  if (!origDesc) return;
+
+  const enrich = globalThis.TextEditor?.enrichHTML ?? (async (s) => s);
+
+  (async () => {
+    let enriched;
+    try {
+      enriched = typeof enrich === "function"
+        ? await enrich(deDesc, { secrets: false, documents: true, links: true })
+        : deDesc;
+    } catch {
+      enriched = deDesc;
+    }
+
+    // Find description containers — same selectors as for moves.
+    const descContainers = queryAll(root, ".form-group .form-fields, .description, .enriched-content, .editor-content");
+    let replaced = 0;
+    for (const container of descContainers) {
+      const currentText = (container.textContent || "").trim();
+      const origText = origDesc.replace(/<[^>]+>/g, "").replace(/@\w+\[[^\]]+\](\{[^}]*\})?/g, "").trim();
+      if (origText && currentText.includes(origText.slice(0, 40))) {
+        container.innerHTML = enriched;
+        replaced++;
+        break;
+      }
+    }
+    if (replaced > 0) {
+      console.debug(`[${MODULE_ID}] translateAbilityDescriptions: Beschreibung übersetzt für ${item.name}.`);
     }
   })();
 }
@@ -492,6 +571,10 @@ function trDirectoryEntry(entry) {
   }
   if (type === "species") {
     return trSpeciesByName(name) || trSpeciesBySlug(entry.system?.slug);
+  }
+  if (type === "ability") {
+    const slug = entry.system?.slug || sluggify(name);
+    return trAbilityBySlug(slug);
   }
   return null;
 }
@@ -632,6 +715,8 @@ function diagnose() {
     dictsLoaded: DICT.loaded,
     moveCount: DICT.moves ? Object.keys(DICT.moves).length : 0,
     speciesCount: DICT.species ? Object.keys(DICT.species).length : 0,
+    abilityCount: DICT.abilities ? Object.keys(DICT.abilities).length : 0,
+    abilityDescCount: DICT.abilityDescriptions ? Object.keys(DICT.abilityDescriptions).length : 0,
     indexPatched: _indexPatched,
     CompendiumCollectionExists: !!(globalThis.CompendiumCollection ?? g.foundry?.collections?.CompendiumCollection),
     packs: [],
@@ -701,7 +786,7 @@ function translateSidebarTab(app, html, context) {
   // it works purely on the rendered text, so it is immune to index
   // field availability, lazy-loading order, and jQuery/native quirks.
   // trName() only returns a translation for EXACT matches, so unrelated
-  // entries (abilities, perks, folders) are never touched.
+  // entries (perks, folders) are never touched.
   let domCount = 0;
   for (const el of queryAll(root, ".entry-name, .directory-item .name, .document-name")) {
     // v14 entry-name nodes: <a class="entry-name"><span>Name</span></a>
@@ -864,6 +949,7 @@ Hooks.once("setup", () => {
     sluggify,
     translateMove: (nameOrSlug) => trMoveBySlug(nameOrSlug) || trMoveByName(nameOrSlug),
     translateSpecies: (nameOrSlug) => trSpeciesBySlug(nameOrSlug) || trSpeciesByName(nameOrSlug),
+    translateAbility: (nameOrSlug) => trAbilityBySlug(nameOrSlug) || trReverse(nameOrSlug),
     translateName: trName,
     diagnose,
     /** Re-translate every loaded compendium index and re-render the

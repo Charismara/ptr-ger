@@ -16,7 +16,7 @@
       }
     ]
   },
-  "description": "Übersetzt Pokémon- und Attackennamen des PTR2e-Systems zur Laufzeit ins Deutsche. Die Namen stammen aus offiziellen Quellen (PokéAPI). PTR2e-eigene Attacken und Pokémon (Fan-Kreationen, Fantasy-Rassen) bleiben bewusst auf Englisch. Phase 1: Namen. Beschreibungen folgen in späteren Versionen.",
+  "description": "Übersetzt Pokémon-, Attacken- und Fähigkeitsnamen sowie Beschreibungen des PTR2e-Systems zur Laufzeit ins Deutsche. Die Namen stammen aus offiziellen Quellen (PokéAPI). PTR2e-eigene Attacken, Pokémon und Fähigkeiten (Fan-Kreationen, Fantasy-Rassen) bleiben bewusst auf Englisch. Übersetzt: Namen (Phase 1), Attacken-Beschreibungen (Phase 2), Fähigkeiten (Phase 3).",
   "authors": [
     {
       "name": "Charismara",
