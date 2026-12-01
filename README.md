@@ -16,7 +16,13 @@ Die Übersetzungen stammen aus **offiziellen Quellen** — den deutschen Pokémo
 
 Die jeweils übrigen Einträge sind **PTR2e-eigene Kreationen** (Fan-Spiel-Pokémon wie aus *Pokémon Uranium*, D&D-artige Fantasy-Rassen wie *Dark Elf*, *Halfling*, *Kobold* sowie hausgemachte Tabletop-Attacken wie *Abrasion*, *Achilles Heel*). Für diese gibt es **keinen offiziellen deutschen Namen** — sie bleiben daher bewusst auf Englisch.
 
-**Phase 2 — Beschreibungen** (geplant): Die PTR2e-spezifischen Regeltexte der Attacken (`@Affliction[...]`, DEF-Stufen, Aktivierungen etc.) werden Satz für Satz ins Deutsche übersetzt, wobei die HTML-/Enricher-Syntax intakt bleibt.
+**Phase 2 — Beschreibungen** ✅ (teilautomatisiert)
+
+| Inhalt | Abdeckung |
+| --- | --- |
+| Attacken-Beschreibungen (PTR2e-Regeltexte) | 1406 von 1408 |
+
+Die Beschreibungen werden musterbasiert übersetzt: wiederkehrende Satzstrukturen (z. B. „On hit, the target has a N% chance of gaining E" → „Bei Treffer hat das Ziel eine N%-Chance, E zu erhalten") werden mit korrekter deutscher Wortstellung erfasst. `@Affliction`/`@Trait`/`@UUID`-Enricher, HTML-Struktur, Zahlen und Würfel bleiben erhalten. PTR2e-Stat-Abkürzungen (ATK, DEF, SPDEF etc.) werden bewusst beibehalten, da sie im gesamten System-UI verwendet werden. Komplexe/lange Beschreibungen können noch englische Reste enthalten.
 
 ## Funktionsweise
 
