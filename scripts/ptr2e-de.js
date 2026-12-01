@@ -570,53 +570,94 @@ function translateTooltipContent() {
   if (!tooltip.classList?.contains("active")) return;
   if (!tooltip.children?.length) return;
 
-  // Determine the hovered element and its slug.
+  // Determine the hovered element.
   const hoveredEl = globalThis.game?.tooltip?.element;
-  if (!hoveredEl) return;
-  const slug = hoveredEl.dataset?.slug || hoveredEl.dataset?.action;
-  if (!slug) return;
 
-  // Determine type from the hovered element's classes or the tooltip.
-  const hoverCls = hoveredEl.classList ? Array.from(hoveredEl.classList) : [];
+  // Try to get slug from the hovered element. The token panel uses
+  // data-action="<slug>"; the hotbar uses data-action="execute" (a UI
+  // action, not a slug). So filter out known UI actions.
+  let slug = null;
+  let isAttack = false;
+  if (hoveredEl) {
+    slug = hoveredEl.dataset?.slug;
+    if (!slug) {
+      const da = hoveredEl.dataset?.action;
+      if (da && !_UI_ACTIONS.has(da)) slug = da;
+    }
+    const hoverCls = hoveredEl.classList ? Array.from(hoveredEl.classList) : [];
+    isAttack = hoverCls.includes("attack");
+  }
+  // Also check tooltip classes (PTR2e adds "attack" for attack tooltips).
   const tooltipCls = tooltip.classList ? Array.from(tooltip.classList) : [];
-  const isAttack = hoverCls.includes("attack") || tooltipCls.includes("attack");
-  const isAction = hoverCls.includes("action") || hoverCls.includes("entry");
+  if (tooltipCls.includes("attack")) isAttack = true;
 
-  // Look up German name + description.
+  // Look up German name + description by slug.
   let deName = null;
   let deDesc = null;
-  if (isAttack) {
-    deName = trMoveBySlug(slug);
-    deDesc = DICT.descriptions?.[`${slug}__${slug}__0`]
-      ?? DICT.descriptions?.[`${slug}__${slug}`];
-  } else {
-    deName = trAbilityBySlug(slug) || trMoveBySlug(slug);
-    deDesc = DICT.abilityDescriptions?.[slug]
-      ?? DICT.descriptions?.[`${slug}__${slug}__0`];
+  if (slug) {
+    if (isAttack) {
+      deName = trMoveBySlug(slug);
+      deDesc = DICT.descriptions?.[`${slug}__${slug}__0`]
+        ?? DICT.descriptions?.[`${slug}__${slug}`];
+    } else {
+      deName = trAbilityBySlug(slug) || trMoveBySlug(slug);
+      deDesc = DICT.abilityDescriptions?.[slug]
+        ?? DICT.descriptions?.[`${slug}__${slug}__0`];
+    }
   }
-  // If we have nothing to translate, just do labels.
+
+  // Fallback: read the <h2> text from the tooltip and look up by name.
+  // This handles the hotbar case where data-action="execute" (not a slug)
+  // and the real identifier is only in the rendered tooltip content.
+  if (!deName) {
+    const h2 = tooltip.querySelector("h2");
+    if (h2) {
+      const h2Text = h2.textContent?.trim();
+      if (h2Text) {
+        deName = trName(h2Text);
+        if (deName) {
+          // Derive slug from the name for description lookup.
+          const derivedSlug = sluggify(h2Text);
+          deDesc = DICT.descriptions?.[`${derivedSlug}__${derivedSlug}__0`]
+            ?? DICT.descriptions?.[`${derivedSlug}__${derivedSlug}`]
+            ?? DICT.abilityDescriptions?.[derivedSlug];
+        }
+      }
+    }
+  }
+
   const hasName = !!deName;
   const hasDesc = !!deDesc;
+  if (!hasName && !hasDesc) {
+    // Still translate labels even if name/desc lookup failed.
+    _tooltipTranslating = true;
+    try {
+      translateLegendLabels(tooltip);
+      for (const el of queryAll(tooltip, "legend, p, small, button, span")) {
+        const text = (el.textContent || "").trim();
+        if (ACTOR_LABELS[text]) el.textContent = ACTOR_LABELS[text];
+        if (HUD_EXTRA_LABELS[text]) el.textContent = HUD_EXTRA_LABELS[text];
+      }
+    } finally { _tooltipTranslating = false; }
+    return;
+  }
 
   _tooltipTranslating = true;
   try {
     // 1) Translate the action name in <h2>.
     if (hasName) {
       for (const h2 of queryAll(tooltip, "h2")) {
-        const text = h2.textContent?.trim();
-        if (text && (text === slug || sluggify(text) === slug || trName(text))) {
-          h2.textContent = deName;
-          break;
-        }
+        h2.textContent = deName;
+        break;
       }
     }
 
     // 2) Translate legend labels (synchronous).
     translateLegendLabels(tooltip);
-    // Also translate actor-style labels in the tooltip.
     for (const el of queryAll(tooltip, "legend, p, small, button, span")) {
       const text = (el.textContent || "").trim();
-      if (ACTOR_LABELS[text]) el.textContent = ACTOR_LABELS[text];
+      if (ACTOR_LABELS[text]) { el.textContent = ACTOR_LABELS[text]; continue; }
+      if (HUD_EXTRA_LABELS[text]) el.textContent = HUD_EXTRA_LABELS[text];
     }
 
     // 3) Translate the description in <article> (async — needs enrichment).
@@ -627,7 +668,6 @@ function translateTooltipContent() {
           const enriched = typeof enrich === "function"
             ? await enrich(deDesc, { secrets: false, documents: true, links: true })
             : deDesc;
-          // Replace the first <article> that has text content.
           for (const article of queryAll(tooltip, "article")) {
             const txt = (article.textContent || "").trim();
             if (txt.length > 5) {
@@ -679,13 +719,16 @@ function setupTooltipObserver(retries = 5) {
     return false;
   }
   _tooltipObserver = new MO(() => {
-    // Small delay to let PTR2e finish rendering + enriching.
+    // PTR2e renders tooltip content asynchronously (template render +
+    // TextEditor.enrichHTML). We try twice: once on the next animation
+    // frame (catches synchronous mutations) and once after a short delay
+    // (catches the async content that arrives slightly later).
     const raf = globalThis.requestAnimationFrame ?? globalThis.window?.requestAnimationFrame;
-    if (typeof raf === "function") {
-      raf(() => { try { translateTooltipContent(); } catch {} });
-    } else {
-      globalThis.setTimeout?.(() => { try { translateTooltipContent(); } catch {} }, 0);
-    }
+    const tryTranslate = () => { try { translateTooltipContent(); } catch {} };
+    if (typeof raf === "function") { raf(tryTranslate); }
+    else { globalThis.setTimeout?.(tryTranslate, 0); }
+    // Retry after 150ms for async-enriched content.
+    globalThis.setTimeout?.(tryTranslate, 150);
   });
   _tooltipObserver.observe(tooltip, {
     childList: true,
@@ -904,6 +947,31 @@ function translateHudContent(root) {
       el.textContent = de;
       if (icon) el.prepend(icon);
     }
+  }
+
+  // 5) data-tooltip-text attributes (hotbar slots use this for the
+  //    attack/action name shown in Foundry's plain tooltip).
+  for (const el of root.querySelectorAll?.("[data-tooltip-text]") ?? []) {
+    const tip = el.getAttribute?.("data-tooltip-text") || "";
+    if (!tip) continue;
+    const de = trName(tip);
+    if (de && de !== tip) el.setAttribute("data-tooltip-text", de);
+  }
+
+  // 6) aria-label attributes (also contain the action name).
+  for (const el of root.querySelectorAll?.("[aria-label]") ?? []) {
+    const label = el.getAttribute?.("aria-label") || "";
+    if (!label) continue;
+    const de = trName(label);
+    if (de && de !== label) el.setAttribute("aria-label", de);
+  }
+
+  // 7) alt attributes on action images.
+  for (const img of queryAll(root, "img[alt]")) {
+    const alt = img.getAttribute?.("alt") || "";
+    if (!alt) continue;
+    const de = trName(alt);
+    if (de && de !== alt) img.setAttribute("alt", de);
   }
 }
 
