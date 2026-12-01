@@ -302,22 +302,21 @@ function translateChatMessage(message, html) {
   for (const h3 of queryAll(root, "header h3, .chat-message h3, h3")) {
     const text = h3.textContent;
     if (!text || !text.includes("'s ")) continue;
-    // Split once on the first "'s ": left = origin, right = attack
+    // Split once on the first "'s " (3 chars: apostrophe, s, space).
     const idx = text.indexOf("'s ");
     const origin = text.slice(0, idx).trim();
-    const attack = text.slice(idx + 4).trim();
+    const attack = text.slice(idx + 3).trim();
     // origin = Pokémon (species), attack = move.
     const originDe = trSpeciesByName(origin);
     const attackDe = trMoveByName(attack);
     if (originDe || attackDe) {
-      const trail = text.slice(idx + 4 + attack.length); // preserve trailing punctuation/whitespace
       // German genitive: append 's' to names not ending in s/x/z
       let genitive = "";
       if (originDe) {
         const last = originDe.slice(-1).toLowerCase();
         genitive = (last === "s" || last === "x" || last === "z") ? "'" : "s";
       }
-      h3.textContent = `${originDe || origin}${originDe ? genitive : "'s"} ${attackDe || attack}${trail}`;
+      h3.textContent = `${originDe || origin}${originDe ? genitive : "'s"} ${attackDe || attack}`;
     }
   }
 
@@ -371,76 +370,144 @@ function translateActorSheet(app, html) {
 }
 
 /* ------------------------------------------------------------------ *
- * Standard Foundry compendium sidebar
+ * Standard Foundry v14 compendium sidebar (CompendiumDirectory)
+ *
+ * In Foundry v14 the compendium sidebar is a SidebarTab rendered via
+ * the "renderSidebarTab" hook (NOT "renderCompendium"). Entries use the
+ * markup:  <li class="directory-item entry document" data-entry-id="ID">
+ *            <a class="entry-name ..."><span>Name</span></a>
+ *
+ * The render `context` carries a `tree` whose `.entries` (and the
+ * entries of `.children` folders) are either full Documents or
+ * CompendiumIndexData objects — both expose `.name` and `.type` and
+ * a stable `.id`/`._id` matching `data-entry-id`. We use those to
+ * resolve the German name reliably and patch the matching DOM node.
+ * This mirrors PTR2e's own gear-color.ts hook.
  * ------------------------------------------------------------------ */
 
-function translateCompendiumSidebar(app, html) {
+/**
+ * Resolve the German display name for a sidebar directory entry.
+ * @param {object} entry  a Document or CompendiumIndexData
+ */
+function trDirectoryEntry(entry) {
+  if (!entry) return null;
+  const type = entry.type;
+  const name = entry.name;
+  if (type === "move") {
+    const slug = entry.system?.slug || sluggify(name);
+    return trMoveBySlug(slug) || trMoveByName(name);
+  }
+  if (type === "species") {
+    return trSpeciesByName(name) || trSpeciesBySlug(entry.system?.slug);
+  }
+  return null;
+}
+
+function translateSidebarTab(app, html, context) {
   const root = asElement(html);
   if (!root) return;
-  // The sidebar lists compendium *documents* (items) with their names.
-  for (const el of queryAll(root, ".directory-item .document-name, .compendium .entry-name, .directory-list .name")) {
-    const text = el.textContent?.trim();
-    if (!text) continue;
-    const de = trName(text);
-    if (de && de !== text) el.textContent = de;
+
+  // Only the compendium / item directories contain moves & species.
+  // Guard via the tree data so we don't churn unrelated sidebar tabs.
+  const tree = context?.tree;
+  if (!tree || !Array.isArray(tree.entries) && !Array.isArray(tree.children)) {
+    // Fallback: patch any entry-name whose text we can translate directly.
+    for (const el of queryAll(root, ".directory-item[data-entry-id] .entry-name, li.directory-item .entry-name")) {
+      patchEntryName(el, null);
+    }
+    return;
+  }
+
+  const entries = [];
+  if (Array.isArray(tree.entries)) entries.push(...tree.entries);
+  if (Array.isArray(tree.children)) {
+    for (const child of tree.children) {
+      if (child && Array.isArray(child.entries)) entries.push(...child.entries);
+    }
+  }
+
+  // Build id -> german-name for every translatable entry.
+  const idMap = new Map();
+  for (const entry of entries) {
+    if (!entry) continue;
+    const de = trDirectoryEntry(entry);
+    if (de) {
+      const id = entry.id || entry._id;
+      if (id) idMap.set(String(id), de);
+    }
+  }
+
+  if (!idMap.size) return;
+
+  // Patch each matching DOM node. Use jQuery if available (v14 passes
+  // a JQuery object), otherwise native querySelector.
+  const patchNode = (el) => {
+    const li = el.closest?.(".directory-item[data-entry-id]") || el;
+    const id = li.getAttribute?.("data-entry-id") || li.dataset?.entryId;
+    const de = id ? idMap.get(String(id)) : null;
+    if (de) patchText(el, de);
+  };
+  for (const el of queryAll(root, ".directory-item[data-entry-id] .entry-name")) {
+    patchNode(el);
+  }
+}
+
+/** Replace the visible text of an entry-name node, preserving any inner
+ *  child elements (e.g. level badges, icons) by editing only the first
+ *  text-bearing child. Falls back to textContent if structure differs. */
+function patchEntryName(el, de) {
+  if (!el || !de) {
+    const text = el?.textContent?.trim();
+    if (!text) return;
+    const d = trName(text);
+    if (!d || d === text) return;
+    patchText(el, d);
+    return;
+  }
+  patchText(el, de);
+}
+
+function patchText(el, de) {
+  // v14 entry-name nodes look like: <a class="entry-name"><span>Name</span>…</a>
+  // or <h4 class="entry-name"><a>Name</a></h4>. Edit the deepest first text node.
+  const span = el.querySelector?.("span, a");
+  const target = span || el;
+  if (target.textContent?.trim() && target.textContent.trim() !== de) {
+    target.textContent = de;
   }
 }
 
 /* ------------------------------------------------------------------ *
- * Hook registration
+ * Hook registration & bootstrap — see below (registerHooks / init).
  * ------------------------------------------------------------------ */
 
-function registerHooks() {
-  // Translate the PTR2e compendium browser whenever it (re)renders.
-  Hooks.on("renderCompendiumBrowser", (app, html) => {
-    safe(() => translateCompendiumBrowser(html), "renderCompendiumBrowser");
-  });
-
-  // Item sheets: moves & species.
-  Hooks.on("renderItemSheet", (app, html) => {
-    safe(() => translateItemSheet(app, html), "renderItemSheet");
-  });
-
-  // Chat messages: attack headers & inline move references.
-  Hooks.on("renderChatMessage", (message, html) => {
-    safe(() => translateChatMessage(message, html), "renderChatMessage");
-  });
-
-  // Actor sheets: move lists & species display.
-  Hooks.on("renderActorSheet", (app, html) => {
-    safe(() => translateActorSheet(app, html), "renderActorSheet");
-  });
-
-  // Standard Foundry compendium directory sidebar.
-  Hooks.on("renderCompendium", (app, html) => {
-    safe(() => translateCompendiumSidebar(html), "renderCompendium");
-  });
-}
-
 /**
- * Best-effort re-render of applications that may have been drawn before
- * the dictionaries finished loading (setup is async; Foundry does not
- * await it). Only triggered when the game is already `ready`, i.e. when
- * we were too late for the initial render pass.
+ * Best-effort re-render of the compendium sidebar and open item/actor
+ * sheets once dictionaries are ready. Foundry does not await the async
+ * "setup" hook, so the first render pass can happen before the dicts
+ * load; this re-paints them after we're ready.
  */
-function rerenderOpenApps() {
+function rerenderAfterReady() {
   if (!globalThis.game?.ready) return;
   try {
+    // The compendium sidebar (where the user reported missing names).
+    const sidebar = globalThis.ui?.sidebar?.tabs?.compendium
+      ?? globalThis.ui?.sidebar?.tabs?.items
+      ?? globalThis.game?.ptr?.compendiumBrowser;
+    if (sidebar?.render) sidebar.render(false);
+
+    // Open windows: item sheets (moves/species) and actor sheets.
     const windows = globalThis.ui?.windows;
     if (windows) {
       for (const app of Object.values(windows)) {
-        if (app?.render && (app instanceof CONFIG?.Item?.sheetClass || app instanceof CONFIG?.Item?.documentClass?.prototype?.constructor?.sheetClass)) {
-          app.render(false);
-        } else if (app?.item?.type === "move" || app?.item?.type === "species" || app?.actor) {
+        if (!app?.render) continue;
+        if (app?.item?.type === "move" || app?.item?.type === "species" || app?.actor) {
           app.render(false);
         }
       }
     }
-    if (globalThis.game.ptr?.compendiumBrowser?.rendered) {
-      globalThis.game.ptr.compendiumBrowser.render(false);
-    }
   } catch (err) {
-    console.warn(`[${MODULE_ID}] Re-Render offener Fenster fehlgeschlagen:`, err);
+    console.warn(`[${MODULE_ID}] Re-Render nach Ready fehlgeschlagen:`, err);
   }
 }
 
@@ -451,17 +518,75 @@ function safe(fn, label) {
 
 /* ------------------------------------------------------------------ *
  * Bootstrap
+ *
+ * IMPORTANT: the "setup" hook is async but Foundry does NOT await it.
+ * If we registered hooks only after `await loadDictionaries()`, the
+ * very first render pass (including the compendium sidebar the user
+ * opens first) would fire before our hooks exist and we'd miss it.
+ *
+ * So: register hooks synchronously inside setup, and have each hook
+ * guard on DICT.loaded — triggering a load if needed and then
+ * re-rendering the originating app once ready.
  * ------------------------------------------------------------------ */
 
-Hooks.once("setup", async () => {
+// Tracks the in-flight dictionary load so concurrent renders share it.
+let _loadingPromise = null;
+function ensureDictionaries() {
+  if (DICT.loaded) return Promise.resolve(true);
+  if (_loadingPromise) return _loadingPromise;
+  _loadingPromise = loadDictionaries().then(() => DICT.loaded);
+  return _loadingPromise;
+}
+
+function registerHooks() {
+  // Translate the PTR2e compendium browser whenever it (re)renders.
+  Hooks.on("renderCompendiumBrowser", (app, html) => {
+    if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+    safe(() => translateCompendiumBrowser(html), "renderCompendiumBrowser");
+  });
+
+  // Item sheets: moves & species.
+  Hooks.on("renderItemSheet", (app, html) => {
+    if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+    safe(() => translateItemSheet(app, html), "renderItemSheet");
+  });
+
+  // Chat messages: attack headers & inline move references.
+  Hooks.on("renderChatMessage", (message, html) => {
+    if (!DICT.loaded) { ensureDictionaries().then(() => message?.sheet?.render?.(false)); return; }
+    safe(() => translateChatMessage(message, html), "renderChatMessage");
+  });
+
+  // Actor sheets: move lists & species display.
+  Hooks.on("renderActorSheet", (app, html) => {
+    if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+    safe(() => translateActorSheet(app, html), "renderActorSheet");
+  });
+
+  // Standard Foundry v14 compendium sidebar (CompendiumDirectory is a
+  // SidebarTab). This is the hook that actually fires for the
+  // "PTR 2e Species" / "PTR 2e Moves" compendium listings.
+  Hooks.on("renderSidebarTab", (app, html, context) => {
+    if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+    safe(() => translateSidebarTab(app, html, context), "renderSidebarTab");
+  });
+}
+
+Hooks.once("init", () => {
   const systemId = globalThis.game?.system?.id;
   if (!systemId || !systemId.startsWith("ptr2e")) {
     // Not running PTR2e — nothing to do.
     return;
   }
-  await loadDictionaries();
-  if (!DICT.loaded) return;
+  // Register hooks as early as possible (init fires before setup/ready).
   registerHooks();
+  // Kick off dictionary loading in the background.
+  ensureDictionaries();
+});
+
+Hooks.once("setup", () => {
+  const systemId = globalThis.game?.system?.id;
+  if (!systemId || !systemId.startsWith("ptr2e")) return;
 
   // Expose a tiny API for debugging / other modules.
   const api = {
@@ -473,8 +598,18 @@ Hooks.once("setup", async () => {
   };
   globalThis.game = globalThis.game || {};
   globalThis.game.ptr2eDE = api;
-  console.info(`[${MODULE_ID}] Aktiv. API verfügbar unter game.ptr2eDE.`);
 
-  // If we were too late for the initial render pass, refresh open windows.
-  rerenderOpenApps();
+  // Make sure loading has started (idempotent).
+  ensureDictionaries().then((ok) => {
+    if (ok) {
+      console.info(`[${MODULE_ID}] Aktiv. API verfügbar unter game.ptr2eDE.`);
+    }
+  });
+});
+
+// Final safety net: once the world is fully ready, re-render the
+// compendium sidebar and any open sheets so late-loaded dicts apply.
+Hooks.once("ready", () => {
+  if (!globalThis.game?.system?.id?.startsWith("ptr2e")) return;
+  ensureDictionaries().then(() => rerenderAfterReady());
 });
