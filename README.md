@@ -20,7 +20,7 @@ Die jeweils übrigen Einträge sind **PTR2e-eigene Kreationen** (Fan-Spiel-Poké
 
 | Inhalt | Abdeckung |
 | --- | --- |
-| Attacken-Beschreibungen (PTR2e-Regeltexte) | 1406 von 1408 |
+| Attacken-Beschreibungen (PTR2e-Regeltexte) | 1408 von 1408 |
 
 Die Beschreibungen werden musterbasiert übersetzt: wiederkehrende Satzstrukturen (z. B. „On hit, the target has a N% chance of gaining E" → „Bei Treffer hat das Ziel eine N%-Chance, E zu erhalten") werden mit korrekter deutscher Wortstellung erfasst. `@Affliction`/`@Trait`/`@UUID`-Enricher, HTML-Struktur, Zahlen und Würfel bleiben erhalten. PTR2e-Stat-Abkürzungen (ATK, DEF, SPDEF etc.) werden bewusst beibehalten, da sie im gesamten System-UI verwendet werden. Komplexe/lange Beschreibungen können noch englische Reste enthalten.
 
