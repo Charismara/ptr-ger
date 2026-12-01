@@ -540,6 +540,162 @@ function translateAbilityDescriptions(app, item, root) {
 }
 
 /* ------------------------------------------------------------------ *
+ * PTR2e custom tooltip system (TooltipsPTR2e)
+ *
+ * PTR2e renders rich action/attack tooltips into the global #tooltip
+ * element via its own TooltipsPTR2e class (a MutationObserver on
+ * #tooltip). The tooltip content uses the action.hbs / move.hbs
+ * templates with the ORIGINAL English action name and enriched
+ * description — our sheet-level translations don't apply because the
+ * tooltip HTML is generated dynamically from the document data.
+ *
+ * We set up our own MutationObserver on #tooltip to translate the
+ * rendered content: the <h2> action name, the <article> description,
+ * and legend labels. The action slug is read from
+ * game.tooltip.element.dataset.slug (the hovered element).
+ * ------------------------------------------------------------------ */
+
+let _tooltipObserver = null;
+let _tooltipTranslating = false;
+
+/**
+ * Translate the content of the #tooltip element after PTR2e renders an
+ * action/attack/ability tooltip into it.
+ */
+function translateTooltipContent() {
+  if (_tooltipTranslating) return;
+  const tooltip = globalThis.document?.getElementById?.("tooltip");
+  if (!tooltip) return;
+  // Skip if the tooltip is empty or not active.
+  if (!tooltip.classList?.contains("active")) return;
+  if (!tooltip.children?.length) return;
+
+  // Determine the hovered element and its slug.
+  const hoveredEl = globalThis.game?.tooltip?.element;
+  if (!hoveredEl) return;
+  const slug = hoveredEl.dataset?.slug || hoveredEl.dataset?.action;
+  if (!slug) return;
+
+  // Determine type from the hovered element's classes or the tooltip.
+  const hoverCls = hoveredEl.classList ? Array.from(hoveredEl.classList) : [];
+  const tooltipCls = tooltip.classList ? Array.from(tooltip.classList) : [];
+  const isAttack = hoverCls.includes("attack") || tooltipCls.includes("attack");
+  const isAction = hoverCls.includes("action") || hoverCls.includes("entry");
+
+  // Look up German name + description.
+  let deName = null;
+  let deDesc = null;
+  if (isAttack) {
+    deName = trMoveBySlug(slug);
+    deDesc = DICT.descriptions?.[`${slug}__${slug}__0`]
+      ?? DICT.descriptions?.[`${slug}__${slug}`];
+  } else {
+    deName = trAbilityBySlug(slug) || trMoveBySlug(slug);
+    deDesc = DICT.abilityDescriptions?.[slug]
+      ?? DICT.descriptions?.[`${slug}__${slug}__0`];
+  }
+  // If we have nothing to translate, just do labels.
+  const hasName = !!deName;
+  const hasDesc = !!deDesc;
+
+  _tooltipTranslating = true;
+  try {
+    // 1) Translate the action name in <h2>.
+    if (hasName) {
+      for (const h2 of queryAll(tooltip, "h2")) {
+        const text = h2.textContent?.trim();
+        if (text && (text === slug || sluggify(text) === slug || trName(text))) {
+          h2.textContent = deName;
+          break;
+        }
+      }
+    }
+
+    // 2) Translate legend labels (synchronous).
+    translateLegendLabels(tooltip);
+    // Also translate actor-style labels in the tooltip.
+    for (const el of queryAll(tooltip, "legend, p, small, button, span")) {
+      const text = (el.textContent || "").trim();
+      if (ACTOR_LABELS[text]) el.textContent = ACTOR_LABELS[text];
+    }
+
+    // 3) Translate the description in <article> (async — needs enrichment).
+    if (hasDesc) {
+      const enrich = globalThis.TextEditor?.enrichHTML ?? (async (s) => s);
+      (async () => {
+        try {
+          const enriched = typeof enrich === "function"
+            ? await enrich(deDesc, { secrets: false, documents: true, links: true })
+            : deDesc;
+          // Replace the first <article> that has text content.
+          for (const article of queryAll(tooltip, "article")) {
+            const txt = (article.textContent || "").trim();
+            if (txt.length > 5) {
+              article.innerHTML = enriched;
+              break;
+            }
+          }
+        } catch { /* enrichment failed — leave original */ }
+        finally { _tooltipTranslating = false; }
+      })();
+    } else {
+      _tooltipTranslating = false;
+    }
+
+    // 4) Translate content-links inside the tooltip (species refs etc.).
+    for (const el of queryAll(tooltip, "a.content-link, a.item-link")) {
+      const text = el.textContent?.trim();
+      if (!text) continue;
+      const de = trName(text);
+      if (de && de !== text) {
+        const icon = el.querySelector?.("i");
+        el.textContent = de;
+        if (icon) el.prepend(icon);
+      }
+    }
+  } catch (err) {
+    _tooltipTranslating = false;
+  }
+}
+
+/**
+ * Set up a MutationObserver on the #tooltip element so that whenever
+ * PTR2e renders tooltip content, we translate it. Called at setup.
+ * Retries a few times in case #tooltip isn't in the DOM yet.
+ */
+function setupTooltipObserver(retries = 5) {
+  const tooltip = globalThis.document?.getElementById?.("tooltip");
+  if (!tooltip) {
+    if (retries > 0) {
+      globalThis.setTimeout?.(() => setupTooltipObserver(retries - 1), 500);
+    }
+    return false;
+  }
+  if (_tooltipObserver) return true;
+
+  const MO = globalThis.MutationObserver ?? globalThis.window?.MutationObserver;
+  if (typeof MO !== "function") {
+    console.warn(`[${MODULE_ID}] MutationObserver nicht verfügbar — Tooltip-Übersetzung deaktiviert.`);
+    return false;
+  }
+  _tooltipObserver = new MO(() => {
+    // Small delay to let PTR2e finish rendering + enriching.
+    const raf = globalThis.requestAnimationFrame ?? globalThis.window?.requestAnimationFrame;
+    if (typeof raf === "function") {
+      raf(() => { try { translateTooltipContent(); } catch {} });
+    } else {
+      globalThis.setTimeout?.(() => { try { translateTooltipContent(); } catch {} }, 0);
+    }
+  });
+  _tooltipObserver.observe(tooltip, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+  return true;
+}
+
+/* ------------------------------------------------------------------ *
  * Chat messages (attack rolls)
  *   Template: <h3>{{origin.name}}'s {{attack.name}}</h3>
  * ------------------------------------------------------------------ */
@@ -1232,6 +1388,12 @@ Hooks.once("setup", () => {
   };
   globalThis.game = globalThis.game || {};
   globalThis.game.ptr2eDE = api;
+
+  // Set up the tooltip observer to translate PTR2e's custom action
+  // tooltips (move/ability name + description shown on hover).
+  setupTooltipObserver();
+  // Retry once on "ready" in case #tooltip wasn't in the DOM at setup.
+  Hooks.once("ready", () => { if (!setupTooltipObserver()) {} });
 
   // Make sure loading has started; once ready, patch existing indexes.
   ensureDictionaries().then((ok) => {
