@@ -10,11 +10,19 @@
  * Phase 1: Namen (Pokémon-Species & Attacken).
  * Beschreibungen folgen in späteren Versionen.
  *
- * Technischer Ansatz: nicht-invasive Übersetzung zur Render-Zeit über
- * Foundry-Hooks. Persistente Compendium-/Dokumentdaten werden NICHT
- * verändert — nur die angezeigten Namen. Der Slug (`system.slug`)
- * bleibt unangetastet, sodass alle Move-/Species-Referenzen intakt
- * bleiben.
+ * Technischer Ansatz: nicht-invasive Übersetzung zur Laufzeit.
+ *
+ * PRIMÄR: CompendiumCollection.prototype.getIndex wird interceptiert
+ * und die `name`-Felder der Index-Einträge werden vor der Auslieferung
+ * an jeden Renderer (Sidebar, Compendium-Browser, Drag-Drop) durch die
+ * deutschen Namen ersetzt. Das ist der gleiche Mechanismus, den Babele
+ * (der Foundry-Standard für Compendium-Übersetzung) nutzt. `_id`,
+ * `uuid`, `img` und alle `system.*`-Felder (inkl. Slugs) bleiben
+ * unangetastet, sodass alle mechanischen Referenzen intakt bleiben.
+ *
+ * SEKUNDÄR (Sicherheitsnetz): Foundry-Render-Hooks (renderSidebarTab,
+ * renderItemSheet, renderChatMessage, renderActorSheet) patchen die
+ * angezeigten Namen in Sheets und Chat.
  */
 "use strict";
 
@@ -403,6 +411,102 @@ function trDirectoryEntry(entry) {
   return null;
 }
 
+/* ------------------------------------------------------------------ *
+ * PRIMARY MECHANISM — CompendiumCollection.getIndex interception
+ *
+ * Instead of patching the DOM after render (fragile, timing-sensitive,
+ * depends on exact selectors), we intercept the data source itself:
+ * CompendiumCollection.prototype.getIndex. Every part of Foundry that
+ * lists compendium contents — the sidebar directory, the compendium
+ * browser, drag-drop previews — reads from the index returned by this
+ * method. By replacing the `name` field in the index entries BEFORE
+ * they reach any renderer, the German names appear everywhere
+ * automatically.
+ *
+ * This is the same approach Babele (the standard Foundry translation
+ * module) uses, and it does NOT modify the system or any persistent
+ * data — only the in-memory index cache. The `_id`, `uuid`, `img` and
+ * all `system.*` fields (including slugs) are untouched, so every
+ * mechanical reference stays intact.
+ * ------------------------------------------------------------------ */
+
+/**
+ * Translate the `name` field of every move/species entry in a
+ * CompendiumIndex (a Collection/Map of CompendiumIndexData).
+ * @param {Iterable} index  the index collection (or array)
+ */
+function translateIndexEntries(index) {
+  if (!index) return 0;
+  // Collection (Map subclass) → iterate values; plain array → iterate items
+  const iterable = (typeof index[Symbol.iterator] === "function")
+    ? index
+    : (Array.isArray(index?.contents) ? index.contents : null);
+  if (!iterable) return 0;
+  let count = 0;
+  for (const entry of iterable) {
+    if (!entry || !entry.type || !entry.name) continue;
+    const de = trDirectoryEntry(entry);
+    if (de && de !== entry.name) {
+      entry.name = de;
+      count++;
+    }
+  }
+  return count;
+}
+
+/** Has the prototype patch already been applied? */
+let _indexPatched = false;
+
+/**
+ * Monkey-patch CompendiumCollection.prototype.getIndex so that every
+ * future index load returns entries with translated names. Must run
+ * before any compendium is opened (i.e. at init/setup).
+ * @returns {boolean} true if the patch was applied
+ */
+function patchCompendiumIndex() {
+  if (_indexPatched) return true;
+  const CC = globalThis.CompendiumCollection
+    ?? globalThis.foundry?.collections?.CompendiumCollection;
+  if (!CC?.prototype?.getIndex) {
+    console.warn(`[${MODULE_ID}] CompendiumCollection.getIndex nicht gefunden — Index-Interception übersprungen.`);
+    return false;
+  }
+  const original = CC.prototype.getIndex;
+  CC.prototype.getIndex = async function patchedGetIndex(options) {
+    const index = await original.call(this, options);
+    // Ensure dictionaries are loaded before translating — getIndex is
+    // async anyway, so this extra await is transparent to callers.
+    if (!DICT.loaded) await ensureDictionaries();
+    try {
+      translateIndexEntries(index);
+    } catch (err) {
+      console.warn(`[${MODULE_ID}] Fehler beim Übersetzen des Compendium-Index für ${this?.metadata?.id ?? "?"}:`, err);
+    }
+    return index;
+  };
+  _indexPatched = true;
+  console.info(`[${MODULE_ID}] CompendiumCollection.getIndex interceptiert — Index-Namen werden übersetzt.`);
+  return true;
+}
+
+/**
+ * Patch already-loaded compendium indexes (in case some were indexed
+ * before our override was in place). Iterates every pack in game.packs.
+ */
+function patchExistingIndexes() {
+  const packs = globalThis.game?.packs;
+  if (!packs) return;
+  let total = 0;
+  for (const pack of packs) {
+    if (!pack?.index) continue;
+    const n = translateIndexEntries(pack.index);
+    total += n;
+  }
+  if (total > 0) {
+    console.info(`[${MODULE_ID}] ${total} bereits geladene Index-Einträge nachträglich übersetzt.`);
+  }
+}
+
 function translateSidebarTab(app, html, context) {
   const root = asElement(html);
   if (!root) return;
@@ -578,10 +682,16 @@ Hooks.once("init", () => {
     // Not running PTR2e — nothing to do.
     return;
   }
-  // Register hooks as early as possible (init fires before setup/ready).
+  // 1) Register DOM hooks early (secondary safety net).
   registerHooks();
-  // Kick off dictionary loading in the background.
+  // 2) PRIMARY: intercept CompendiumCollection.getIndex so every
+  //    compendium listing (sidebar, browser, drag-drop) shows German
+  //    names. The patched method awaits dictionaries internally, so
+  //    it works even if called before loading finishes.
+  patchCompendiumIndex();
+  // 3) Kick off dictionary loading in the background.
   ensureDictionaries();
+  console.info(`[${MODULE_ID}] init: Hooks & getIndex-Interception registriert.`);
 });
 
 Hooks.once("setup", () => {
@@ -599,17 +709,21 @@ Hooks.once("setup", () => {
   globalThis.game = globalThis.game || {};
   globalThis.game.ptr2eDE = api;
 
-  // Make sure loading has started (idempotent).
+  // Make sure loading has started; once ready, patch existing indexes.
   ensureDictionaries().then((ok) => {
     if (ok) {
-      console.info(`[${MODULE_ID}] Aktiv. API verfügbar unter game.ptr2eDE.`);
+      console.info(`[${MODULE_ID}] setup: Wörterbücher geladen. Patche bestehende Indexes.`);
+      patchExistingIndexes();
     }
   });
 });
 
-// Final safety net: once the world is fully ready, re-render the
-// compendium sidebar and any open sheets so late-loaded dicts apply.
+// Final safety net: once the world is fully ready, patch existing
+// indexes and re-render the compendium sidebar so German names appear.
 Hooks.once("ready", () => {
   if (!globalThis.game?.system?.id?.startsWith("ptr2e")) return;
-  ensureDictionaries().then(() => rerenderAfterReady());
+  ensureDictionaries().then(() => {
+    patchExistingIndexes();
+    rerenderAfterReady();
+  });
 });
