@@ -40,7 +40,27 @@ DICE_RE     = re.compile(r"\d+d\d+(?:[+\-]\d+)?(?:\s*\+\s*\d+d\d+)?")
 PCT_RE      = re.compile(r"\d+%")
 NUM_RE      = re.compile(r"\b\d+(?:[.,]\d+)?\b")
 BRACKET_RE  = re.compile(r"\[[^\]]+\]")
-TYPETYPE_RE = re.compile(r"[A-Z][a-z]+-Type")
+TYPETYPE_RE = re.compile(r"[A-Z][a-z]+-[Tt]ype")
+
+# Official German Pokémon type names (used in "X-Type" tokens)
+TYPE_NAMES = {
+    "Normal": "Normal", "Fire": "Feuer", "Water": "Wasser", "Electric": "Elektro",
+    "Grass": "Pflanze", "Ice": "Eis", "Fighting": "Kampf", "Poison": "Gift",
+    "Ground": "Boden", "Flying": "Flug", "Psychic": "Psycho", "Bug": "Käfer",
+    "Rock": "Gestein", "Ghost": "Geist", "Dragon": "Drache", "Dark": "Unlicht",
+    "Steel": "Stahl", "Fairy": "Fee", "Crystal": "Kristall",
+    "Light": "Licht", "Wind": "Wind", "Sound": "Klang",
+}
+
+def _translate_type_token(m):
+    """Translate 'Poison-Type' or 'Dragon-type' -> 'Gift-Typ'."""
+    token = m.group(0)
+    # Split on '-Type' or '-type' (case-insensitive)
+    import re as _re
+    parts = _re.split(r'-[Tt]ype', token)
+    type_en = parts[0]
+    type_de = TYPE_NAMES.get(type_en, type_en)
+    return f"{type_de}-Typ"
 
 def protect(desc):
     _PH.clear()
@@ -54,7 +74,8 @@ def protect(desc):
     desc = PCT_RE.sub(lambda m: _stash(m.group(0)), desc)
     # bracketed [Poison], [Dark], [Priority X], [Trainer] ...
     desc = BRACKET_RE.sub(lambda m: _stash(m.group(0)), desc)
-    desc = TYPETYPE_RE.sub(lambda m: _stash(m.group(0)), desc)
+    # Type-Type tokens: translate type name to German first, then stash
+    desc = TYPETYPE_RE.sub(lambda m: _stash(_translate_type_token(m)), desc)
     # plain numbers last (after dice/pct so they aren't sub-matched)
     desc = NUM_RE.sub(lambda m: _stash(m.group(0)), desc)
     return desc
@@ -157,6 +178,7 @@ CLAUSES = [
     (re.compile(r"\bsince\b"), "seit"),
     (re.compile(r"\bEarthbound\b"), "Erdgebunden"),
     (re.compile(r"\bContact\b"), "Kontakt"),
+    (re.compile(r"\bcontact\b"), "Kontakt"),
     (re.compile(r"\battacking\b"), "angreifende"),
     (re.compile(r"\btriggering\b"), "auslösende"),
     (re.compile(r"\bfailing\b"), "die fehlschlagen"),
@@ -181,6 +203,14 @@ CLAUSES = [
     (re.compile(r"\bDeals\b"), "Fügt"),
     (re.compile(r"\brelocate\b"), "versetzen"),
     (re.compile(r"\bopen\b"), "freie"),
+    (re.compile(r"\bWide Line\b"), "breite Linie"),
+    (re.compile(r"\bcentered\b"), "zentriert"),
+    (re.compile(r"\boriginal\b"), "ursprüngliche"),
+    (re.compile(r"\bWeakness\b"), "Schwäche"),
+    (re.compile(r"\bweakness\b"), "Schwäche"),
+    (re.compile(r"\bis set to\b"), "wird gesetzt auf"),
+    (re.compile(r"\bset\b"), "gesetzt"),
+    (re.compile(r"\bset zu\b"), "gesetzt auf"),
     (re.compile(r"\bSunny\b"), "Sonnig"),
     (re.compile(r"\bClear\b"), "Klar"),
     (re.compile(r"\bdeclared\b"), "ausgerufen"),
@@ -195,7 +225,219 @@ CLAUSES = [
     (re.compile(r"\bMajor\b"), "Schwere"),
     (re.compile(r"\bMinor\b"), "Leichte"),
 
+    # --- remaining common words (batch) ---
+    # demonstratives / pronouns
+    (re.compile(r"\bthose\b"), "jene"),
+    (re.compile(r"\bThese\b"), "Diese"),
+    (re.compile(r"\bthese\b"), "diese"),
+    (re.compile(r"\beither\b"), "entweder"),
+    (re.compile(r"\bother\b"), "andere"),
+    # prepositions
+    (re.compile(r"\bbelow\b"), "unter"),
+    (re.compile(r"\babove\b"), "über"),
+    (re.compile(r"\badjacent\b"), "angrenzend"),
+    (re.compile(r"\bdirectly\b"), "direkt"),
+    (re.compile(r"\bwithin\b"), "innerhalb"),
+    # verbs
+    (re.compile(r"\baverages\b"), "mittelt"),
+    (re.compile(r"\baverage\b"), "mitteln"),
+    (re.compile(r"\bswitches\b"), "tauscht"),
+    (re.compile(r"\bswitch\b"), "tauschen"),
+    (re.compile(r"\bswitched\b"), "getauscht"),
+    (re.compile(r"\bgives\b"), "gibt"),
+    (re.compile(r"\bgive\b"), "geben"),
+    (re.compile(r"\bsteals\b"), "stiehlt"),
+    (re.compile(r"\bsteal\b"), "stehlen"),
+    (re.compile(r"\bstolen\b"), "gestohlene"),
+    (re.compile(r"\bequips\b"), "rüstet"),
+    (re.compile(r"\bequip\b"), "ausrüsten"),
+    (re.compile(r"\boccupied\b"), "belegt"),
+    (re.compile(r"\boccupies\b"), "besetzt"),
+    (re.compile(r"\boccupy\b"), "besetzen"),
+    (re.compile(r"\bknocked\b"), "geschlagen"),
+    (re.compile(r"\bdrop\b"), "fallen"),
+    (re.compile(r"\bdropped\b"), "fallengelassen"),
+    (re.compile(r"\bresists\b"), "widersteht"),
+    (re.compile(r"\bresist\b"), "widerstehen"),
+    (re.compile(r"\bmissed\b"), "verfehlt"),
+    (re.compile(r"\bmiss\b"), "verfehlen"),
+    (re.compile(r"\boriginate\b"), "stammt"),
+    (re.compile(r"\baccept\b"), "akzeptieren"),
+    (re.compile(r"\bpossessed\b"), "besessen"),
+    (re.compile(r"\bpossess\b"), "besitzen"),
+    (re.compile(r"\brelocated\b"), "versetzt"),
+    (re.compile(r"\brelocate\b"), "versetzen"),
+    (re.compile(r"\bdestroyed\b"), "zerstört"),
+    (re.compile(r"\bdestroy\b"), "zerstören"),
+    (re.compile(r"\bclears\b"), "entfernt"),
+    (re.compile(r"\bclear\b"), "entfernen"),
+    (re.compile(r"\bcleared\b"), "entfernt"),
+    (re.compile(r"\bmatches\b"), "entspricht"),
+    (re.compile(r"\bmatch\b"), "entsprechen"),
+    (re.compile(r"\bchanges\b"), "ändert"),
+    (re.compile(r"\bchange\b"), "ändern"),
+    (re.compile(r"\bassociated\b"), "zugehörige"),
+    # NOTE: \bgaining\b and \bafflicted\b moved to END of CLAUSES
+    (re.compile(r"\bafflict\b"), "zufügen"),
+    (re.compile(r"\brespective\b"), "jeweilige"),
+    (re.compile(r"\brespectively\b"), "jeweils"),
+    (re.compile(r"\btemporary\b"), "temporäre"),
+    (re.compile(r"\busually\b"), "normalerweise"),
+    (re.compile(r"\balready\b"), "bereits"),
+    (re.compile(r"\bwish\b"), "wollen"),
+    (re.compile(r"\bwishes\b"), "will"),
+    (re.compile(r"\bsurrounding\b"), "umgebende"),
+    (re.compile(r"\bcoloring\b"), "Färbung"),
+    (re.compile(r"\bReach\b"), "Reichweite"),
+    (re.compile(r"\breach\b"), "Reichweite"),
+    (re.compile(r"\bstep\b"), "Stufe"),
+    (re.compile(r"\bsteps\b"), "Stufen"),
+    (re.compile(r"\bstats\b"), "Statuswerte"),
+    (re.compile(r"\bstat\b"), "Statuswert"),
+    (re.compile(r"\bChart\b"), "Tabelle"),
+    (re.compile(r"\bchart\b"), "Tabelle"),
+    (re.compile(r"\bslots\b"), "Slots"),
+    (re.compile(r"\bslot\b"), "Slot"),
+    (re.compile(r"\bitself\b"), "sich"),
+    (re.compile(r"\bcontrol\b"), "Kontrolle"),
+    (re.compile(r"\btaken\b"), "durchgeführt"),
+    (re.compile(r"\btake\b"), "durchführen"),
+    (re.compile(r"\bcondition\b"), "Zustand"),
+    (re.compile(r"\bfoes\b"), "Feinde"),
+    (re.compile(r"\bfoe\b"), "Feind"),
+    (re.compile(r"\bHidden\b"), "Verborgen"),
+    (re.compile(r"\bhidden\b"), "verborgen"),
+    (re.compile(r"\bTrap\b"), "Falle"),
+    (re.compile(r"\btrap\b"), "Falle"),
+    (re.compile(r"\bOrbit\b"), "Umlaufbahn"),
+    (re.compile(r"\borbit\b"), "Umlaufbahn"),
+    (re.compile(r"\bGrab\b"), "Griff"),
+    (re.compile(r"\bgrab\b"), "Griff"),
+    # multi-word phrases
+    (re.compile(r"While afflicted with"), "Während betroffen von"),
+    (re.compile(r"fall below"), "unter fallen"),
+    (re.compile(r"knocked down"), "niedergeschlagen"),
+    (re.compile(r"in control of"), "in Kontrolle über"),
+    (re.compile(r"as per the Use Action"), "wie bei der Nutzen-Aktion"),
+    (re.compile(r"within Reach"), "innerhalb Reichweite"),
+    (re.compile(r"open slot"), "freier Slot"),
+    (re.compile(r"does not have"), "hat keine"),
+    (re.compile(r"does not"), "tut nicht"),
+
+    # --- remaining words batch 2 ---
+    (re.compile(r"\bchanged\b"), "geändert"),
+    (re.compile(r"\bchange\b"), "ändern"),
+    (re.compile(r"\bdecreases\b"), "sinkt"),
+    (re.compile(r"\bdecrease\b"), "sinken"),
+    (re.compile(r"\bincreased\b"), "erhöht"),
+    (re.compile(r"\bincreases\b"), "steigt"),
+    (re.compile(r"\bincrease\b"), "steigen"),
+    (re.compile(r"\bvice versa\b"), "umgekehrt"),
+    (re.compile(r"\bdiffers\b"), "unterscheidet sich"),
+    (re.compile(r"\bdiffer\b"), "unterscheiden sich"),
+    (re.compile(r"\bbased\b"), "basierend"),
+    (re.compile(r"\bhighest\b"), "höchste"),
+    (re.compile(r"\blowest\b"), "niedrigste"),
+    (re.compile(r"\binclude\b"), "enthalten"),
+    (re.compile(r"\braising\b"), "erhöht"),
+    (re.compile(r"\braising\b"), "erhöht"),
+    (re.compile(r"\bresolving\b"), "Auflösung"),
+    (re.compile(r"\bresolve\b"), "auflösen"),
+    (re.compile(r"\bignoring\b"), "ignoriert"),
+    (re.compile(r"\bignore\b"), "ignorieren"),
+    (re.compile(r"\brestrictions\b"), "Einschränkungen"),
+    (re.compile(r"\brestriction\b"), "Einschränkung"),
+    (re.compile(r"\bpenalties\b"), "Strafen"),
+    (re.compile(r"\bpenalty\b"), "Strafe"),
+    (re.compile(r"\bimmediately\b"), "sofort"),
+    (re.compile(r"\breturned\b"), "zurückgekehrt"),
+    (re.compile(r"\breturn\b"), "zurückkehren"),
+    (re.compile(r"\bWeather\b"), "Wetter"),
+    (re.compile(r"\bweather\b"), "Wetter"),
+    (re.compile(r"\bSnowy\b"), "Schnee"),
+    (re.compile(r"\bSnow\b"), "Schnee"),
+    (re.compile(r"\bRainy\b"), "Regen"),
+    (re.compile(r"\bSunny\b"), "Sonne"),
+    (re.compile(r"\bClear\b"), "Klar"),
+    (re.compile(r"\bRange\b"), "Reichweite"),
+    (re.compile(r"\brange\b"), "Reichweite"),
+    (re.compile(r"\bTypes\b"), "Typen"),
+    (re.compile(r"\btypes\b"), "Typen"),
+    (re.compile(r"\bcurrently\b"), "aktuell"),
+    (re.compile(r"\bformed\b"), "gebildet"),
+    (re.compile(r"\bform\b"), "bilden"),
+    (re.compile(r"\bjoins\b"), "tritt bei"),
+    (re.compile(r"\bjoin\b"), "beitreten"),
+    (re.compile(r"\bcontributing\b"), "beitragend"),
+    (re.compile(r"\bcontribute\b"), "beitragen"),
+    (re.compile(r"\bupon\b"), "bei"),
+    (re.compile(r"\bUpon\b"), "Bei"),
+    (re.compile(r"\bdown\b"), "hinunter"),
+    (re.compile(r"\baway\b"), "weg"),
+    (re.compile(r"\bArea of Effect\b"), "Effektbereich"),
+    (re.compile(r"\bArea von Effect\b"), "Effektbereich"),
+    (re.compile(r"\barea\b"), "Bereich"),
+    (re.compile(r"\bowned\b"), "im Besitz"),
+    (re.compile(r"\bsize\b"), "Größe"),
+    (re.compile(r"\bSize\b"), "Größe"),
+    (re.compile(r"\bWC\b"), "WK"),
+    (re.compile(r"\bside\b"), "Seite"),
+    (re.compile(r"\bsides\b"), "Seiten"),
+    (re.compile(r"\bauto-succeeds\b"), "erfolgreich automatisch"),
+    (re.compile(r"\bauto\b"), "automatisch"),
+    (re.compile(r"\bcopies\b"), "kopiert"),
+    (re.compile(r"\bcopy\b"), "kopieren"),
+    (re.compile(r"\bFling\b"), "Wurf"),
+    (re.compile(r"\bfling\b"), "werfen"),
+    (re.compile(r"\badditional\b"), "zusätzliche"),
+    (re.compile(r"\bdepending\b"), "abhängig"),
+    (re.compile(r"\bdepend\b"), "abhängen"),
+    (re.compile(r"\baccess\b"), "Zugriff"),
+    (re.compile(r"\bnon-Dragon\b"), "Nicht-Drache"),
+    (re.compile(r"\bTera\b"), "Tera"),
+    (re.compile(r"\bTerastallized\b"), "terastallisiert"),
+    (re.compile(r"\bSalted\b"), "Versalzen"),
+    (re.compile(r"\bSalt\b"), "Salz"),
+    (re.compile(r"\bDelayed\b"), "Verzögert"),
+    (re.compile(r"\bdelayed\b"), "verzögert"),
+
+    # --- remaining words batch 3 ---
+    (re.compile(r"\bconsecutive\b"), "aufeinanderfolgende"),
+    (re.compile(r"\btime\b"), "Mal"),
+    (re.compile(r"\bfirst\b"), "erste"),
+    (re.compile(r"\bmaximum\b"), "maximale"),
+    (re.compile(r"\bprogress\b"), "Fortschritt"),
+    (re.compile(r"\btracked\b"), "verfolgt"),
+    (re.compile(r"\btrack\b"), "verfolgen"),
+    (re.compile(r"\bClock\b"), "Uhr"),
+    (re.compile(r"\bclock\b"), "Uhr"),
+    (re.compile(r"\bresets\b"), "setzt zurück"),
+    (re.compile(r"\breset\b"), "zurücksetzen"),
+    (re.compile(r"\bnamed\b"), "benannt"),
+    (re.compile(r"\bmisses\b"), "verfehlt"),
+    (re.compile(r"\bmiss\b"), "verfehlen"),
+    (re.compile(r"\bdoes not use\b"), "nicht nutzt"),
+    (re.compile(r"\binstead\b"), "stattdessen"),
+    (re.compile(r"\bGloomy\b"), "Trübe"),
+    (re.compile(r"\bDusty\b"), "Staubig"),
+    (re.compile(r"\bpresent\b"), "vorhanden"),
+    (re.compile(r"\bValid\b"), "Gültige"),
+    (re.compile(r"\bMissile\b"), "Rakete"),
+    (re.compile(r"\btrait\b"), "Merkmal"),
+    (re.compile(r"\bTrait\b"), "Merkmal"),
+    (re.compile(r"\bwithout\b"), "ohne"),
+    (re.compile(r"\bCategory\b"), "Kategorie"),
+    (re.compile(r"\bSet-Up\b"), "Vorbereitung"),
+    (re.compile(r"\bSet Up\b"), "Vorbereitung"),
+    (re.compile(r"\bAction\b"), "Aktion"),
+    (re.compile(r"\bAction's\b"), "Aktion"),
+    (re.compile(r"\bPower\b"), "Stärke"),
+    (re.compile(r"\bprogress\b"), "Fortschritt"),
+
     # --- capitalized sentence-start function words ---
+    (re.compile(r"if there is"), "falls es"),
+    (re.compile(r"there is"), "es gibt"),
+    (re.compile(r"\bthere\b"), "dort"),
     (re.compile(r"\bIf\b"), "Falls"),
     (re.compile(r"\bAll\b"), "Alle"),
     (re.compile(r"\bWhen\b"), "Wenn"),
@@ -211,7 +453,8 @@ CLAUSES = [
 
     # --- common lowercase words still missing ---
     (re.compile(r"\bon\b"), "auf"),
-    (re.compile(r"\bhit\b"), "treffen"),
+    (re.compile(r"\bhits\b"), "trifft"),
+    (re.compile(r"\bhit\b"), "trifft"),
     (re.compile(r"\battack\b"), "Attacke"),
     (re.compile(r"\bway\b"), "Weise"),
     (re.compile(r"\bholds\b"), "hält"),
@@ -227,9 +470,15 @@ CLAUSES = [
     (re.compile(r"\brolls\b"), "würfelt"),
     (re.compile(r"\broll\b"), "würfeln"),
     (re.compile(r"\bMoves\b"), "bewegt sich"),
-    (re.compile(r"\bScore\b"), "Wert"),
+    (re.compile(r"\bMovement Score\b"), "Bewegungswert"),
+    (re.compile(r"\bMovement Type\b"), "Bewegungstyp"),
     (re.compile(r"\bMovement\b"), "Bewegungs"),
+    (re.compile(r"\bScores\b"), "Werte"),
+    (re.compile(r"\bScore\b"), "Wert"),
     (re.compile(r"\bType\b"), "Typ"),
+    (re.compile(r"\btype\b"), "Typ"),
+    (re.compile(r"\bTyping\b"), "Typisierung"),
+    (re.compile(r"\btyping\b"), "Typisierung"),
     (re.compile(r"\bdeclares\b"), "ruft aus"),
     (re.compile(r"\bdeclare\b"), "ausrufen"),
     (re.compile(r"\bDeclaration\b"), "Ausrufung"),
@@ -352,6 +601,7 @@ CLAUSES = [
     (re.compile(r"\braise\b"), "erhöhen"),
     (re.compile(r"\braised\b"), "erhöht"),
     (re.compile(r"\bincreases by\b"), "steigt um"),
+    (re.compile(r"\bincreased\b"), "erhöht"),
     (re.compile(r"\bincreases\b"), "steigt"),
     (re.compile(r"\breduced by\b"), "reduziert um"),
     (re.compile(r"\breduced\b"), "reduziert"),
@@ -433,8 +683,12 @@ CLAUSES = [
     (re.compile(r"\bTick\b"), "Tick"),
     (re.compile(r"\bPower\b"), "Stärke"),
     (re.compile(r"\bRounds\b"), "Runden"),
-    (re.compile(r"\bHazard\b"), "Hazard"),
+    (re.compile(r"\bHazards\b"), "Gefahrenzonen"),
+    (re.compile(r"\bHazard\b"), "Gefahrenzone"),
+    (re.compile(r"\bhazards\b"), "Gefahrenzonen"),
+    (re.compile(r"\bhazard\b"), "Gefahrenzone"),
     (re.compile(r"\bHeld\b"), "getragen"),
+    (re.compile(r"\bheld\b"), "getragene"),
     (re.compile(r"\bAttacks\b"), "Attacken"),
     (re.compile(r"\bAttack\b"), "Attacke"),
     (re.compile(r"\bPhysical\b"), "physisch"),
@@ -717,6 +971,11 @@ CLAUSES = [
     (re.compile(r"\binstead\b"), "stattdessen"),
     (re.compile(r"\brather\b"), "eher"),
 
+    # --- single-word verb/noun patterns that must run AFTER multi-word patterns ---
+    (re.compile(r"\bgaining\b"), "erhält"),
+    (re.compile(r"\bafflicted\b"), "betroffen"),
+    (re.compile(r"\blosing\b"), "verliert"),
+
     # --- The/A/An as LAST RESORT (after all specific "the X" patterns) ---
     (re.compile(r"\bThe\b"), "Der"),
     (re.compile(r"\bA\b"), "Eine"),
@@ -734,7 +993,7 @@ LEFTOVER = [
     (r"\bthe stat\b", "den Statuswert"), (r"\bof the stat\b", "des Statuswerts"),
     (r"\beffects\b", "Effekte"), (r"\beffect\b", "Effekt"),
     (r"\bdamage\b", "Schaden"), (r"\bcreature\b", "Kreatur"), (r"\bcreatures\b", "Kreaturen"),
-    (r"\btargets\b", "Ziele"), (r"\bvalid\b", "gültig"),
+    (r"\btargets\b", "Ziele"), (r"\bvalid\b", "gültige"),
     # indefinite articles
     (r"\ban\b", "eine"), (r"\ba\b", "eine"),
     # last resort: translate remaining "the" -> "der" (default masculine,
@@ -755,6 +1014,12 @@ def translate_segment(text):
 def translate_description(desc):
     if not desc or not desc.strip():
         return desc
+    # Normalize whitespace (double spaces break regex patterns like
+    # "chance of gaining (P)" when there's a double space before the enricher)
+    desc = re.sub(r"[ \t]+", " ", desc)
+    # Fix source typos: "a N% of gaining/losing" -> "a N% chance of gaining/losing"
+    # (some descriptions omit the word "chance")
+    desc = re.sub(r"(have|has) a (\d+%) of (gaining|losing)", r"\1 a \2 chance of \3", desc)
     protected = protect(desc)
     translated = translate_segment(protected)
     return _restore(translated)
