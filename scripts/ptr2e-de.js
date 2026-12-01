@@ -580,43 +580,202 @@ function translateChatMessage(message, html) {
 }
 
 /* ------------------------------------------------------------------ *
- * Actor sheets — move lists, species display, token names
+ * Actor sheets — move lists, species display, nature, token names
  * ------------------------------------------------------------------ */
 
-function translateActorSheet(app, html) {
-  const root = asElement(html);
-  if (!root) return;
-  const actor = app?.actor;
+/**
+ * Official German Pokémon nature names (25 of 36 PTR2e natures have
+ * official equivalents). The 11 PTR2e-custom natures (cuddly, distracted,
+ * proud, etc.) stay in English per the user's decision.
+ */
+const NATURES_DE = {
+  hardy: "Robust", lonely: "Solo", brave: "Mutig", adamant: "Hart",
+  naughty: "Frech", bold: "Kühn", docile: "Sanft", relaxed: "Locker",
+  impish: "Pfiffig", lax: "Hitzig", timid: "Zaghaft", hasty: "Hastig",
+  serious: "Ernst", jolly: "Froh", naive: "Naiv", modest: "Mäßig",
+  mild: "Mild", quiet: "Ruhig", bashful: "Schüchtern", rash: "Hitzköpfig",
+  calm: "Ruhe", gentle: "Zart", sassy: "Eigen", careful: "Sorgsam",
+  quirky: "Kauzig",
+};
 
-  // Move list entries (owned move items): their name is shown in lists.
-  for (const el of queryAll(root, ".item[data-item-id] .name, .moves-list .item .name, .inventory .item .name, .item-name")) {
-    const text = el.textContent?.trim();
-    if (!text) continue;
-    // Try to read the move slug from the enclosing item row for reliability.
-    const row = el.closest?.("[data-item-id], [data-item-uuid]");
-    let de = null;
-    if (row) {
-      const slug = row.getAttribute?.("data-item-slug")
-        || row.dataset?.itemSlug
-        || row.getAttribute?.("data-slug");
-      if (slug) de = trMoveBySlug(slug) || trSpeciesBySlug(slug);
-    }
-    de ??= trName(text);
-    if (de && de !== text) el.textContent = de;
+/**
+ * Translate the nature <select> dropdown options. PTR2e renders natures
+ * as "Nature (+stat -stat)" text. We replace the nature name portion
+ * with the German equivalent where available.
+ */
+function translateNatureSelect(root) {
+  const sel = root.querySelector?.('select[name="system.nature"]');
+  if (!sel) return;
+  for (const opt of Array.from(sel.options || [])) {
+    const val = opt.value;
+    if (!val) continue;
+    const deName = NATURES_DE[val];
+    if (!deName) continue;
+    // The option text is "Adamant (+atk -spa)" — replace the leading
+    // capitalized nature name with the German one.
+    opt.textContent = opt.textContent.replace(/^[A-Za-z]+/, deName);
   }
+}
 
-  // Species name shown on the sheet header / overview (where it equals
-  // the species name rather than a custom nickname).
-  if (actor?.system?.species?.slug) {
-    const spSlug = actor.system.species.slug;
-    const de = trSpeciesBySlug(spSlug);
-    if (de) {
-      for (const el of queryAll(root, ".species-name, [data-species-slug]")) {
-        const t = el.textContent?.trim();
-        if (t && (t === actor.name || trSpeciesByName(t))) el.textContent = de;
+/**
+ * Translate action names (moves, abilities, generic actions) on the actor
+ * sheet. PTR2e renders each action as a <div class="action" data-slug="..."
+ * data-item-id="..."> with a <span class="action-name"> child.
+ */
+function translateActionNames(root) {
+  for (const actionDiv of queryAll(root, ".action[data-slug], .action[data-item-id]")) {
+    const slug = actionDiv.getAttribute?.("data-slug")
+      || actionDiv.dataset?.slug;
+    if (!slug) continue;
+    // Determine the type: move actions have class "attack", abilities
+    // have class "ability" (or the item type is "ability").
+    const cls = actionDiv.className || "";
+    let de = null;
+    if (cls.includes("attack")) {
+      de = trMoveBySlug(slug);
+    } else {
+      de = trAbilityBySlug(slug) || trMoveBySlug(slug);
+    }
+    if (!de) continue;
+    // Replace the action-name text. For attacks, the name is wrapped in
+    // an inner <span>; for others it's directly in .action-name.
+    const nameEl = actionDiv.querySelector?.(".action-name");
+    if (nameEl) {
+      const inner = nameEl.querySelector?.("span");
+      if (inner) {
+        inner.textContent = de;
+      } else {
+        nameEl.textContent = de;
+      }
+    }
+    // Also update the data-tooltip which echoes the action name.
+    const tip = actionDiv.getAttribute?.("data-tooltip") || "";
+    if (tip) {
+      actionDiv.setAttribute("data-tooltip", de);
+    }
+    // The dice tooltip: "Roll {{action.name}}"
+    const dice = actionDiv.querySelector?.('.dice[data-tooltip]');
+    if (dice) {
+      const dt = dice.getAttribute?.("data-tooltip") || "";
+      if (dt.startsWith("Roll ")) {
+        dice.setAttribute("data-tooltip", "Würfeln: " + de);
       }
     }
   }
+}
+
+/**
+ * Translate the species name displayed in the actor sidebar. PTR2e renders
+ * it as a content-link: <a class="content-link" ...>{{species.name}}</a>.
+ */
+function translateSpeciesLink(root, actor) {
+  // The species link in the sidebar has data-id="actorspeciesitem".
+  for (const el of queryAll(root, '.species a.content-link, .species-link a.content-link, a[data-id="actorspeciesitem"]')) {
+    const text = el.textContent?.trim();
+    if (!text) continue;
+    const spSlug = actor?.system?.species?.slug;
+    let de = null;
+    if (spSlug) de = trSpeciesBySlug(spSlug);
+    de ??= trSpeciesByName(text);
+    if (de && de !== text) {
+      // Preserve the <i> icon, replace only the text node.
+      const icon = el.querySelector?.("i");
+      el.textContent = de;
+      if (icon) el.prepend(icon);
+    }
+  }
+}
+
+/**
+ * Translate hardcoded English labels on the actor sheet (section headers,
+ * legends, button tooltips, etc.).
+ */
+const ACTOR_LABELS = {
+  // Action tab
+  "Attack Slots": "Attacken-Slots",
+  "Known Attacks": "Bekannte Attacken",
+  "Available Move Slot": "Freier Attacken-Slot",
+  "Other Attacks": "Andere Attacken",
+  "Generic Actions": "Allgemeine Aktionen",
+  "Passives": "Passives",
+  // Abilities
+  "Ability Slots": "Fähigkeiten-Slots",
+  "Available Abilities": "Verfügbare Fähigkeiten",
+  "Other Abilities": "Andere Fähigkeiten",
+  "Available Ability Slot": "Freier Fähigkeiten-Slot",
+  // Overview / Effectiveness
+  "Effectiveness": "Effektivität",
+  "Super Effective": "Sehr effektiv",
+  "Immunities": "Immunitäten",
+  "Not Very Effective": "Nicht sehr effektiv",
+  "No weaknesses": "Keine Schwächen",
+  "No immunities": "Keine Immunitäten",
+  // Tooltips / buttons
+  "Edit Action": "Aktion bearbeiten",
+  "Edit Ability": "Fähigkeit bearbeiten",
+  "Species Item": "Spezies-Item",
+  "Consume Power Points": "AP verbrauchen",
+  "Consume PP": "AP verbrauchen",
+  "Delay Attack": "Attacke verzögern",
+  "Add Summon to Combat": "Beschwörung zum Kampf hinzufügen",
+  "Create Summon": "Beschwörung erstellen",
+  "No Effect Description Provided": "Keine Effekt-Beschreibung vorhanden",
+  "Range": "Reichweite",
+  "Cost": "Kosten",
+};
+
+function translateActorLabels(root) {
+  // <p>, <legend>, <small>, <span> with direct text content.
+  for (const el of queryAll(root, "p, legend, small, span")) {
+    const text = (el.textContent || "").trim();
+    if (ACTOR_LABELS[text]) el.textContent = ACTOR_LABELS[text];
+  }
+  // data-tooltip attributes that are exact label matches.
+  for (const el of root.querySelectorAll?.("[data-tooltip]") ?? []) {
+    const tip = el.getAttribute?.("data-tooltip") || "";
+    if (ACTOR_LABELS[tip]) el.setAttribute("data-tooltip", ACTOR_LABELS[tip]);
+  }
+  // Button text.
+  for (const btn of queryAll(root, "button")) {
+    const text = (btn.textContent || "").trim();
+    if (ACTOR_LABELS[text]) btn.textContent = ACTOR_LABELS[text];
+  }
+}
+
+function translateActorSheetContent(app, actor, root) {
+  if (!actor || !root) return;
+
+  // 1) Move & ability action names (data-slug on .action divs).
+  translateActionNames(root);
+
+  // 2) Species name in the sidebar content-link.
+  translateSpeciesLink(root, actor);
+
+  // 3) Nature dropdown.
+  translateNatureSelect(root);
+
+  // 4) Hardcoded English labels.
+  translateActorLabels(root);
+
+  // 5) Also translate any item-links / content-links that reference
+  //    known moves/species/abilities by name.
+  for (const el of queryAll(root, "a.content-link, a.item-link")) {
+    const text = el.textContent?.trim();
+    if (!text) continue;
+    const de = trName(text);
+    if (de && de !== text) {
+      const icon = el.querySelector?.("i");
+      el.textContent = de;
+      if (icon) el.prepend(icon);
+    }
+  }
+}
+
+/** V1 compatibility wrapper. */
+function translateActorSheet(app, html) {
+  const root = asElement(html);
+  if (!root) return;
+  translateActorSheetContent(app, app?.actor, root);
 }
 
 /* ------------------------------------------------------------------ *
@@ -978,24 +1137,37 @@ function registerHooks() {
     safe(() => translateItemSheet(app, html), "renderItemSheet");
   });
 
-  // ApplicationV2 item sheets — PTR2e extends ItemSheetV2 (ApplicationV2).
-  // The V1 "renderItemSheet" hook does NOT fire for V2 sheets; instead
-  // Foundry fires "renderApplicationV2" with (app, element, context, options)
-  // where element is a native HTMLElement. We detect item sheets by checking
-  // for app.item / app.document and translate name + description + legends.
+  // ApplicationV2 sheets — PTR2e extends ItemSheetV2 AND ActorSheetV2
+  // (both ApplicationV2). The V1 "renderItemSheet"/"renderActorSheet"
+  // hooks do NOT fire for V2 sheets; instead Foundry fires
+  // "renderApplicationV2" with (app, element, context, options) where
+  // element is a native HTMLElement.
   Hooks.on("renderApplicationV2", (app, element) => {
-    // Only interested in item sheets.
-    const item = app?.item ?? app?.document;
-    if (!item) return;
-    // Filter to Item documents: real Foundry Items have documentName ===
-    // "Item". If documentName is missing (edge cases), fall through to
-    // the type check below.
-    if (item.documentName && item.documentName !== "Item") return;
-    if (!isMoveOrSpecies(item.type)) return;
-    if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
     const root = element instanceof globalThis.HTMLElement ? element : asElement(element);
     if (!root) return;
-    safe(() => translateItemSheetContent(app, item, root), "renderApplicationV2");
+
+    // Item sheets (moves, species, abilities).
+    const item = app?.item;
+    if (item) {
+      const dn = item.documentName;
+      // Real Foundry Items have documentName === "Item"; if it's missing
+      // (edge case), fall through to the type check.
+      if ((!dn || dn === "Item") && isMoveOrSpecies(item.type)) {
+        if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+        safe(() => translateItemSheetContent(app, item, root), "renderApplicationV2:item");
+      }
+      return;
+    }
+
+    // Actor sheets (Pokémon actors with moves, species, nature).
+    const actor = app?.actor;
+    if (actor) {
+      const dn = actor.documentName;
+      if (!dn || dn === "Actor") {
+        if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+        safe(() => translateActorSheetContent(app, actor, root), "renderApplicationV2:actor");
+      }
+    }
   });
 
   // Chat messages: attack headers & inline move references.
