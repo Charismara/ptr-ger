@@ -1,22 +1,28 @@
 name: Release Build
 
 # Creates an automated, versioned GitHub Release whenever a commit is
-# pushed to main. The release tag is taken from the "version" field in
-# module.json, so bumping the version there is all that is required to
-# publish a new release.
+# pushed to main (or the workflow is run manually).
+#
+# Versioning: each run publishes a NEW version
+#   <MAJOR.MINOR>.<github.run_number>
+# derived from module.json's "version" field (MAJOR.MINOR) plus the CI
+# run number (patch). Because the run number strictly increases, every
+# merge produces a fresh version (0.1.3 -> 0.1.4 -> ...) instead of
+# overwriting an existing release. Raise MAJOR.MINOR in module.json to
+# cut a minor/major bump.
 #
 # The release uploads two assets:
-#   - module.json   (the manifest Foundry fetches via the "manifest" URL)
-#   - module.zip    (the module package Foundry fetches via the "download" URL)
-#
+#   - module.json   (the manifest Foundry fetches via the "manifest" URL,
+#                    rewritten with the computed version)
+#   - module.zip    (the module package Foundry fetches via "download")
 # Both are served at /releases/latest/download/... which the manifest
-# already points at, so installing the module "just works" once this
-# workflow has run.
+# already points at, so installing/updating "just works".
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:        # allow a manual re-release of the current main
 
 permissions:
   contents: write   # required by ncipollo/release-action to create the tag & release
@@ -28,37 +34,45 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Package only the files the module actually ships. Excluding
-      # .github/, .gitignore, dist/ and README keeps the zip lean and
-      # matches what a user would get from a manual install.
+      # Compute the release version AND patch it into module.json so the
+      # shipped manifest matches the git tag. Must run BEFORE zipping.
+      - name: Compute version
+        id: version
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          version="$(node .github/workflows/compute-version.js)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Release version: $version"
+
+      # Package only the files the module actually ships (module.json
+      # now carries the computed version). Excluding .github/,
+      # .gitignore, dist/ and README keeps the zip lean.
       - name: Create module.zip
         run: |
           zip -r module.zip module.json scripts lang README.md \
             -x "*.git*" "*/.git*"
 
-      # Read the version straight from module.json.
-      - name: Get Version
-        id: get-version
-        run: |
-          version="$(node .github/workflows/get-version.js)"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Version is $version"
-
+      # allowUpdates: true only matters when re-running the SAME workflow
+      # run (same run number -> same version); it then refreshes the
+      # assets instead of creating a duplicate. A new push always has a
+      # new run number, so a brand-new release is created each time.
       - name: Create / Update Release
         id: create-release
         uses: ncipollo/release-action@v1
         with:
-          allowUpdates: true   # re-push assets if the version tag already exists
-          name: Release ${{ steps.get-version.outputs.version }}
+          allowUpdates: true
+          name: Release ${{ steps.version.outputs.version }}
           draft: false
           prerelease: false
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: './module.json,./module.zip'
-          tag: ${{ steps.get-version.outputs.version }}
+          tag: ${{ steps.version.outputs.version }}
+          makeLatest: true
           body: |
-            ## PTR2e-DE — Deutsche Übersetzung v${{ steps.get-version.outputs.version }}
+            ## PTR2e-DE — Deutsche Übersetzung v${{ steps.version.outputs.version }}
 
-            Automatisches Release aus `main` (Commit `${{ github.sha }}`).
+            Automatisches Release aus `main` (Commit `${{ github.sha }}`, Run #${{ github.run_number }}).
 
             ### Installation
             Manifest-URL in Foundry → *Module installieren* einfügen:
@@ -66,6 +80,11 @@ jobs:
             https://github.com/Charismara/ptr-ger/releases/latest/download/module.json
             ```
             Das PTR2e-System muss installiert und aktiviert sein.
+
+            ### Update-Hinweis
+            Wer eine ältere Version installiert hat, bekommt in Foundry ein
+            Update angeboten, sobald diese Version (`${{ steps.version.outputs.version }}`)
+            höher als die installierte ist.
 
             ### Inhalt
             Siehe [README](https://github.com/Charismara/ptr-ger/blob/main/README.md).

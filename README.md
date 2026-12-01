@@ -42,12 +42,18 @@ https://github.com/Charismara/ptr-ger/releases/latest/download/module.json
 
 ## Releases & Versionierung
 
-Ein GitHub-Actions-Workflow (`.github/workflows/latest-release.yml`) erstellt bei jedem Push auf `main` automatisch ein versioniertes Release:
+Ein GitHub-Actions-Workflow (`.github/workflows/latest-release.yml`) erstellt bei jedem Push auf `main` (oder bei manueller Ausführung) automatisch ein **neues, versioniertes Release**.
 
-- Die **Release-Nummer / der Git-Tag** wird aus dem `version`-Feld in `module.json` gelesen — eine neue Version wird also allein durch das Hochsetzen dieses Feldes veröffentlicht.
-- Die Release-Assets `module.json` (Manifest) und `module.zip` (Paket) werden unter `/releases/latest/download/` abgelegt, auf die das Manifest bereits zeigt.
+**Versionslogik:** `<MAJOR.MINOR>.<run_number>` — z. B. `0.1.0` → `0.1.3` → `0.1.4` …
 
-Um eine neue Version zu veröffentlichen: `version` in `module.json` erhöhen, auf `main` committen/pushen — der Rest passiert automatisch.
+- **MAJOR.MINOR** kommt aus dem `version`-Feld in `module.json` (z. B. `0.1`). Den Patch-Teil dort ignoriert die CI.
+- **Patch** = GitHub-Run-Nummer, die bei jedem Workflow-Lauf streng aufsteigt. Dadurch entsteht bei **jedem Merge eine neue Version** statt ein bestehendes Release zu überschreiben.
+- Die berechnete Version wird vor dem Packen in `module.json` zurückgeschrieben, sodass das ausgelieferte Manifest exakt zum Git-Tag passt.
+- Die Release-Assets `module.json` (Manifest) und `module.zip` (Paket) liegen unter `/releases/latest/download/`, auf die das Manifest bereits zeigt. Das neueste Release wird automatisch als „Latest" markiert.
+
+**Neue Version veröffentlichen:** einfach auf `main` pushen/mergen — die CI erledigt den Rest. Für einen Minor-/Major-Sprung `MAJOR.MINOR` in `module.json` erhöhen (z. B. auf `0.2.0`); der nächste Lauf veröffentlicht dann `0.2.<run_number>`.
+
+> Foundry erkennt ein verfügbares Update, indem es die `version` des installierten Moduls mit der `version` im Manifest unter der Installations-URL vergleicht. Da jede CI-Veröffentlichung eine höhere Version trägt, bekommen Nutzer mit älteren Installationen automatisch ein Update angeboten.
 
 ## Datenquellen
 
