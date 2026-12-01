@@ -330,10 +330,16 @@ function translateMoveDescriptions(app, item, root) {
 
   (async () => {
     let replaced = 0;
+    let actionIdx = 0;
     for (const action of (Array.isArray(actions) ? actions : Array.from(actions))) {
       const actionSlug = action.slug || sluggify(action.name || "");
-      const key = `${moveSlug}__${actionSlug}`;
-      const deDesc = DICT.descriptions[key];
+      // Include action index in the key — some moves (Shore Up, Purifying
+      // Wave) have multiple actions with the same slug but different
+      // descriptions. The index disambiguates them.
+      const key = `${moveSlug}__${actionSlug}__${actionIdx}`;
+      // Fall back to the non-indexed key for backwards compatibility.
+      const deDesc = DICT.descriptions[key] ?? DICT.descriptions[`${moveSlug}__${actionSlug}`];
+      actionIdx++;
       if (!deDesc) continue;
 
       // Enrich the German description (resolves @Enricher into links).

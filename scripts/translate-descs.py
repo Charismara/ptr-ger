@@ -34,12 +34,12 @@ def _restore(s):
     return re.sub(r"\x00P(\d+)\x00", lambda m: _PH[int(m.group(1))], s)
 
 # protect, in order: enrichers(+label), html tags, dice, percents, [Bracketed], Type-Type
-ENRICHER_RE = re.compile(r"@(?:Affliction|Trait|UUID|Tick)\[[^\]]+\](?:\{[^}]*\})?")
+ENRICHER_RE = re.compile(r"@(?:Affliction|Trait|UUID|Tick)\[[^\[\]]+\](?:\{[^}]*\})?")
 HTML_RE     = re.compile(r"<[^>]+>")
 DICE_RE     = re.compile(r"\d+d\d+(?:[+\-]\d+)?(?:\s*\+\s*\d+d\d+)?")
 PCT_RE      = re.compile(r"\d+%")
 NUM_RE      = re.compile(r"\b\d+(?:[.,]\d+)?\b")
-BRACKET_RE  = re.compile(r"\[[^\]]+\]")
+BRACKET_RE  = re.compile(r"\[[^\[\]]+\]")
 TYPETYPE_RE = re.compile(r"[A-Z][a-z]+-[Tt]ype")
 
 # Official German Pokémon type names (used in "X-Type" tokens)
@@ -69,6 +69,11 @@ def protect(desc):
         desc = re_.sub(lambda m: _stash(repl(m)) if callable(repl) else _stash(repl) if repl is None else _stash(repl), desc)
     # enrichers kept verbatim
     desc = ENRICHER_RE.sub(lambda m: _stash(m.group(0)), desc)
+    # Protect @-prefixed enricher type names that weren't caught by
+    # ENRICHER_RE (e.g. malformed "@Affliction[bound[" where the bracket
+    # is wrong). This prevents "\bAffliction\b" replacements from
+    # corrupting enricher syntax.
+    desc = re.sub(r"@(?:Affliction|Trait|UUID|Tick)(?![a-z])", lambda m: _stash(m.group(0)), desc)
     desc = HTML_RE.sub(lambda m: _stash(m.group(0)), desc)
     desc = DICE_RE.sub(lambda m: _stash(m.group(0)), desc)
     desc = PCT_RE.sub(lambda m: _stash(m.group(0)), desc)
@@ -434,6 +439,21 @@ CLAUSES = [
     (re.compile(r"\bPower\b"), "Stärke"),
     (re.compile(r"\bprogress\b"), "Fortschritt"),
 
+    # --- remaining words batch 4 ---
+    (re.compile(r"\bsuffers\b"), "leidet"),
+    (re.compile(r"\bsuffer\b"), "leiden"),
+    (re.compile(r"\bdoubled\b"), "verdoppelt"),
+    (re.compile(r"\bdouble\b"), "verdoppeln"),
+    (re.compile(r"\bAccuracy\b"), "Genauigkeit"),
+    (re.compile(r"\baccuracy\b"), "Genauigkeit"),
+    (re.compile(r"\bManeuver\b"), "Manöver"),
+    (re.compile(r"\bmaneuver\b"), "Manöver"),
+    (re.compile(r"\bTaxing\b"), "Anstrengende"),
+    (re.compile(r"\bSurvival\b"), "Überlebens"),
+    (re.compile(r"\bSimple Action\b"), "Einfache Aktion"),
+    (re.compile(r"\bsimple Action\b"), "Einfache Aktion"),
+    (re.compile(r"\bauto-succeeds\b"), "erfolgreich automatisch"),
+
     # --- capitalized sentence-start function words ---
     (re.compile(r"if there is"), "falls es"),
     (re.compile(r"there is"), "es gibt"),
@@ -650,8 +670,7 @@ CLAUSES = [
     (re.compile(r"the user's (\S+)"), r"die \1 des Anwenders"),
     (re.compile(r"the user"), "der Anwender"),
     (re.compile(r"The user"), "Der Anwender"),
-    (re.compile(r"the target"), "das Ziel"),
-    (re.compile(r"The target"), "Das Ziel"),
+    (re.compile(r"the target", re.IGNORECASE), "das Ziel"),
     (re.compile(r"all valid targets"), "alle gültigen Ziele"),
     # standalone (after "the X" patterns so they don't break them)
     (re.compile(r"\btarget\b"), "Ziel"),
@@ -1020,6 +1039,8 @@ def translate_description(desc):
     # Fix source typos: "a N% of gaining/losing" -> "a N% chance of gaining/losing"
     # (some descriptions omit the word "chance")
     desc = re.sub(r"(have|has) a (\d+%) of (gaining|losing)", r"\1 a \2 chance of \3", desc)
+    # Fix double "Effect: Effect:" in source (some descriptions duplicate the label)
+    desc = re.sub(r"Effect:\s*Effect:\s*", "Effect: ", desc)
     protected = protect(desc)
     translated = translate_segment(protected)
     return _restore(translated)
@@ -1028,7 +1049,11 @@ def main():
     moves = json.load(open("/tmp/move_descs.json"))
     translated = {}
     for m in moves:
-        key = f"{m['moveSlug']}__{m['actionSlug']}"
+        # Include actionIndex in the key so moves with duplicate action
+        # slugs (e.g. Shore Up, Purifying Wave — each has 2 actions with
+        # the same slug but different descriptions) don't collide.
+        idx = m.get("actionIndex", 0)
+        key = f"{m['moveSlug']}__{m['actionSlug']}__{idx}"
         translated[key] = translate_description(m["description"])
     json.dump(translated, sys.stdout, ensure_ascii=False, indent=0)
 
