@@ -282,43 +282,54 @@ function translateCompendiumBrowser(html) {
  * Item sheets (moves & species)
  * ------------------------------------------------------------------ */
 
-function translateItemSheet(app, html) {
-  const item = app?.item;
-  if (!item) return;
-  if (!isMoveOrSpecies(item.type)) return;
+function translateItemSheetContent(app, item, root) {
+  if (!item || !isMoveOrSpecies(item.type)) return;
 
   const de = trItem(app, item);
-  if (!de) return;
+  // For custom PTR2e items with no German name, we still want to
+  // translate the description (if available) and legend labels.
+  const hasName = !!de;
 
-  const root = asElement(html);
   if (!root) return;
 
   // 1) The name input in the sheet header
   //    Template: {{formInput item.schema.fields.name value=source.name class="title"}}
   //    -> <input class="title" name="name">
-  const nameInput = root.querySelector?.('input.title[name="name"], input[name="name"]');
-  if (nameInput && nameInput.value !== de) {
-    nameInput.value = de;
-    nameInput.setAttribute("value", de);
+  //    In read-only / compendium mode the input is still rendered (disabled).
+  if (hasName) {
+    const nameInput = root.querySelector?.('input.title[name="name"], input[name="name"]');
+    if (nameInput && nameInput.value !== de) {
+      nameInput.value = de;
+      nameInput.setAttribute("value", de);
+    }
   }
 
-  // 2) Window title (lives in the outer .window-app, sibling of .window-content)
-  const winApp = root.closest?.(".window-app") || root.ownerDocument?.querySelector?.(`[data-app-id="${app.appId}"]`);
-  if (winApp) {
-    const titleEl = winApp.querySelector?.(".window-title");
-    if (titleEl && titleEl.textContent?.trim() === item.name) {
-      titleEl.textContent = de;
+  // 2) Window title — lives in the outer .window-app frame.
+  //    In V2 the element may not be in the DOM yet during the render hook,
+  //    so we try .closest() first, then defer via microtask as a fallback.
+  if (hasName) {
+    const updateWindowTitle = () => {
+      const winApp = root.closest?.(".window-app")
+        || root.ownerDocument?.querySelector?.(`[data-application-id="${app.id ?? app.appId}"]`)
+        || root.ownerDocument?.querySelector?.(`[data-app-id="${app.appId}"]`);
+      if (winApp) {
+        const titleEl = winApp.querySelector?.(".window-title");
+        if (titleEl && titleEl.textContent?.trim() === item.name) {
+          titleEl.textContent = de;
+        }
+      }
+    };
+    updateWindowTitle();
+    if (!root.closest?.(".window-app")) {
+      Promise.resolve().then(updateWindowTitle);
     }
   }
 
   // 3) Action names within the move sheet (e.g. "Acrobatics (Unburdened)")
-  //    These are rendered as part of action lists; translate the base name
-  //    where the action name starts with the move name.
-  if (item.type === "move") {
+  if (item.type === "move" && hasName) {
     for (const el of queryAll(root, ".action-name, .move-action .name, [data-action-slug] .name")) {
       const text = el.textContent?.trim();
       if (!text) continue;
-      // Only replace a leading exact move-name token, keep variant suffix.
       if (text.startsWith(item.name)) {
         el.textContent = text.replace(item.name, de);
       } else {
@@ -326,19 +337,115 @@ function translateItemSheet(app, html) {
         if (direct) el.textContent = direct;
       }
     }
+  }
 
-    // 4) Translate the effect description(s). The move sheet renders each
-    //    action's description as enriched HTML in an "Effect Description"
-    //    fieldset. We replace the enriched content with a re-enriched
-    //    version of our German translation, so @Enricher links still work.
+  // 4) Translate the effect description(s).
+  if (item.type === "move") {
     translateMoveDescriptions(app, item, root);
   }
 
-  // 5) For abilities, translate the description (same approach as moves,
-  //    but keyed by the ability slug directly — abilities have a single
-  //    description, not per-action descriptions).
+  // 5) For abilities, translate the description.
   if (item.type === "ability") {
     translateAbilityDescriptions(app, item, root);
+  }
+
+  // 6) Translate hardcoded English <legend> labels.
+  translateLegendLabels(root);
+}
+
+/** V1 compatibility wrapper — V1 ItemSheet passes (app, html) with jQuery html. */
+function translateItemSheet(app, html) {
+  const item = app?.item;
+  if (!item) return;
+  const root = asElement(html);
+  if (!root) return;
+  translateItemSheetContent(app, item, root);
+}
+
+/**
+ * Find the DOM element displaying a given English description and replace
+ * its innerHTML with a (pre-enriched) German translation.
+ *
+ * PTR2e renders descriptions in two layouts:
+ *  • Moves:  <section class="attack-description"><fieldset><legend>…</legend>
+ *            <article>{{{enrichedDescription}}}</article></fieldset></section>
+ *  • Abilities: <fieldset><legend>…</legend>{{{enrichedDescription}}}</fieldset>
+ *               (no <article> wrapper — enriched HTML is a direct fieldset child)
+ *
+ * We match candidates by comparing their text content against the original
+ * English description's text (stripped of HTML / enrichers).
+ *
+ * @returns true if a replacement was made.
+ */
+function findAndReplaceDescription(root, origDesc, enrichedDesc) {
+  if (!origDesc || !enrichedDesc) return false;
+  const origText = origDesc
+    .replace(/<[^>]+>/g, " ")
+    .replace(/@\w+\[[^\]]+\](\{[^}]*\})?/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!origText || origText.length < 5) return false;
+  const snippet = origText.slice(0, 50);
+
+  // 1) Moves: <article> inside .attack-description or any fieldset.
+  for (const article of queryAll(root, ".attack-description article, fieldset article")) {
+    const txt = (article.textContent || "").replace(/\s+/g, " ").trim();
+    if (txt.includes(snippet)) {
+      article.innerHTML = enrichedDesc;
+      return true;
+    }
+  }
+
+  // 2) Abilities: enriched HTML sits directly inside a <fieldset> as
+  //    non-legend children. Find the matching fieldset, remove its
+  //    non-legend children, and inject the German HTML after the legend.
+  for (const fs of queryAll(root, "fieldset")) {
+    const children = Array.from(fs.children || []);
+    const contentEls = children.filter(c => c.tagName !== "LEGEND");
+    if (!contentEls.length) continue;
+    const contentText = contentEls
+      .map(c => c.textContent || "")
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (contentText.includes(snippet)) {
+      for (const c of contentEls) c.remove();
+      const legend = children.find(c => c.tagName === "LEGEND");
+      if (legend) {
+        legend.insertAdjacentHTML("afterend", enrichedDesc);
+      } else {
+        fs.insertAdjacentHTML("afterbegin", enrichedDesc);
+      }
+      return true;
+    }
+  }
+
+  // 3) Fallback: generic description containers.
+  for (const el of queryAll(root, ".description, .enriched-content, .editor-content, .form-group .form-fields")) {
+    const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (txt.includes(snippet)) {
+      el.innerHTML = enrichedDesc;
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Translate hardcoded English <legend> labels in PTR2e item-sheet
+ * templates (e.g. "Effect Description", "Move Overview").
+ */
+function translateLegendLabels(root) {
+  const MAP = {
+    "Effect Description": "Effekt-Beschreibung",
+    "Move Overview": "Attacken-Übersicht",
+    "Ability Overview": "Fähigkeiten-Übersicht",
+    "Species Overview": "Spezies-Übersicht",
+  };
+  for (const legend of queryAll(root, "legend")) {
+    const text = (legend.textContent || "").trim();
+    if (MAP[text]) legend.textContent = MAP[text];
   }
 }
 
@@ -387,28 +494,12 @@ function translateMoveDescriptions(app, item, root) {
         enriched = deDesc;
       }
 
-      // Find the description container for this action. The enriched
-      // description renders as HTML in a form-group. We look for
-      // elements containing the original English text markers and
-      // replace their innerHTML.
+      // Find the description container for this action and replace its
+      // content with the enriched German translation.
       const origDesc = action.description || "";
       if (!origDesc) continue;
-
-      // The description fieldset contains the enriched HTML. We find it
-      // by looking for the "Effect Description" legend or any container
-      // with enriched content matching the original description's text.
-      const descContainers = queryAll(root, ".form-group .form-fields, .description, .enriched-content, .editor-content");
-      for (const container of descContainers) {
-        const currentHTML = container.innerHTML || "";
-        // Check if this container currently shows the (enriched) original
-        // description by comparing plain-text content.
-        const currentText = (container.textContent || "").trim();
-        const origText = origDesc.replace(/<[^>]+>/g, "").replace(/@\w+\[[^\]]+\](\{[^}]*\})?/g, "").trim();
-        if (origText && currentText.includes(origText.slice(0, 40))) {
-          container.innerHTML = enriched;
-          replaced++;
-          break;
-        }
+      if (findAndReplaceDescription(root, origDesc, enriched)) {
+        replaced++;
       }
     }
     if (replaced > 0) {
@@ -442,20 +533,7 @@ function translateAbilityDescriptions(app, item, root) {
     } catch {
       enriched = deDesc;
     }
-
-    // Find description containers — same selectors as for moves.
-    const descContainers = queryAll(root, ".form-group .form-fields, .description, .enriched-content, .editor-content");
-    let replaced = 0;
-    for (const container of descContainers) {
-      const currentText = (container.textContent || "").trim();
-      const origText = origDesc.replace(/<[^>]+>/g, "").replace(/@\w+\[[^\]]+\](\{[^}]*\})?/g, "").trim();
-      if (origText && currentText.includes(origText.slice(0, 40))) {
-        container.innerHTML = enriched;
-        replaced++;
-        break;
-      }
-    }
-    if (replaced > 0) {
+    if (findAndReplaceDescription(root, origDesc, enriched)) {
       console.debug(`[${MODULE_ID}] translateAbilityDescriptions: Beschreibung übersetzt für ${item.name}.`);
     }
   })();
@@ -894,10 +972,30 @@ function registerHooks() {
     safe(() => translateCompendiumBrowser(html), "renderCompendiumBrowser");
   });
 
-  // Item sheets: moves & species.
+  // Item sheets (V1 compat — PTR2e uses V2, but keep this for safety).
   Hooks.on("renderItemSheet", (app, html) => {
     if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
     safe(() => translateItemSheet(app, html), "renderItemSheet");
+  });
+
+  // ApplicationV2 item sheets — PTR2e extends ItemSheetV2 (ApplicationV2).
+  // The V1 "renderItemSheet" hook does NOT fire for V2 sheets; instead
+  // Foundry fires "renderApplicationV2" with (app, element, context, options)
+  // where element is a native HTMLElement. We detect item sheets by checking
+  // for app.item / app.document and translate name + description + legends.
+  Hooks.on("renderApplicationV2", (app, element) => {
+    // Only interested in item sheets.
+    const item = app?.item ?? app?.document;
+    if (!item) return;
+    // Filter to Item documents: real Foundry Items have documentName ===
+    // "Item". If documentName is missing (edge cases), fall through to
+    // the type check below.
+    if (item.documentName && item.documentName !== "Item") return;
+    if (!isMoveOrSpecies(item.type)) return;
+    if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+    const root = element instanceof globalThis.HTMLElement ? element : asElement(element);
+    if (!root) return;
+    safe(() => translateItemSheetContent(app, item, root), "renderApplicationV2");
   });
 
   // Chat messages: attack headers & inline move references.
