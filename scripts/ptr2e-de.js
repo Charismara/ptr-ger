@@ -778,14 +778,28 @@ function translateNatureSelect(root) {
  * sheet. PTR2e renders each action as a <div class="action" data-slug="..."
  * data-item-id="..."> with a <span class="action-name"> child.
  */
+// Known UI button actions (data-action values that are NOT slugs).
+const _UI_ACTIONS = new Set([
+  "execute", "tab", "roll-attack", "action-to-chat", "action-edit",
+  "edit-movelist", "edit-abilitylist", "open-actor", "open-entry",
+  "luck-roll", "rest", "open-perk-web", "edit-skills",
+]);
+
 function translateActionNames(root) {
-  for (const actionDiv of queryAll(root, ".action[data-slug], .action[data-item-id]")) {
-    const slug = actionDiv.getAttribute?.("data-slug")
-      || actionDiv.dataset?.slug;
-    if (!slug) continue;
-    // Determine the type: move actions have class "attack", abilities
-    // have class "ability" (or the item type is "ability").
+  // Actor sheet: .action[data-slug] elements
+  // Token panel: .action[data-action="<slug>"] elements (data-action IS the slug)
+  for (const actionDiv of queryAll(root, ".action[data-slug], .action[data-item-id], .action[data-action], .attack-item, .action-item")) {
     const cls = actionDiv.className || "";
+    // Read slug from data-slug (actor sheet) or data-action (token panel).
+    // For data-action, skip known UI button actions.
+    let slug = actionDiv.getAttribute?.("data-slug")
+      || actionDiv.dataset?.slug;
+    if (!slug) {
+      const da = actionDiv.getAttribute?.("data-action") || actionDiv.dataset?.action;
+      if (da && !_UI_ACTIONS.has(da)) slug = da;
+    }
+    if (!slug) continue;
+
     let de = null;
     if (cls.includes("attack")) {
       de = trMoveBySlug(slug);
@@ -793,21 +807,35 @@ function translateActionNames(root) {
       de = trAbilityBySlug(slug) || trMoveBySlug(slug);
     }
     if (!de) continue;
-    // Replace the action-name text. For attacks, the name is wrapped in
-    // an inner <span>; for others it's directly in .action-name.
-    const nameEl = actionDiv.querySelector?.(".action-name");
+
+    // Replace the name text. Different templates use different containers:
+    //  • Actor sheet: <span class="action-name">
+    //  • Token panel: <div class="name">
+    //  • Hotbar: <span class="label">
+    const nameEl = actionDiv.querySelector?.(".action-name")
+      || actionDiv.querySelector?.(".name")
+      || actionDiv.querySelector?.(".label");
     if (nameEl) {
       const inner = nameEl.querySelector?.("span");
       if (inner) {
         inner.textContent = de;
       } else {
-        nameEl.textContent = de;
+        // Only replace if the text is the English name (not a label like
+        // "Available Attack Slot").
+        const text = nameEl.textContent?.trim();
+        if (text && text !== "Available Attack Slot" && text !== "Available Ability Slot") {
+          nameEl.textContent = de;
+        }
       }
     }
     // Also update the data-tooltip which echoes the action name.
     const tip = actionDiv.getAttribute?.("data-tooltip") || "";
-    if (tip) {
+    if (tip && tip === slug) {
       actionDiv.setAttribute("data-tooltip", de);
+    } else if (tip) {
+      // The tooltip might be the English name — translate if it matches.
+      const tipDe = trName(tip);
+      if (tipDe) actionDiv.setAttribute("data-tooltip", tipDe);
     }
     // The dice tooltip: "Roll {{action.name}}"
     const dice = actionDiv.querySelector?.('.dice[data-tooltip]');
@@ -816,6 +844,65 @@ function translateActionNames(root) {
       if (dt.startsWith("Roll ")) {
         dice.setAttribute("data-tooltip", "Würfeln: " + de);
       }
+    }
+    // alt text on images
+    for (const img of queryAll(actionDiv, "img[alt]")) {
+      const alt = img.getAttribute?.("alt") || "";
+      if (alt && trName(alt)) img.setAttribute("alt", trName(alt));
+    }
+  }
+
+  // Hotbar slots: <li class="slot" data-uuid="..."> with <span class="label">
+  // The label text is the attack/action name. Translate by matching text.
+  for (const slot of queryAll(root, ".slot[data-uuid] .label, li.slot .label")) {
+    const text = slot.textContent?.trim();
+    if (!text) continue;
+    const de = trName(text);
+    if (de && de !== text) slot.textContent = de;
+  }
+}
+
+/**
+ * Translate token-panel / hotbar specific labels not covered by
+ * ACTOR_LABELS.
+ */
+const HUD_EXTRA_LABELS = {
+  "Available Attack Slot": "Freier Attacken-Slot",
+  "No Attacks Found": "Keine Attacken gefunden",
+  "No Actions Found": "Keine Aktionen gefunden",
+  "No Passives Found": "Keine Passives gefunden",
+  "No Effect Description Provided": "Keine Effekt-Beschreibung vorhanden",
+};
+
+/**
+ * General HUD/panel translation pass. Called for ANY ApplicationV2 render
+ * that contains action elements (token panel, hotbar, etc.).
+ */
+function translateHudContent(root) {
+  if (!root) return;
+  // 1) Action names (moves, abilities, generic actions).
+  translateActionNames(root);
+  // 2) Labels (<p>, <small>, <span>, <legend>, <label>, buttons).
+  for (const el of queryAll(root, "p, small, legend, span, label, button")) {
+    const text = (el.textContent || "").trim();
+    if (ACTOR_LABELS[text]) { el.textContent = ACTOR_LABELS[text]; continue; }
+    if (HUD_EXTRA_LABELS[text]) el.textContent = HUD_EXTRA_LABELS[text];
+  }
+  // 3) data-tooltip attributes with label text.
+  for (const el of root.querySelectorAll?.("[data-tooltip]") ?? []) {
+    const tip = el.getAttribute?.("data-tooltip") || "";
+    if (ACTOR_LABELS[tip]) { el.setAttribute("data-tooltip", ACTOR_LABELS[tip]); continue; }
+    if (HUD_EXTRA_LABELS[tip]) el.setAttribute("data-tooltip", HUD_EXTRA_LABELS[tip]);
+  }
+  // 4) Content/item links.
+  for (const el of queryAll(root, "a.content-link, a.item-link")) {
+    const text = el.textContent?.trim();
+    if (!text) continue;
+    const de = trName(text);
+    if (de && de !== text) {
+      const icon = el.querySelector?.("i");
+      el.textContent = de;
+      if (icon) el.prepend(icon);
     }
   }
 }
@@ -1293,11 +1380,11 @@ function registerHooks() {
     safe(() => translateItemSheet(app, html), "renderItemSheet");
   });
 
-  // ApplicationV2 sheets — PTR2e extends ItemSheetV2 AND ActorSheetV2
-  // (both ApplicationV2). The V1 "renderItemSheet"/"renderActorSheet"
-  // hooks do NOT fire for V2 sheets; instead Foundry fires
-  // "renderApplicationV2" with (app, element, context, options) where
-  // element is a native HTMLElement.
+  // ApplicationV2 sheets — PTR2e extends ItemSheetV2, ActorSheetV2,
+  // TokenPanel, and HotbarPTR2e (all ApplicationV2). The V1
+  // "renderItemSheet"/"renderActorSheet" hooks do NOT fire for V2
+  // sheets; instead Foundry fires "renderApplicationV2" with
+  // (app, element, context, options) where element is a native HTMLElement.
   Hooks.on("renderApplicationV2", (app, element) => {
     const root = element instanceof globalThis.HTMLElement ? element : asElement(element);
     if (!root) return;
@@ -1306,8 +1393,6 @@ function registerHooks() {
     const item = app?.item;
     if (item) {
       const dn = item.documentName;
-      // Real Foundry Items have documentName === "Item"; if it's missing
-      // (edge case), fall through to the type check.
       if ((!dn || dn === "Item") && isMoveOrSpecies(item.type)) {
         if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
         safe(() => translateItemSheetContent(app, item, root), "renderApplicationV2:item");
@@ -1323,6 +1408,15 @@ function registerHooks() {
         if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
         safe(() => translateActorSheetContent(app, actor, root), "renderApplicationV2:actor");
       }
+      return;
+    }
+
+    // Token panel & hotbar: these have app.token (not app.item/actor).
+    // Detect by checking if the rendered HTML contains action elements.
+    const hasActions = root.querySelector?.(".action[data-slug], .action[data-action], .attack-item, .action-item, .slot[data-uuid]");
+    if (hasActions) {
+      if (!DICT.loaded) { ensureDictionaries().then(() => app?.render?.(false)); return; }
+      safe(() => translateHudContent(root), "renderApplicationV2:hud");
     }
   });
 
