@@ -464,7 +464,6 @@ CLAUSES = [
     (re.compile(r"\bAfter\b"), "Nachdem"),
     (re.compile(r"\bOn\b"), "Bei"),
     (re.compile(r"\bFor\b"), "Für"),
-    (re.compile(r"\bThis\b"), "Diese"),
     (re.compile(r"\bEach\b"), "Jede"),
     (re.compile(r"\bEvery\b"), "Jede"),
     (re.compile(r"\bPick\b"), "Wähle"),
@@ -600,6 +599,9 @@ CLAUSES = [
 
     # --- gains / loses (simple) ---
     (re.compile(r"the target gains"), "das Ziel erhält"),
+    (re.compile(r"the target gain"), "das Ziel erhält"),
+    (re.compile(r"the user gains"), "der Anwender erhält"),
+    (re.compile(r"the user gain"), "der Anwender erhält"),
     (re.compile(r"all valid targets gain"), "alle gültigen Ziele erhalten"),
     (re.compile(r"the user gains"), "der Anwender erhält"),
     (re.compile(r"the target loses"), "das Ziel verliert"),
@@ -668,6 +670,12 @@ CLAUSES = [
     # using \S+ so hyphenated stat tokens are captured whole.
     (re.compile(r"The user's (\S+)"), r"Die \1 des Anwenders"),
     (re.compile(r"the user's (\S+)"), r"die \1 des Anwenders"),
+    # "this attack's X" / "this Attack's X" -> "die X dieser Attacke"
+    (re.compile(r"[Tt]his [Aa]ttacke?['']s (\w+)"), r"die \1 dieser Attacke"),
+    (re.compile(r"[Tt]his [Aa]ttacke?['']s"), r"der Attacke"),
+    # "the target's X" -> "die X des Ziels"
+    (re.compile(r"The target's (\S+)"), r"Die \1 des Ziels"),
+    (re.compile(r"the target's (\S+)"), r"die \1 des Ziels"),
     (re.compile(r"the user"), "der Anwender"),
     (re.compile(r"The user"), "Der Anwender"),
     (re.compile(r"the target", re.IGNORECASE), "das Ziel"),
@@ -999,6 +1007,7 @@ CLAUSES = [
     (re.compile(r"\bThe\b"), "Der"),
     (re.compile(r"\bA\b"), "Eine"),
     (re.compile(r"\bAn\b"), "Eine"),
+    (re.compile(r"\bThis\b"), "Diese"),
 ]
 
 # terms to apply as plain replace after regex clauses (lowercase leftovers).
@@ -1020,6 +1029,65 @@ LEFTOVER = [
     (r"\bthe\b", "der"),
 ]
 
+# V2 word-order corrections: after a fronted adverbial ("Bei Treffer",
+# "Bei Auflösung"), German requires the finite verb in position 2.
+# The individual word replacements produce "adverbial + subject + verb"
+# (English order); these patterns swap subject and verb to "adverbial +
+# verb + subject" (correct German). Applied LAST, after all other rules.
+V2_FIXES = [
+    (re.compile(r"(Bei Treffer|Bei Auflösung) (das Ziel) (hat|verliert|erhält|ist|wird)"),
+     r"\1 \3 \2"),
+    (re.compile(r"(Bei Treffer|Bei Auflösung) (der Anwender) (hat|verliert|erhält|erhalten|ist|wird)"),
+     r"\1 \3 \2"),
+    (re.compile(r"(Bei Treffer|Bei Auflösung) (alle gültigen Ziele) (haben|verlieren|erhalten|sind|werden)"),
+     r"\1 \3 \2"),
+    # Complex subjects: "Bei Auflösung alle <noun phrase> sind/haben/werden"
+    # -> "Bei Auflösung sind/haben/werden alle <noun phrase>"
+    # Use [^.]+? to match through placeholders without crossing sentence boundaries
+    (re.compile(r"(Bei Auflösung) (alle [^.]+? Effekte) (sind|werden|haben)"),
+     r"\1 \3 \2"),
+    # Genitive word order: "nächste des Anwenders Aktivierung"
+    # -> "nächste Aktivierung des Anwenders"
+    (re.compile(r"(nächste[ns]?) des Anwenders (\w+)"), r"\1 \2 des Anwenders"),
+    (re.compile(r"(vorherige[ns]?) des Anwenders (\w+)"), r"\1 \2 des Anwenders"),
+    # "ist anvisiert um" -> "wird anvisiert von" (fix wrong preposition)
+    (re.compile(r"ist anvisiert um"), "wird anvisiert von"),
+    (re.compile(r"sind anvisiert um"), "werden anvisiert von"),
+    # Remaining English "'s" possessive on German nouns -> genitive "der"
+    (re.compile(r"Attacke['']s"), "der Attacke"),
+    (re.compile(r"(?:das |Das )?Ziel['']s (\w+)"), r"die \1 des Ziels"),
+    (re.compile(r"Kreatur['']s"), "der Kreatur"),
+    # "sich bewegen's" -> "der Bewegung"
+    (re.compile(r"sich bewegen['']s"), "der Bewegung"),
+    # Fix "alle gültige Ziele" -> "alle gültigen Ziele" (weak declension after 'alle')
+    (re.compile(r"alle gültige Ziele"), "alle gültigen Ziele"),
+    # Missing words from complex descriptions
+    (re.compile(r"\bspot\b"), "Position"),
+    (re.compile(r"\blocation\b"), "Position"),
+    (re.compile(r"\bspecies\b"), "Spezies"),
+    (re.compile(r"\bswap\b"), "tauschen"),
+    (re.compile(r"\bswaps\b"), "tauscht"),
+    (re.compile(r"\bScatters\b"), "streut"),
+    (re.compile(r"\bscatter\b"), "streuen"),
+    (re.compile(r"\blarger\b"), "größer"),
+    (re.compile(r"\bhealthy\b"), "gesund"),
+    (re.compile(r"\bhow\b"), "wie"),
+    (re.compile(r"\bvaries\b"), "variiert"),
+    (re.compile(r"\bvary\b"), "variieren"),
+    (re.compile(r"\bbased\b"), "basierend"),
+    (re.compile(r"\bcut\b"), "halbiert"),
+    (re.compile(r"\btransforms\b"), "transformiert"),
+    (re.compile(r"\btransform\b"), "transformieren"),
+    (re.compile(r"\bcopying\b"), "kopiert"),
+    (re.compile(r"\bBasic Abilities\b"), "Basis-Fähigkeiten"),
+    (re.compile(r"\bBasic Ability\b"), "Basis-Fähigkeit"),
+    (re.compile(r"\bStage Changes\b"), "Stufenänderungen"),
+    (re.compile(r"\bStage Change\b"), "Stufenänderung"),
+
+    # Fix double periods from source
+    (re.compile(r"\.\.+"), "."),
+]
+
 def translate_segment(text):
     if not text or not text.strip():
         return text
@@ -1028,6 +1096,9 @@ def translate_segment(text):
         out = rx.sub(repl, out)
     for en, de in LEFTOVER:
         out = re.sub(en, de, out)
+    # V2 word-order correction (must run after all substitutions)
+    for rx, repl in V2_FIXES:
+        out = rx.sub(repl, out)
     return out
 
 def translate_description(desc):
@@ -1036,6 +1107,10 @@ def translate_description(desc):
     # Normalize whitespace (double spaces break regex patterns like
     # "chance of gaining (P)" when there's a double space before the enricher)
     desc = re.sub(r"[ \t]+", " ", desc)
+    # Normalize apostrophes: convert U+2019 (right single quote) and
+    # U+2018 (left single quote) to U+0027 (regular apostrophe) so that
+    # possessive patterns like "Attacke's" match consistently.
+    desc = desc.replace("\u2019", "'").replace("\u2018", "'")
     # Fix source typos: "a N% of gaining/losing" -> "a N% chance of gaining/losing"
     # (some descriptions omit the word "chance")
     desc = re.sub(r"(have|has) a (\d+%) of (gaining|losing)", r"\1 a \2 chance of \3", desc)
